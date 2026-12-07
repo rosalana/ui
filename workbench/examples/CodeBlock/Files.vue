@@ -10,6 +10,7 @@ const action = `final class StartTournament
     {
         $tournament->start();
 
+        // Redirect back with a success message
         return back()->with('success', 'Tournament started');
     }
 }`;

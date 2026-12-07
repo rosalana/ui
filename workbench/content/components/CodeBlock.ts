@@ -17,10 +17,25 @@ export default {
       "Language",
       "language is any language Shiki knows (vue, ts, php, bash...) and defaults to ts. An unknown language shows plain code. When filename is missing, the language is shown in the header.",
     ),
+    section(
+      "highlighting",
+      "Syntax highlighting",
+      "Every color comes from primary, so the code matches the app in light and dark mode without any setup. The code itself is primary, constants included, keywords take a contrasting hue (primary mirrored on the color wheel, at least 90° away), strings sit just next to primary on the wheel. Comments, punctuation and the plain text of HTML and Markdown use theme. With a gray primary the code moves toward the foreground, so it stays apart from the comments.",
+    ),
   ],
   examples: [
-    { file: "Single", title: "A single snippet", preview: "fill" },
-    { file: "LineNumbers", title: "Line numbers", preview: "fill" },
+    {
+      file: "Single",
+      title: "A single snippet",
+      description: "The filename in the header, line-numbers in front of every line.",
+      preview: "fill",
+    },
+    {
+      file: "Languages",
+      title: "Languages",
+      description: "The same colors across the languages Shiki knows, all tuned to primary.",
+      preview: "fill",
+    },
     {
       file: "Files",
       title: "Several files",

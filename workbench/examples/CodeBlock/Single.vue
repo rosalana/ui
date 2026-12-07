@@ -1,10 +1,23 @@
 <script setup lang="ts">
 import { UiCodeBlock } from "@rosalana/ui";
 
-const code = `Route::post('/tournaments/{tournament}/start', StartTournament::class)
-    ->middleware('can:manage,tournament');`;
+const code = `import { useForm } from "@inertiajs/vue3";
+
+const form = useForm({ name: "", teams: 8 });
+
+function create() {
+  form.post("/tournaments", {
+    onSuccess: () => form.reset(),
+  });
+}`;
 </script>
 
 <template>
-  <UiCodeBlock class="w-full max-w-xl" :code="code" language="php" filename="routes/web.php" />
+  <UiCodeBlock
+    class="w-full max-w-xl"
+    :code="code"
+    language="ts"
+    filename="createTournament.ts"
+    line-numbers
+  />
 </template>
