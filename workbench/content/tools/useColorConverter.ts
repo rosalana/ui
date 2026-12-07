@@ -26,16 +26,10 @@ if (color) {
   ],
   examples: [
     {
-      file: "Convert",
-      title: "Convert a team color",
+      file: "Converter",
+      title: "Color converter",
       description:
-        "Type a color in any format: it is validated with parseColor and shown in every public format.",
-    },
-    {
-      file: "Hsva",
-      title: "Work in HSV",
-      description:
-        "Rotate the hue through rgbaToHsva and hsvaToRgba, like a color picker does.",
+        "Type a color in any format or shuffle a random one: parseColor validates it, formatPublic and rgbaToHsva show it in every format, and the shuffle builds a random hue through hsvaToRgba and writes it in a random format.",
     },
   ],
 } satisfies Article;
