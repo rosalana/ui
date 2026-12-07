@@ -12,13 +12,24 @@ function getHighlighter(): Promise<Highlighter> {
   highlighter ??= Promise.all([
     import("shiki"),
     import("shiki/engine/javascript"),
-  ]).then(([{ createHighlighter, createCssVariablesTheme }, { createJavaScriptRegexEngine }]) =>
-    createHighlighter({
-      themes: [createCssVariablesTheme({ name: THEME, variablePrefix: "--code-" })],
+  ]).then(([{ createHighlighter, createCssVariablesTheme }, { createJavaScriptRegexEngine }]) => {
+    const theme = createCssVariablesTheme({ name: THEME, variablePrefix: "--code-" });
+    // The CSS variables theme leaves brackets, semicolons and quotes in the plain foreground, and
+    // the text of HTML, templates and Markdown too. More specific scopes (`=`, `::`, `${`) and
+    // code embedded in HTML keep their own colors.
+    theme.tokenColors = [
+      ...(theme.tokenColors ?? []),
+      { scope: ["punctuation", "meta.brace"], settings: { foreground: "var(--code-token-punctuation)" } },
+      { scope: ["text.html"], settings: { foreground: "var(--code-token-text)" } },
+      { scope: ["text.html source", "text.html meta.embedded"], settings: { foreground: "var(--code-foreground)" } },
+    ];
+
+    return createHighlighter({
+      themes: [theme],
       langs: [],
       engine: createJavaScriptRegexEngine(),
-    }) as Promise<Highlighter>,
-  );
+    }) as Promise<Highlighter>;
+  });
   return highlighter;
 }
 

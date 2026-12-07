@@ -22,17 +22,18 @@ const codeArea = tv({
   base: [
     "overflow-x-auto bg-muted/30 font-mono text-[13px] leading-6",
     "[&_pre]:min-w-max [&_pre]:bg-transparent! [&_pre]:p-4 [&_pre]:outline-none",
-    // Token colors of the highlighter, from the app's palette
-    "[--code-foreground:var(--color-foreground)] [--code-background:transparent]",
+    "[--code-background:transparent]",
+    "[--code-foreground:oklch(from_var(--color-primary)_calc(l_+_(0.3_-_l)_*_(1_-_min(c_/_0.08,1)))_c_h)]",
+    "dark:[--code-foreground:oklch(from_var(--color-primary)_calc(l_+_(0.9_-_l)_*_(1_-_min(c_/_0.08,1)))_c_h)]",
+    "[--code-token-text:var(--color-theme)] ",
+    "[--code-token-function:var(--code-foreground)] [--code-token-parameter:var(--code-foreground)]",
+    "[--code-token-constant:var(--code-foreground)]",
+    "[--code-token-link:var(--code-foreground)]",
+    "[--code-token-keyword:oklch(from_var(--color-primary)_l_max(c,0.1)_calc(h_+_sign(mod(100_-_2_*_h,360)_-_180)_*_clamp(90,abs(mod(100_-_2_*_h,360)_-_180),135)))]",
+    "[--code-token-string:oklch(from_var(--color-primary)_l_max(c,0.1)_calc(h_-_25))]",
+    "[--code-token-string-expression:var(--code-token-string)]",
     "[--code-token-comment:var(--color-theme)] [--code-token-punctuation:var(--color-theme)]",
-    "[--code-token-keyword:var(--color-primary-600)] dark:[--code-token-keyword:var(--color-primary-400)]",
-    "[--code-token-link:var(--color-primary-600)] dark:[--code-token-link:var(--color-primary-400)]",
-    "[--code-token-string:var(--color-success-700)] dark:[--code-token-string:var(--color-success-400)]",
-    "[--code-token-string-expression:var(--color-success-700)] dark:[--code-token-string-expression:var(--color-success-400)]",
-    "[--code-token-inserted:var(--color-success-700)] dark:[--code-token-inserted:var(--color-success-400)]",
-    "[--code-token-function:var(--color-info-600)] dark:[--code-token-function:var(--color-info-400)]",
-    "[--code-token-constant:var(--color-warning-700)] dark:[--code-token-constant:var(--color-warning-400)]",
-    "[--code-token-parameter:var(--color-foreground)]",
+    "[--code-token-inserted:var(--color-foreground)]",
   ],
   variants: {
     lineNumbers: {
