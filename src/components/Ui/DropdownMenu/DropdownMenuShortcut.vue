@@ -2,7 +2,7 @@
 import { tv , type ClassValue } from "tailwind-variants";
 
 const dropdownMenuShortcut = tv({
-  base: "ml-auto text-xs tracking-widest opacity-60",
+  base: "ml-auto pl-4 text-xs tracking-widest opacity-60",
 });
 
 interface Props {

@@ -18,7 +18,8 @@ const contextMenuContent = tv({
     "shadow-[0_4px_16px_-4px,0_8px_32px_-8px] shadow-theme/15",
     // Opens at the pointer, so it grows out of the spot that was clicked
     "origin-(--reka-context-menu-content-transform-origin)",
-    "data-[state=closed]:pointer-events-none"
+    // Clickable even when the page under it has its pointer events turned off by a scroll lock
+    "pointer-events-auto data-[state=closed]:pointer-events-none",
   ],
 });
 

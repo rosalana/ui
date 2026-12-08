@@ -20,7 +20,8 @@ const dropdownMenuContent = tv({
     "data-[side=top]:origin-bottom data-[side=top]:[--y-from:10px]",
     "data-[side=left]:origin-right data-[side=left]:[--x-from:10px]",
     "data-[side=right]:origin-left data-[side=right]:[--x-from:-10px]",
-    "data-[state=closed]:pointer-events-none"
+    // Clickable even when the page under it has its pointer events turned off by a scroll lock
+    "pointer-events-auto data-[state=closed]:pointer-events-none",
   ],
 });
 
@@ -41,6 +42,7 @@ const forwarded = useForwardPropsEmits(props, emit);
   <DropdownMenuPortal>
     <AnimatePresence>
       <DropdownMenuContent
+        data-slot="dropdown-menu-content"
         v-bind="forwarded"
         :class="dropdownMenuContent({ class: props.class })"
         as-child
