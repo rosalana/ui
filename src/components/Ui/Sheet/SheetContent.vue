@@ -31,8 +31,8 @@ const sheetContent = tv({
     side: {
       top: "inset-x-2 top-2 max-h-[calc(100dvh-1rem)]",
       bottom: "inset-x-2 bottom-2 max-h-[calc(100dvh-1rem)]",
-      left: "inset-y-2 left-2 w-[calc(100%-1rem)] max-w-sm",
-      right: "inset-y-2 right-2 w-[calc(100%-1rem)] max-w-sm",
+      left: "inset-2 sm:right-auto sm:w-full sm:max-w-sm",
+      right: "inset-2 sm:left-auto sm:w-full sm:max-w-sm",
     },
   },
   defaultVariants: {
