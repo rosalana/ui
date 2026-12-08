@@ -1,36 +1,38 @@
 <script setup lang="ts">
 import { useLocale } from "../../../composables/useLocale";
-// implemented
 import type { DialogContentEmits, DialogContentProps } from "reka-ui";
 import {
   DialogClose,
   DialogContent,
-  DialogTitle,
-  DialogDescription,
   DialogPortal,
   DialogOverlay,
   injectDialogRootContext,
   useForwardPropsEmits,
 } from "reka-ui";
+import { reactiveOmit } from "@vueuse/core";
 import { tv, type VariantProps, type ClassValue } from "tailwind-variants";
 import { computed } from "vue";
 import { AnimatePresence, motion } from "motion-v";
 import UiIcon from "../Icon/Icon.vue";
+import Button from "../Button/Button.vue";
+
+const sheetOverlay = tv({
+  base: "fixed inset-0 z-50 bg-white/20 dark:bg-black/20",
+});
 
 const sheetContent = tv({
   base: [
-    "fixed z-50 flex flex-col gap-4 bg-background p-6",
-    "border-border",
-    "shadow-[0_8px_40px_-8px,0_16px_60px_-12px] shadow-black/20",
+    "fixed z-50 flex flex-col gap-4 overflow-y-auto p-6",
+    "rounded-2xl border bg-background text-foreground",
+    "shadow-xl shadow-theme/15",
     "outline-none",
   ],
   variants: {
     side: {
-      top: "inset-x-0 top-0 border-b rounded-b-2xl",
-      bottom: "inset-x-0 bottom-0 border-t rounded-t-2xl",
-      left: "inset-y-0 left-0 h-full w-3/4 border-r rounded-r-2xl sm:max-w-sm",
-      right:
-        "inset-y-0 right-0 h-full w-3/4 border-l rounded-l-2xl sm:max-w-sm",
+      top: "inset-x-2 top-2 max-h-[calc(100dvh-1rem)]",
+      bottom: "inset-x-2 bottom-2 max-h-[calc(100dvh-1rem)]",
+      left: "inset-y-2 left-2 w-[calc(100%-1rem)] max-w-sm",
+      right: "inset-y-2 right-2 w-[calc(100%-1rem)] max-w-sm",
     },
   },
   defaultVariants: {
@@ -52,27 +54,24 @@ const props = withDefaults(defineProps<Props>(), {
 });
 const emit = defineEmits<DialogContentEmits>();
 
-// Exclude asChild and forceMount from forwarded — we set them explicitly
-const {
-  asChild: _a,
-  forceMount: _fm,
-  class: _c,
-  side: _s,
-  hideCloseButton: _h,
-  ...contentProps
-} = props;
-const forwarded = useForwardPropsEmits(
-  contentProps as DialogContentProps,
-  emit,
+const delegated = reactiveOmit(
+  props,
+  "class",
+  "side",
+  "hideCloseButton",
+  "asChild",
+  "forceMount",
 );
+const forwarded = useForwardPropsEmits(delegated, emit);
 
 const { open } = injectDialogRootContext();
 
-const panelInitial = computed(() => {
-  if (props.side === "left") return { x: "-100%" };
-  if (props.side === "top") return { y: "-100%" };
-  if (props.side === "bottom") return { y: "100%" };
-  return { x: "100%" };
+// Slides a little past its own size so the gap to the edge and the shadow leave too.
+const hidden = computed(() => {
+  if (props.side === "left") return { x: "-110%" };
+  if (props.side === "top") return { y: "-110%" };
+  if (props.side === "bottom") return { y: "110%" };
+  return { x: "110%" };
 });
 
 const { t } = useLocale();
@@ -81,47 +80,66 @@ const { t } = useLocale();
 <template>
   <DialogPortal>
     <AnimatePresence>
-      <template v-if="open">
-        <!-- Overlay -->
-        <DialogOverlay as-child force-mount>
-          <motion.div
-            :initial="{ opacity: 0 }"
-            :animate="{ opacity: 1 }"
-            :exit="{ opacity: 0 }"
-            :transition="{ duration: 0.2 }"
-            class="fixed inset-0 z-50 bg-black/60"
-          />
-        </DialogOverlay>
-
-        <!-- Panel -->
-        <DialogContent
-          data-slot="sheet-content"
-          as-child
-          force-mount
-          v-bind="forwarded"
+      <DialogOverlay v-if="open" force-mount as-child>
+        <motion.div
+          :class="sheetOverlay()"
+          :initial="{ opacity: 0 }"
+          :animate="{ opacity: 1 }"
+          :exit="{ opacity: 0 }"
+          :transition="{ duration: 0.15 }"
         >
-          <motion.div
-            :initial="panelInitial"
-            :animate="{ x: 0, y: 0 }"
-            :exit="panelInitial"
-            :transition="{ type: 'spring', stiffness: 380, damping: 38 }"
-            :class="[sheetContent({ side: props.side, class: props.class })]"
+          <!-- Grid overlay -->
+          <div
+            class="pointer-events-none absolute inset-0 bg-size-[72px_72px] opacity-[0.3]"
+            style="
+              background-image:
+                linear-gradient(var(--color-border) 1px, transparent 1px),
+                linear-gradient(
+                  to right,
+                  var(--color-border) 1px,
+                  transparent 1px
+                );
+            "
+          />
+
+          <!-- Gradient accent -->
+          <div
+            class="pointer-events-none absolute inset-0 bg-linear-to-br from-primary/15 via-transparent to-secondary/15"
+          />
+        </motion.div>
+      </DialogOverlay>
+    </AnimatePresence>
+
+    <AnimatePresence>
+      <DialogContent
+        v-if="open"
+        data-slot="sheet-content"
+        :data-side="props.side"
+        force-mount
+        as-child
+        v-bind="forwarded"
+      >
+        <motion.div
+          :class="sheetContent({ side: props.side, class: props.class })"
+          :initial="hidden"
+          :animate="{ x: 0, y: 0 }"
+          :exit="hidden"
+          :transition="{ type: 'spring', stiffness: 400, damping: 38 }"
+        >
+          <slot />
+
+          <DialogClose
+            v-if="!hideCloseButton"
+            as-child
+            class="absolute right-4 top-4"
           >
-            <DialogTitle class="sr-only">{{ t('sheet.title') }}</DialogTitle>
-            <DialogDescription class="sr-only">
-              {{ t('sheet.description') }}
-            </DialogDescription>
-            <slot />
-            <DialogClose
-              v-if="!hideCloseButton"
-              class="absolute right-4 top-4 flex items-center justify-center size-8 rounded-lg text-foreground/60 hover:text-foreground hover:bg-muted transition-colors focus:outline-none focus:ring-2 focus:ring-ring/30 disabled:pointer-events-none active:scale-[0.97]"
-            >
+            <Button variant="ghost" size="icon-sm">
               <UiIcon name="lucide:x" class="size-4" />
               <span class="sr-only">{{ t('close') }}</span>
-            </DialogClose>
-          </motion.div>
-        </DialogContent>
-      </template>
+            </Button>
+          </DialogClose>
+        </motion.div>
+      </DialogContent>
     </AnimatePresence>
   </DialogPortal>
 </template>

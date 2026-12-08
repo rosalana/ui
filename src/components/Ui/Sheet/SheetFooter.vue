@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { tv , type ClassValue } from "tailwind-variants";
 
-// implemented
 const sheetFooter = tv({
-  base: "flex flex-col-reverse gap-2 border-t border-border pt-4 sm:flex-row sm:justify-end",
+  base: [
+    "sticky bottom-0 -mx-6 -mb-6 mt-auto",
+    "flex items-center justify-end gap-2",
+    "border-t bg-background px-6 py-4",
+  ],
 });
 
 interface Props {

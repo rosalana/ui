@@ -3,7 +3,6 @@ import type { DialogDescriptionProps } from "reka-ui";
 import { DialogDescription, useForwardProps } from "reka-ui";
 import { tv , type ClassValue } from "tailwind-variants";
 
-// implemented
 const sheetDescription = tv({
   base: "text-sm text-theme",
 });

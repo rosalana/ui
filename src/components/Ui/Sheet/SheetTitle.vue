@@ -3,9 +3,8 @@ import type { DialogTitleProps } from "reka-ui";
 import { DialogTitle, useForwardProps } from "reka-ui";
 import { tv , type ClassValue } from "tailwind-variants";
 
-// implemented
 const sheetTitle = tv({
-  base: "text-lg font-semibold tracking-tight text-foreground",
+  base: "text-lg font-semibold leading-none tracking-tight",
 });
 
 interface Props extends DialogTitleProps {

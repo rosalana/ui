@@ -20,10 +20,6 @@ const en = {
   close: "Close",
   more: "More",
 
-  "sheet.title": "Sheet Content",
-  "sheet.description":
-    "This is the content of the sheet. It can be used to display information or actions related to the current page.",
-
   "notifications.label": "Notifications",
   "notifications.close": "Close notification",
 
@@ -162,10 +158,6 @@ const cs: UiMessages = {
   "command.description": "Vyhledejte akci a vyberte výsledek.",
   close: "Zavřít",
   more: "Více",
-
-  "sheet.title": "Obsah panelu",
-  "sheet.description":
-    "Toto je obsah panelu. Může zobrazovat informace nebo akce, které souvisí s aktuální stránkou.",
 
   "notifications.label": "Oznámení",
   "notifications.close": "Zavřít oznámení",

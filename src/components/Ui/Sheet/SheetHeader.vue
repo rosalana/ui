@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { tv , type ClassValue } from "tailwind-variants";
 
-// implemented
 const sheetHeader = tv({
-  base: "flex flex-col gap-1.5 border-b border-border pb-4",
+  base: "flex flex-col gap-1 pr-8",
 });
 
 interface Props {
