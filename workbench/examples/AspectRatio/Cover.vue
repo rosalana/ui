@@ -1,19 +1,25 @@
 <script setup lang="ts">
-import { UiAspectRatio, UiBadge } from "@rosalana/ui";
+import { UiAspectRatio, UiAvatar, UiAvatarFallback, UiBadge } from "@rosalana/ui";
 </script>
 
 <template>
-  <article class="w-full max-w-sm space-y-3">
-    <UiAspectRatio :ratio="16 / 9" class="overflow-hidden rounded-2xl">
+  <article class="w-full max-w-sm overflow-hidden rounded-2xl border bg-background">
+    <UiAspectRatio :ratio="16 / 9" class="bg-muted">
       <img
-        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90'%3E%3Crect width='160' height='90' fill='%23f59e0b'/%3E%3Ccircle cx='120' cy='25' r='14' fill='%23fde68a'/%3E%3Cpath d='M0 90V60l40-25 35 30 30-20 55 35v10z' fill='%23b45309'/%3E%3C/svg%3E"
-        alt="Sunrise over the mountains where the tournament takes place"
+        src="https://picsum.photos/id/180/1200/675"
+        alt="A laptop showing the dashboard next to an open notebook"
         class="size-full object-cover"
       />
     </UiAspectRatio>
-    <div class="flex items-center justify-between gap-3">
-      <h3 class="font-semibold">Mountain Open 2026</h3>
-      <UiBadge>Registration open</UiBadge>
+    <div class="space-y-2 p-4">
+      <UiBadge variant="info" size="sm">Product update</UiBadge>
+      <h3 class="font-semibold">A faster dashboard for every workspace</h3>
+      <div class="flex items-center gap-2 text-sm text-theme">
+        <UiAvatar size="sm">
+          <UiAvatarFallback name="Jana Nováková" />
+        </UiAvatar>
+        Jana Nováková · 4 min read
+      </div>
     </div>
   </article>
 </template>

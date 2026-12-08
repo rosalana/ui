@@ -9,12 +9,12 @@ export default {
     {
       file: "Ratios",
       title: "Ratios",
-      description: "The ratio is width divided by height, so 16 / 9 is wider than it is tall.",
+      description: "The same photo in three ratios, object-cover crops it to fill each box.",
     },
     {
       file: "Cover",
-      title: "Image cover",
-      description: "Clip the image with a rounded class and object-cover so it fills the box.",
+      title: "Card cover",
+      description: "A cover image that keeps its shape at any card width.",
     },
   ],
 } satisfies ComponentArticle;
