@@ -26,7 +26,7 @@ const codeArea = tv({
     "[--code-min-l:0] [--code-max-l:0.62] dark:[--code-min-l:0.7] dark:[--code-max-l:1]",
     "[--code-foreground:oklch(from_var(--color-primary)_clamp(var(--code-min-l),calc(l_+_(0.3_-_l)_*_(1_-_min(c_/_0.08,1))),var(--code-max-l))_c_h)]",
     "dark:[--code-foreground:oklch(from_var(--color-primary)_clamp(var(--code-min-l),calc(l_+_(0.9_-_l)_*_(1_-_min(c_/_0.08,1))),var(--code-max-l))_c_h)]",
-    "[--code-token-text:var(--color-theme)] ",
+    "[--code-token-text:var(--color-foreground)] ",
     "[--code-token-function:var(--code-foreground)] [--code-token-parameter:var(--code-foreground)]",
     "[--code-token-constant:var(--code-foreground)]",
     "[--code-token-link:var(--code-foreground)]",

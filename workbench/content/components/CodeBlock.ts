@@ -20,7 +20,7 @@ export default {
     section(
       "highlighting",
       "Syntax highlighting",
-      "Every color comes from primary, so the code matches the app in light and dark mode without any setup. The code itself is primary, constants included, keywords take a contrasting hue (primary mirrored on the color wheel, at least 90° away), strings sit just next to primary on the wheel. Comments, punctuation and the plain text of HTML and Markdown use theme. With a gray primary the code moves toward the foreground, so it stays apart from the comments.",
+      "Every color comes from primary, so the code matches the app in light and dark mode without any setup. The code itself is primary, constants included, keywords take a contrasting hue (primary mirrored on the color wheel, at least 90° away), strings sit just next to primary on the wheel. Comments and punctuation use theme, the plain text of HTML and Markdown the foreground. With a gray primary the code moves toward the foreground, so it stays apart from the comments.",
     ),
   ],
   examples: [
