@@ -37,6 +37,7 @@ export const DONE: string[] = [
   "Icon",
   "Input",
   "Label",
+  "Menubar",
   "NavigationMenu",
   "NumberField",
   "PinInput",
@@ -78,5 +79,4 @@ export const DEPRECATED: string[] = [
 ];
 
 // Everything else is NOT implemented:
-// Collapsible,
-// Menubar, Tabs
+// Collapsible, Tabs
