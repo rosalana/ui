@@ -14,14 +14,14 @@ export default {
     section(
       "keyboard",
       "Keyboard and orientation",
-      "Arrow keys move between triggers, Home and End jump to the first and last. In the default automatic mode the focused tab opens right away; activation-mode=\"manual\" only moves the focus and Enter or Space opens it. Set orientation=\"vertical\" on UiTabs for a stacked list, which switches the arrow keys to up and down, and give the list flex-col classes to lay it out.",
+      "Arrow keys move between triggers, Home and End jump to the first and last. In the default automatic mode the focused tab opens right away; activation-mode=\"manual\" only moves the focus and Enter or Space opens it. Set orientation=\"vertical\" on UiTabs for a stacked list next to the panels, which switches the arrow keys to up and down.",
     ),
   ],
   examples: [
     {
       file: "Basic",
       title: "Basic",
-      description: "A team page split into three panels.",
+      description: "A project page split into three panels, with icons in the triggers.",
     },
     {
       file: "Controlled",
