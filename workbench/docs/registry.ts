@@ -1,6 +1,6 @@
 import catalog from "virtual:workbench-catalog";
 import type { Article, ComponentArticle } from "../content/schema";
-import type { DocExample, DocExampleEntry, DocPage, DocStatus, ExportApi } from "./types";
+import type { DocExample, DocExampleEntry, DocLink, DocPage, DocStatus, ExportApi } from "./types";
 
 const slug = (text: string) =>
   text
@@ -78,6 +78,22 @@ const symbolPage = (symbol: ExportApi) => {
   if (file.startsWith("src/components/")) return file.split("/")[3];
   return "plugin-api";
 };
+const REPOSITORY = "https://github.com/rosalana/ui";
+
+/**
+ * Link to the source on GitHub: a lone file (a helper), or the folder the files share (a component,
+ * a composable with its index.ts). Nothing for code outside this repository (the re-exported Sandbox).
+ */
+function sourceLink(files: string[]): DocLink[] {
+  const own = [...new Set(files)].filter((file) => file.startsWith("src/"));
+  if (!own.length) return [];
+  if (own.length === 1 && !/\/index\.\w+$/.test(own[0]) && !own[0].startsWith("src/components/")) {
+    return [{ label: "View source", href: `${REPOSITORY}/blob/master/${own[0]}`, icon: "mdi:github" }];
+  }
+  const parts = own.map((file) => file.split("/").slice(0, -1));
+  const common = parts[0].filter((part, i) => parts.every((p) => p[i] === part));
+  return [{ label: "View source", href: `${REPOSITORY}/tree/master/${common.join("/")}`, icon: "mdi:github" }];
+}
 const familyMap = new Map<string, typeof catalog.components>();
 for (const component of catalog.components) {
   const family = component.group;
@@ -106,6 +122,7 @@ const componentPages: DocPage[] = [...familyMap].map(([name, components]) => {
     status,
     components,
     integration: article?.integration,
+    links: sourceLink(components.map((component) => component.file)),
     symbols: catalog.symbols.filter((s) => symbolPage(s) === name),
     examples: exampleEntries(article?.examples),
     sections: [
@@ -141,6 +158,10 @@ const articlePages: DocPage[] = Object.entries(articles).map(
               ? "Integration"
               : "Composables",
       status: statusOf(id, kind),
+      links: [
+        ...(module.default.links ?? []),
+        ...sourceLink(symbols.map((symbol) => symbol.file)),
+      ],
       symbols,
       examples: exampleEntries(module.default.examples),
     };
