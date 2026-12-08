@@ -9,7 +9,7 @@ export default {
     section(
       "items",
       "How the list is built",
-      "UiPaginationList hands you items: page numbers and ellipses already computed for the current page. Render a UiPaginationListItem (usually as-child around a UiButton) for each page item and a UiPaginationEllipsis for the rest. sibling-count sets how many pages show next to the current one and show-edges keeps the first and last page visible. UiPaginationFirst, Prev, Next and Last disable themselves at the ends.",
+      "UiPaginationList hands you items: page numbers and ellipses already computed for the current page. Render a UiPaginationListItem for each page item and a UiPaginationEllipsis for the rest; the current page is highlighted by itself and the highlight slides to the next one. sibling-count sets how many pages show next to the current one and show-edges keeps the first and last page visible. UiPaginationFirst, Prev, Next and Last disable themselves at the ends.",
     ),
     section(
       "server",

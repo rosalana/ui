@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import {
-  UiButton,
   UiPagination,
   UiPaginationEllipsis,
   UiPaginationFirst,
@@ -28,14 +27,7 @@ const page = ref(5);
       <UiPaginationFirst />
       <UiPaginationPrev />
       <template v-for="(item, index) in items" :key="index">
-        <UiPaginationListItem v-if="item.type === 'page'" :value="item.value" as-child>
-          <UiButton
-            size="icon-sm"
-            :variant="item.value === page ? 'default' : 'outline'"
-          >
-            {{ item.value }}
-          </UiButton>
-        </UiPaginationListItem>
+        <UiPaginationListItem v-if="item.type === 'page'" :value="item.value" />
         <UiPaginationEllipsis v-else />
       </template>
       <UiPaginationNext />

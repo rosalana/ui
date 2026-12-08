@@ -17,12 +17,13 @@ const page = ref(1);
     v-model:page="page"
     :total="total"
     :items-per-page="perPage"
+    v-slot="{ pageCount }"
     class="w-full max-w-xs"
   >
     <UiPaginationList class="gap-3">
       <UiPaginationPrev />
       <span class="text-sm text-theme">
-        Page {{ page }} of {{ Math.ceil(total / perPage) }}
+        Page {{ page }} of {{ pageCount }}
       </span>
       <UiPaginationNext />
     </UiPaginationList>
