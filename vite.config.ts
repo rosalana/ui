@@ -14,7 +14,10 @@ const externals = [
 ];
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [
+    // iconify-icon is a web component, not a Vue component
+    vue({ template: { compilerOptions: { isCustomElement: (tag) => tag === "iconify-icon" } } }),
+  ],
   build: {
     lib: {
       entry: {

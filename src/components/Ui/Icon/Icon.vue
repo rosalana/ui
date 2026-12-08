@@ -1,45 +1,34 @@
 <script setup lang="ts">
-import { Icon } from "@iconify/vue"
-import { computed } from "vue"
+import "iconify-icon"
+import type { HTMLAttributes } from "vue"
+import { computed, normalizeClass } from "vue"
+import { twMerge } from "tailwind-merge"
 
 interface Props {
-  /** Název ve formátu set:icon (např. mdi:home) nebo set-icon (mdi-home) */
+  /** Icon name as set:icon (mdi:home), set-icon (mdi-home) works too. */
   name: string
-  /** 1em, 24, "2rem", … – pokud chceš raději tailwind třídy, ponech null  */
-  size?: string | number | null
-  class?: any
+  class?: HTMLAttributes["class"]
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  size: null,
-  class: "",
-})
+const props = defineProps<Props>()
 
-/**
- * Iconify používá „set:icon“. Pokud uživatel napíše „mdi-home“, převedeme na „mdi:home“.
- */
-const iconKeyAndClass = computed(() => {
+// 1em by default so the icon follows the font size, a size class (size-6) replaces it.
+const classes = computed(() => twMerge("inline-block size-[1em] shrink-0", normalizeClass(props.class)))
 
-  const key = props.name.includes(":") ? props.name : props.name.replace("-", ":");
-  return key.split(".");
-})
+const icon = computed(() => (props.name.includes(":") ? props.name : props.name.replace("-", ":")))
 </script>
 
 <template>
   <!--
-    `ssr` renders the icon right away instead of after mount, so it is in the server HTML.
-    Safe from hydration mismatches: bundled collections (see plugin/create.ts) resolve the
-    same on both sides, and icons from elsewhere render empty on both until they load.
-    Iconify declares its props untyped, so a bare `ssr` would arrive as "" (falsy).
+    The iconify-icon web component draws the SVG into its shadow root on the client. The server
+    renders only the element, which hydrates the same whether the icon data is known or not.
+    The SVG fills the element, so its size comes from the classes.
   -->
-  <Icon
-    :ssr="true"
-    :icon="iconKeyAndClass[0]"
-    v-bind="
-      props.size
-        ? { width: props.size, height: props.size }
-        : {}
-    "
-    :class="['inline-block', props.class, iconKeyAndClass[1] ? iconKeyAndClass[1] : '',]"
+  <iconify-icon
+    data-slot="icon"
+    :icon="icon"
+    width="100%"
+    height="100%"
+    :class="classes"
   />
 </template>

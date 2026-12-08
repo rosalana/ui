@@ -1,6 +1,7 @@
 import { ComputedRef, Ref } from "vue";
 import type { SonnerConfig } from "../composables/useSonner/state";
 import type { UiMessagesConfig } from "./messages";
+import type { IconifyJSON } from "iconify-icon";
 
 export type ThemeMode = "light" | "dark" | "system";
 
@@ -150,10 +151,11 @@ export type CreateRosalanaUIOptions = {
   /** Default configuration of toasts shown via `useSonner()` */
   sonner?: Partial<SonnerConfig>;
   /**
-   * The app's own icons by name, each the markup of an SVG file. `UiIcon` shows them as
-   * `local:{name}`, see `addLocalIcons()`.
+   * Iconify collections registered up front, so `UiIcon` draws their icons without a request to
+   * the Iconify API: sets from `@iconify-json/*` or the app's own SVG files through
+   * `createIconCollection()`.
    */
-  icons?: Record<string, string>;
+  icons?: IconifyJSON[];
   // motion?: {
   //   reduce?: boolean;
   //   disable?: boolean;
