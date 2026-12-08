@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import type { PaginationFirstProps } from "reka-ui";
 import { PaginationFirst, useForwardProps } from "reka-ui";
-import { tv , type ClassValue } from "tailwind-variants";
+import type { ClassValue } from "tailwind-variants";
+import { useLocale } from "../../../composables/useLocale";
+import { paginationButton } from "./styles";
 import UiIcon from "../Icon/Icon.vue";
-
-const paginationFirst = tv({
-  base: "inline-flex size-9 items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
-});
 
 interface Props extends PaginationFirstProps {
   class?: ClassValue;
@@ -14,13 +12,16 @@ interface Props extends PaginationFirstProps {
 
 const props = defineProps<Props>();
 const forwarded = useForwardProps(props);
+
+const { t } = useLocale();
 </script>
 
 <template>
   <PaginationFirst
     data-slot="pagination-first"
     v-bind="forwarded"
-    :class="[paginationFirst({ class: props.class })]"
+    :aria-label="t('pagination.first')"
+    :class="[paginationButton({ class: props.class })]"
   >
     <slot>
       <UiIcon name="lucide:chevrons-left" class="size-4" />

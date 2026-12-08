@@ -32,6 +32,7 @@ const en = {
   "combobox.clear": "Clear selection",
   "combobox.toggle": "Show options",
 
+  "pagination.page": "Page {page}",
   "pagination.more": "More pages",
   "pagination.first": "Go to first page",
   "pagination.previous": "Go to previous page",
@@ -172,6 +173,7 @@ const cs: UiMessages = {
   "combobox.clear": "Zrušit výběr",
   "combobox.toggle": "Zobrazit možnosti",
 
+  "pagination.page": "Stránka {page}",
   "pagination.more": "Další stránky",
   "pagination.first": "Na první stránku",
   "pagination.previous": "Na předchozí stránku",
