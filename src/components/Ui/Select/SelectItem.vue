@@ -12,9 +12,10 @@ import UiIcon from "../Icon/Icon.vue";
 const selectItem = tv({
   base: [
     "relative flex cursor-pointer select-none items-center gap-2",
-    "rounded-lg px-2.5 py-2 text-sm outline-none",
+    // The border takes a pixel of the padding, so the item keeps its size
+    "rounded-lg px-2.25 py-1.75 text-sm outline-none border border-transparent",
     "transition-colors duration-150",
-    "focus:bg-accent focus:text-accent-foreground",
+    "focus:bg-accent focus:border-border/40 focus:text-accent-foreground",
     "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
     "[&>svg]:size-4 [&>svg]:shrink-0",
     "group-data-[state=closed]:pointer-events-none",
@@ -35,7 +36,7 @@ const forwarded = useForwardProps(props);
     v-bind="forwarded"
     :class="[selectItem({ class: props.class })]"
   >
-    <span class="absolute right-2 flex size-3.5 items-center justify-center">
+    <span class="absolute right-1.75 flex size-3.5 items-center justify-center">
       <SelectItemIndicator>
         <UiIcon name="lucide:check" class="size-4" />
       </SelectItemIndicator>
