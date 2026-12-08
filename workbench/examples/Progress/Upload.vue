@@ -21,10 +21,11 @@ onBeforeUnmount(() => clearInterval(timer));
     <div class="flex items-center gap-2 text-sm">
       <UiIcon name="lucide:file-spreadsheet" class="size-4 text-theme" />
       <span class="flex-1 truncate font-medium">spring-cup-roster.csv</span>
-      <span class="text-theme">{{ progress }}%</span>
+      <span class="text-theme tabular-nums">{{ progress }}%</span>
     </div>
     <UiProgress
       :model-value="progress"
+      :active="progress < 100"
       :variant="progress === 100 ? 'success' : 'default'"
       aria-label="Uploading spring-cup-roster.csv"
     />
