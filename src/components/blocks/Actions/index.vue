@@ -6,16 +6,12 @@ import {
   UiButton,
   UiDropdownMenu,
   UiDropdownMenuContent,
-  UiDropdownMenuItem,
   UiDropdownMenuLabel,
   UiDropdownMenuSeparator,
-  UiDropdownMenuSub,
-  UiDropdownMenuSubContent,
-  UiDropdownMenuSubTrigger,
   UiDropdownMenuTrigger,
   UiIcon,
 } from "../../index";
-import { tv } from "tailwind-variants";
+import ActionMenuItems from "./ActionMenuItems.vue";
 
 const props = withDefaults(defineProps<ActionsProps>(), {
   showEmptyState: true,
@@ -23,10 +19,6 @@ const props = withDefaults(defineProps<ActionsProps>(), {
 });
 
 const emit = defineEmits<ActionsEmits>();
-
-const actions = tv({
-  base: "w-max",
-});
 
 const visible = computed(() => {
   let is = props.items;
@@ -83,7 +75,7 @@ const { t } = useLocale();
       :side-offset="props.sideOffset"
       :update-position-strategy="props.updatePositionStrategy"
       :sticky="props.sticky"
-      :class="actions({ class: props.class })"
+      :class="props.class"
     >
       <template v-if="props.label">
         <UiDropdownMenuLabel>{{ props.label }}</UiDropdownMenuLabel>
@@ -91,49 +83,10 @@ const { t } = useLocale();
       </template>
       <!-- empty state -->
       <template v-if="!visible.length">
-        <div class="p-2 text-sm text-theme">{{ t('actions.empty') }}</div>
+        <div class="px-2.5 py-1.5 text-sm text-theme">{{ t('actions.empty') }}</div>
       </template>
 
-      <template v-else v-for="item in visible" :key="item.label">
-        <UiDropdownMenuSeparator v-if="item.divider" />
-        <UiDropdownMenuItem
-          v-else-if="!item.children"
-          :class="item.class"
-          @click="item.onClick"
-          @select="(e) => item.preserve && e.preventDefault()"
-          :disabled="item.disabled"
-        >
-          <UiIcon v-if="item.icon" :name="item.icon" class="size-3.5 mr-2" />
-          {{ item.label }}
-        </UiDropdownMenuItem>
-        <UiDropdownMenuSub v-else>
-          <UiDropdownMenuSubTrigger
-            :class="item.class"
-            :disabled="item.disabled"
-          >
-            <UiIcon v-if="item.icon" :name="item.icon" class="size-3.5 mr-2" />
-            {{ item.label }}
-          </UiDropdownMenuSubTrigger>
-          <UiDropdownMenuSubContent>
-            <template v-for="child in item.children" :key="child.label">
-              <UiDropdownMenuSeparator v-if="child.divider" />
-              <UiDropdownMenuItem
-                v-else
-                :class="child.class"
-                @click="child.onClick"
-                :disabled="child.disabled"
-              >
-                <UiIcon
-                  v-if="child.icon"
-                  :name="child.icon"
-                  class="size-3.5 mr-2"
-                />
-                {{ child.label }}
-              </UiDropdownMenuItem>
-            </template>
-          </UiDropdownMenuSubContent>
-        </UiDropdownMenuSub>
-      </template>
+      <ActionMenuItems v-else :items="visible" menu="dropdown" />
     </UiDropdownMenuContent>
   </UiDropdownMenu>
 </template>

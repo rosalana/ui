@@ -5,15 +5,26 @@ import {
 } from "reka-ui";
 import { MaybeRef } from "vue";
 
+/** One entry of an actions menu or a context menu. */
 export type ActionItem = {
+  /** Text of the item. */
   label?: string;
+  /** A heading over the items that follow it. */
+  heading?: string;
   class?: string;
   onClick?: () => void;
   icon?: string;
+  /** A key hint shown on the right, like `⌘C`. */
+  shortcut?: string;
+  /** A dangerous action, its text and its hover turn red. */
+  danger?: boolean;
+  /** Makes the item a checkbox in that state. `onClick` changes your state. */
+  checked?: boolean;
   disabled?: boolean;
   hidden?: boolean;
   children?: ActionItem[];
-  preserve?: boolean; // Whether to preserve the dropdown open state after clicking this item
+  /** Keeps the menu open after the item is chosen. */
+  preserve?: boolean;
   divider?: boolean;
 };
 
