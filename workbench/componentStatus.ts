@@ -32,6 +32,7 @@ export const DONE: string[] = [
   "DropdownMenu",
   "DropFile",
   "FrameSelection",
+  "HoverCard",
   "Icon",
   "Input",
   "Label",
@@ -77,5 +78,5 @@ export const DEPRECATED: string[] = [
 ];
 
 // Everything else is NOT implemented:
-// Collapsible, HoverCard,
+// Collapsible,
 // Menubar, Tabs
