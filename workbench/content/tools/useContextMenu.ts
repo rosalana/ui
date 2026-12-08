@@ -7,39 +7,33 @@ export default {
     section(
       "usage",
       "Usage",
-      "Pass a template ref and the items. The menu is mounted once for the whole app, like useConfirm, and opens at the pointer on a right-click or a long press. The element is picked up once it renders and let go when the component unmounts, so there is no need for onMounted.",
-      `import { useTemplateRef } from 'vue';
-import { useContextMenu } from '@rosalana/ui';
+      "Pass a template ref and the items. The menu is mounted once for the whole app, like useConfirm, and opens at the pointer on a right-click or a long press. No onMounted, no cleanup.",
+      `const image = useTemplateRef('image');
 
-const card = useTemplateRef('card');
-
-useContextMenu(card, [
-  { label: 'Open', icon: 'lucide:folder-open', shortcut: '⌘O', onClick: open },
-  { divider: true },
+useContextMenu(image, [
+  { label: 'Download', icon: 'lucide:download', onClick: download },
   { label: 'Delete', icon: 'lucide:trash-2', danger: true, onClick: remove },
 ]);`,
     ),
     section(
-      "items",
-      "Items",
-      "Items are the same ActionItem as in the Actions block: label, icon, shortcut, onClick, disabled, hidden, divider, children for a submenu, heading for a title over the items that follow, checked for a checkbox item, danger for a destructive one and preserve to keep the menu open. Pass a function instead of an array and it runs every time the menu opens, so the items follow your data. A template ref inside v-for is a list of elements: register them all with one call, and the function receives the element that was right-clicked.",
+      "cascade",
+      "How the menu is found",
+      "The menu cascades like CSS: from the right-clicked element up through its parents, the first one with a menu wins. So a menu on a parent covers all of its children, and a child with a menu of its own overrides it. useContextMenu(items) without a target sits at the very top, for the whole page. Where nothing is found, the browser's own menu opens.",
     ),
     section(
-      "which",
-      "Which menu opens",
-      "The nearest element with a menu wins, so a card inside a board shows the card's menu. useContextMenu(items) without a target gives the whole page a menu. Where no menu applies, the browser's own menu opens, and so it does in inputs and other editable fields, which need copy and paste, and on a second right-click on the same spot.",
+      "items",
+      "Items",
+      "The same ActionItem as in the Actions block: label, icon, shortcut, onClick, disabled, hidden, divider, children, heading, checked, danger and preserve. A function instead of an array runs on every open, so the items follow your state, and it receives the element the menu belongs to. That's how one call covers a whole v-for list.",
+    ),
+    section(
+      "prevent",
+      "Keeping the browser's menu",
+      "Editable fields and anything under data-prevent-context-menu keep the browser's menu, and so does an item function that returns nothing visible. A second right-click on the same spot opens it too.",
     ),
   ],
   examples: [
-    {
-      file: "Cards",
-      title: "A menu for every card",
-      description: "One call for a v-for list; the items follow the right-clicked team.",
-    },
-    {
-      file: "Board",
-      title: "Nested areas",
-      description: "The board and the final each have a menu, the notes keep the browser's.",
-    },
+    { file: "Image", title: "A photo", description: "Mirror, feature or delete the photo; the empty spot gets a menu of its own to restore it." },
+    { file: "Files", title: "A folder of files", description: "The folder's menu covers the empty space, each file's menu its icon and name. New folders and copies fill the folder up to six items." },
+    { file: "Chat", title: "Chat messages", description: "Reply, edit, pin and delete depend on the message; the link and the message field keep the browser's menu." },
   ],
 } satisfies Article;
