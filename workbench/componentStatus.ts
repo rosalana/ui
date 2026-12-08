@@ -34,6 +34,7 @@ export const DONE: string[] = [
   "NavigationMenu",
   "NumberField",
   "PinInput",
+  "RadioGroup",
   "Popover",
   "ScrollArea",
   "Select",
@@ -65,4 +66,4 @@ export const UNTOUCHED: string[] = [
 
 // Everything else is NOT implemented:
 // Collapsible, ContextMenu, HoverCard,
-// Menubar, Progress, RadioGroup, Tabs
+// Menubar, Progress, Tabs
