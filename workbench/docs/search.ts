@@ -48,7 +48,7 @@ for (const page of pages) {
     section,
     content: [
       page.description,
-      ...page.sections.map((s) => `${s.title} ${s.text ?? ""} ${s.code ?? ""}`),
+      ...page.sections.map((s) => `${s.title} ${s.text ?? ""} ${s.code ?? ""} ${s.files?.map((f) => f.code).join(" ") ?? ""}`),
     ].join(" "),
   });
   for (const part of page.sections)

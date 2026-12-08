@@ -13,5 +13,5 @@
   },
   "include": ["./**/*.ts", "./**/*.vue"],
   // Shown as code only, they sketch the usage and needn't compile
-  "exclude": ["./examples/**/*.code.vue", "./dist"]
+  "exclude": ["./examples/**/*.code.vue", "./examples/**/*.code/**", "./dist"]
 }

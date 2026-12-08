@@ -10,6 +10,7 @@ import {
   UiAccordionTrigger,
   UiAccordionContent,
   UiCodeBlock,
+  UiCodeBlockGroup,
   UiTocIsland,
   type TocHeading,
 } from "@rosalana/ui";
@@ -129,6 +130,18 @@ function onSelect(id: string) {
           :name="page.id"
           :code="section.code"
         />
+        <UiCodeBlockGroup
+          v-else-if="section.files"
+          :default-value="section.files[0].filename"
+        >
+          <UiCodeBlock
+            v-for="file in section.files"
+            :key="file.filename"
+            :code="file.code"
+            :language="file.language ?? 'ts'"
+            :filename="file.filename"
+          />
+        </UiCodeBlockGroup>
         <UiCodeBlock
           v-else-if="section.code"
           :code="section.code"

@@ -11,6 +11,7 @@ import { useDocsLocale } from "../docs/locale";
 import type { DocExampleEntry } from "../docs/types";
 import {
   exampleCode,
+  exampleCodeFiles,
   exampleComponents,
   examplePath,
 } from "../docs/exampleFiles";
@@ -22,6 +23,7 @@ const component = computed(() => {
   return load ? defineAsyncComponent(load) : undefined;
 });
 const code = computed(() => exampleCode(props.page, props.example.file));
+const files = computed(() => exampleCodeFiles(props.page, props.example.file));
 const { t } = useDocsLocale();
 
 // Mounting the example again brings back its initial state.
@@ -56,7 +58,17 @@ const run = ref(0);
           </UiButton>
         </template>
       </UiCodeBlockPreview>
-      <UiCodeBlock :code="code" language="vue" />
+      <template v-if="files.length">
+        <UiCodeBlock
+          v-for="file in files"
+          :key="file.filename"
+          :code="file.code"
+          language="vue"
+          :value="file.filename"
+          :label="file.filename"
+        />
+      </template>
+      <UiCodeBlock v-else :code="code" language="vue" />
     </UiCodeBlockGroup>
   </section>
 </template>

@@ -115,7 +115,14 @@ try {
       const file = path.join(root, `workbench/examples/${page.id}/${example.file}.vue`);
       assert(fs.existsSync(file), `Broken example: ${page.id}/${example.file}`);
       const shown = file.replace(/\.vue$/, ".code.vue");
-      const raw = fs.readFileSync(fs.existsSync(shown) ? shown : file, "utf8");
+      const folder = file.replace(/\.vue$/, ".code");
+      const raw = fs.existsSync(folder)
+        ? fs
+            .readdirSync(folder, { recursive: true })
+            .filter((name) => String(name).endsWith(".vue"))
+            .map((name) => fs.readFileSync(path.join(folder, String(name)), "utf8"))
+            .join("\n")
+        : fs.readFileSync(fs.existsSync(shown) ? shown : file, "utf8");
       assert(
         !/from ["'][^"']*(?:\/src(?:\/|["'])|workbench\/|\.\.\/)/.test(raw),
         `Nonportable example imports: ${page.id}/${example.file}`,

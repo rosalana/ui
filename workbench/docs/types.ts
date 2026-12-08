@@ -32,10 +32,20 @@ export interface DocSection {
   text?: string;
   code?: string;
   language?: string;
+  /** Code split into files, shown as one code block with a tab per file. */
+  files?: DocCodeFile[];
+}
+export interface DocCodeFile {
+  filename: string;
+  code: string;
+  language?: string;
 }
 /** One runnable example: `workbench/examples/{page}/{file}.vue`, shown with its full source. */
 export interface DocExample {
-  /** File name without `.vue`. A `{file}.code.vue` next to it replaces the shown source. */
+  /**
+   * File name without `.vue`. A `{file}.code.vue` next to it replaces the shown source, and a
+   * `{file}.code/` folder shows each of its files in a tab, named by its path in the folder.
+   */
   file: string;
   title: string;
   description?: string;
