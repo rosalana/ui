@@ -143,7 +143,8 @@ onBeforeUnmount(() => {
   <!-- Not modal, so a right-click elsewhere closes it and opens the menu of that spot -->
   <UiContextMenu v-model:open="open" :modal="false">
     <UiContextMenuTrigger data-global-context-menu aria-hidden="true" class="pointer-events-none fixed left-0 top-0 size-0" />
-    <UiContextMenuContent :collision-padding="20">
+    <!-- Focus stays where an item put it, the hidden trigger has nothing to give it back to -->
+    <UiContextMenuContent :collision-padding="20" @close-auto-focus.prevent>
       <ActionMenuItems :items="items" menu="context" />
     </UiContextMenuContent>
   </UiContextMenu>
