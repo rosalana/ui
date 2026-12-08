@@ -45,6 +45,7 @@ export const DONE: string[] = [
   "ScrollArea",
   "Select",
   "Separator",
+  "Sheet",
   "Skeleton",
   "Slider",
   "SmallAlert",
@@ -68,7 +69,6 @@ export const UNTOUCHED: string[] = [
   "Combobox",
   "Pagination",
   "Resizable",
-  "Sheet",
 ];
 
 export const DEPRECATED: string[] = [
