@@ -4,7 +4,7 @@ import { RadioGroupRoot, useForwardPropsEmits } from "reka-ui";
 import { tv , type ClassValue } from "tailwind-variants";
 
 const radioGroup = tv({
-  base: "grid gap-2",
+  base: "grid gap-3",
 });
 
 interface Props extends RadioGroupRootProps {
