@@ -16,7 +16,7 @@ const format = ref("league");
     <p id="format-label" class="text-sm font-medium">Tournament format</p>
     <UiRadioGroup v-model="format" aria-labelledby="format-label">
       <div v-for="plan in plans" :key="plan.value" class="flex items-start gap-3">
-        <UiRadioGroupItem :id="`format-${plan.value}`" :value="plan.value" class="mt-0.5" />
+        <UiRadioGroupItem :id="`format-${plan.value}`" :value="plan.value" class="-mt-0.5" />
         <div class="grid gap-1">
           <UiLabel :for="`format-${plan.value}`">{{ plan.label }}</UiLabel>
           <p class="text-sm text-theme">{{ plan.hint }}</p>
