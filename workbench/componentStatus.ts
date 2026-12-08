@@ -25,7 +25,6 @@ export const DONE: string[] = [
   "CodeBlock",
   "ColorPicker",
   "ContextMenu",
-  "Combobox",
   "Command",
   "DateInput",
   "Dialog",
@@ -65,6 +64,7 @@ export const DONE: string[] = [
 export const UNTOUCHED: string[] = [
   "AspectRatio",
   "Breadcrumb",
+  "Combobox",
   "Pagination",
   "Resizable",
   "Sheet",
