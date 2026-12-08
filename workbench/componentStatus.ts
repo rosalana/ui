@@ -17,6 +17,7 @@ export const DONE: string[] = [
   "AlertDialog",
   "Avatar",
   "Badge",
+  "Breadcrumb",
   "Button",
   "Calendar",
   "Card",
@@ -65,7 +66,6 @@ export const DONE: string[] = [
 
 export const UNTOUCHED: string[] = [
   "AspectRatio",
-  "Breadcrumb",
   "Combobox",
   "Pagination",
   "Resizable",
