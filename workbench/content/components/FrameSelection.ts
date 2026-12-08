@@ -19,7 +19,7 @@ export default {
   @update:selection="({ selectedKeys }) => (selected = selectedKeys)"
   @end:selection="({ selectedKeys }) => (selected = selectedKeys)"
 />`,
-      "vue",
+      "vue-html",
     ),
   ],
   examples: [

@@ -11,7 +11,7 @@ export default {
       "Pressed state",
       "The toggle sets data-state to on or off, which the variants style: the default variant fills with the primary color when pressed, outline and ghost keep their hover look. v-model binds the pressed boolean, update:modelValue reports every press, and default-value starts an uncontrolled toggle pressed.",
       `<UiToggle v-model="watching">Watch</UiToggle>`,
-      "vue",
+      "vue-html",
     ),
   ],
   examples: [

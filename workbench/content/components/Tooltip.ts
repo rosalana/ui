@@ -23,7 +23,7 @@ export default {
       `<UiButton size="icon" aria-label="Share bracket" tooltip="Share bracket">
   <UiIcon name="lucide:share-2" />
 </UiButton>`,
-      "vue",
+      "vue-html",
     ),
   ],
   examples: [

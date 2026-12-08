@@ -27,7 +27,7 @@ export default {
   <h2 class="text-foreground">Project settings</h2>
   <p class="text-theme">Manage your workspace preferences.</p>
 </div>`,
-      "vue",
+      "vue-html",
     ),
     section(
       "custom",

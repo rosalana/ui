@@ -16,7 +16,7 @@ export default {
       `<UiButton>Save changes</UiButton>
 <UiButton variant="outline">Cancel</UiButton>
 <UiButton variant="destructive">Delete project</UiButton>`,
-      "vue",
+      "vue-html",
     ),
     section(
       "motion",
@@ -26,7 +26,7 @@ export default {
   :animate="{ opacity: open ? 1 : 0, scale: open ? 1 : 0.98 }"
   :transition="{ type: 'spring', stiffness: 400, damping: 25 }"
 />`,
-      "vue",
+      "vue-html",
     ),
     section(
       "composition",

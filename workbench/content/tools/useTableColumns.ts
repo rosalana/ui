@@ -56,7 +56,7 @@ if (owner) columns.toggle(owner);`,
       "Resolved columns expose value(row) for the raw dot-path value and content(row) for custom render output or its fallback. Sorting, local search and operations use raw values. HeaderRender takes the table or your chosen header context; ColumnRender takes the row. Keep render functions pure: the current resolver can evaluate them more than once, and a falsy render result falls back to the raw value. Return an explicit VNode when you need a deliberately empty display.",
       `<HeaderRender :column="column" :context="table" />
 <ColumnRender :column="column" :context="row" />`,
-      "vue",
+      "vue-html",
     ),
     section(
       "order",
@@ -94,7 +94,7 @@ columns.remove(extra);`,
     </div>
   </UiCardContent>
 </UiCard>`,
-      "vue",
+      "vue-html",
     ),
   ],
   examples: [

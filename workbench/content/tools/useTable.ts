@@ -69,7 +69,7 @@ table.data.selected;   // Selected rows across pages`,
     </UiTableRow>
   </UiTableBody>
 </UiTable>`,
-      "vue",
+      "vue-html",
     ),
     section(
       "search",
@@ -80,7 +80,7 @@ table.data.selected;   // Selected rows across pages`,
   placeholder="Search projects…"
   @update:model-value="value => { table.search = String(value ?? ''); table.paginator.current = 1; }"
 />`,
-      "vue",
+      "vue-html",
     ),
     section(
       "filters",
@@ -144,7 +144,7 @@ const atEnd = table.paginator.last;`,
   @update:model-value="table.select.toggle(row)"
 />
 <UiButton @click="table.state.select.clear()">Clear selection</UiButton>`,
-      "vue",
+      "vue-html",
     ),
     section(
       "columns",
