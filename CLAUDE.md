@@ -324,6 +324,7 @@ What examples must do:
 - Never add functionality beyond what the component does.
 - Show interaction with other components when it matters (a Label with an Input, toasts next to a dock).
 - Be prepared demos of real use cases, not playgrounds where the reader simulates the use case by hand.
+- Use a generic SaaS context (workspaces, projects, team members, billing, settings, reports). Never a specific domain such as tournaments, matches or teams of players.
 - Keep live state readouts inside the example they belong to — never a separate "State" example.
 - Prefer fewer, meaningful examples over one per prop.
 
