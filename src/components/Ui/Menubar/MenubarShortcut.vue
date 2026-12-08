@@ -2,7 +2,7 @@
 import { tv , type ClassValue } from "tailwind-variants";
 
 const menubarShortcut = tv({
-  base: "ml-auto text-xs tracking-widest text-theme",
+  base: "ml-auto pl-4 text-xs tracking-widest opacity-60",
 });
 
 interface Props {

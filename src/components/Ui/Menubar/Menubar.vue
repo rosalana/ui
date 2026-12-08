@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import type { MenubarRootProps } from "reka-ui";
-import { MenubarRoot, useForwardProps } from "reka-ui";
-import { tv , type ClassValue } from "tailwind-variants";
+import type { MenubarRootEmits, MenubarRootProps } from "reka-ui";
+import { MenubarRoot, useForwardPropsEmits } from "reka-ui";
+import { tv, type ClassValue } from "tailwind-variants";
 
 const menubar = tv({
-  base: "flex h-9 items-center space-x-1 rounded-md border bg-background p-1 shadow-xs",
+  base: [
+    "flex items-center gap-1",
+    "rounded-xl border bg-background p-1",
+    "shadow-[0_2px_8px_-3px,0_4px_20px_-4px] shadow-muted/40",
+  ],
 });
 
 interface Props extends MenubarRootProps {
@@ -12,7 +16,8 @@ interface Props extends MenubarRootProps {
 }
 
 const props = defineProps<Props>();
-const forwarded = useForwardProps(props);
+const emit = defineEmits<MenubarRootEmits>();
+const forwarded = useForwardPropsEmits(props, emit);
 </script>
 
 <template>

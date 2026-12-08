@@ -12,7 +12,14 @@ import { tv , type ClassValue } from "tailwind-variants";
 import UiIcon from "../Icon/Icon.vue";
 
 const menubarCheckboxItem = tv({
-  base: "relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+  base: [
+    "relative flex cursor-pointer select-none items-center gap-1",
+    "rounded-lg py-1.5 pl-8 pr-2 text-sm outline-none border border-transparent",
+    "transition-colors duration-150",
+    "focus:bg-accent focus:border-border/40 focus:text-accent-foreground",
+    "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+    "[&>svg]:size-4 [&>svg]:shrink-0",
+  ],
 });
 
 interface Props extends MenubarCheckboxItemProps {

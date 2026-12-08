@@ -4,7 +4,7 @@ import { MenubarLabel, useForwardProps } from "reka-ui";
 import { tv, type VariantProps , type ClassValue } from "tailwind-variants";
 
 const menubarLabel = tv({
-  base: "px-2 py-1.5 text-sm font-semibold",
+  base: "px-2.5 py-1 text-sm font-semibold text-foreground",
   variants: {
     inset: {
       true: "pl-8",
