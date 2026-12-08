@@ -4,7 +4,7 @@ import { UiIcon } from "@rosalana/ui";
 
 <template>
   <div class="flex flex-wrap items-center justify-center gap-6">
-    <UiIcon name="lucide:trophy" class="size-6" />
+    <UiIcon name="lucide:layout-dashboard" class="size-6" />
     <UiIcon name="mdi:github" class="size-6" />
     <UiIcon name="logos:vue" class="size-6" />
     <UiIcon name="simple-icons:laravel" class="size-6 text-red-500" />

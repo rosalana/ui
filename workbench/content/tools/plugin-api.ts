@@ -8,7 +8,7 @@ export default {
     section(
       "usage",
       "Register once",
-      "createRosalanaApp is a Vue plugin object. Pass an options object or a factory returning options. The plugin registers colors, bundled icons and the global virtual layer.",
+      "createRosalanaApp is a Vue plugin object. Pass an options object or a factory returning options. The plugin registers colors, icon collections and the global virtual layer.",
       `app.use(createRosalanaApp, {
   name: 'Workspace',
   locale: 'en',
@@ -17,12 +17,16 @@ export default {
     ),
     section(
       "icons",
-      "Register local icons",
-      "Built-in Iconify collections are bundled. Register your own SVG markup through the icons option or addLocalIcons, then reference it with the local prefix.",
-      `addLocalIcons({
-  mark: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor"/></svg>',
+      "Register icon collections",
+      "UiIcon loads icons from the Iconify API on its own. The icons option registers Iconify collections up front, so their icons draw without a request: sets from @iconify-json/*, or the app's own SVG files through createIconCollection.",
+      `import { icons as mdi } from '@iconify-json/mdi';
+
+const svgs = import.meta.glob<string>('/resources/icons/*.svg', { query: '?raw', import: 'default', eager: true });
+
+app.use(createRosalanaApp, {
+  icons: [mdi, createIconCollection('app', svgs)],
 });
-// <UiIcon name="local:mark" />`,
+// resources/icons/mark.svg is <UiIcon name="app:mark" />`,
     ),
     section(
       "global",

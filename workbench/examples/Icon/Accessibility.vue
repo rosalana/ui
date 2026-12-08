@@ -7,11 +7,11 @@ import { UiButton, UiIcon } from "@rosalana/ui";
     <!-- Next to a label the icon is decoration -->
     <UiButton variant="outline">
       <UiIcon name="lucide:calendar" aria-hidden="true" />
-      Schedule match
+      Schedule meeting
     </UiButton>
 
     <!-- Alone it needs a name for assistive technology, on its button -->
-    <UiButton size="icon" variant="outline" aria-label="Delete team">
+    <UiButton size="icon" variant="outline" aria-label="Delete project">
       <UiIcon name="lucide:trash-2" aria-hidden="true" />
     </UiButton>
   </div>

@@ -13,7 +13,8 @@ export default defineConfig({
   optimizeDeps: { include: ["vue", "@inertiajs/vue3", "reka-ui", "motion-v"] },
   plugins: [
     documentationCatalog(path.resolve(__dirname, "..")),
-    vue(),
+    // iconify-icon is a web component, not a Vue component
+    vue({ template: { compilerOptions: { isCustomElement: (tag) => tag === "iconify-icon" } } }),
     tailwindcss(),
   ],
   resolve: {

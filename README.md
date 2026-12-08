@@ -689,7 +689,7 @@ Rosalana UI is built with modern frontend technologies:
 | **tailwind-variants** | 3.1+    | Component variant management             |
 | **motion-v**          | 1.10+   | Spring-based animations                  |
 | **Axios**             | 1.11+   | HTTP requests                            |
-| **@iconify/vue**      | 5.0+    | Icon library (supports all Iconify sets) |
+| **iconify-icon**      | 3.0+    | Icon web component (supports all Iconify sets) |
 | **@vueuse/core**      | 14.1+   | Vue composition utilities                |
 
 **Peer Dependencies (required in consuming apps):**

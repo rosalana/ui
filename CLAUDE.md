@@ -185,7 +185,7 @@ reka-ui (headless, accessible)
 - **Structure:** `components/Ui/{Name}/{Name}.vue` or `components/Blocks/{Name}/{Name}.vue`
 - **Base:** Use `reka-ui` primitives for headless/accessible foundation
 - **Styling:** `tailwind-variants` (tv) for variant management
-- **Icons:** Iconify via `@iconify/vue` - supports `mdi:home` or `mdi-home` format
+- **Icons:** Iconify via the `iconify-icon` web component (SSR safe, loads icons from the Iconify API) - supports `mdi:home` or `mdi-home` format; apps register collections up front with the `icons` option of `createRosalanaApp` (their own SVG files through `createIconCollection()`)
 
 ### Ui Component Pattern
 
