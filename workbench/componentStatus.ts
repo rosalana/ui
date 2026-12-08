@@ -20,6 +20,7 @@ export const DONE: string[] = [
   "Chip",
   "CodeBlock",
   "ColorPicker",
+  "ContextMenu",
   "Combobox",
   "Command",
   "DateInput",
@@ -66,5 +67,5 @@ export const UNTOUCHED: string[] = [
 ];
 
 // Everything else is NOT implemented:
-// Collapsible, ContextMenu, HoverCard,
+// Collapsible, HoverCard,
 // Menubar, Tabs
