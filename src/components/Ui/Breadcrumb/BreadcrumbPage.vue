@@ -4,7 +4,7 @@ import { Primitive } from "reka-ui";
 import { tv , type ClassValue } from "tailwind-variants";
 
 const breadcrumbPage = tv({
-  base: "font-normal text-foreground",
+  base: "inline-flex items-center gap-1.5 px-2 py-1 font-medium text-foreground",
 });
 
 interface Props extends PrimitiveProps {

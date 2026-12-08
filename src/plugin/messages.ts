@@ -19,6 +19,7 @@ const en = {
   "command.description": "Search for an action and select a result.",
   close: "Close",
   more: "More",
+  "breadcrumb.label": "Breadcrumb",
 
   "notifications.label": "Notifications",
   "notifications.close": "Close notification",
@@ -158,6 +159,7 @@ const cs: UiMessages = {
   "command.description": "Vyhledejte akci a vyberte výsledek.",
   close: "Zavřít",
   more: "Více",
+  "breadcrumb.label": "Drobečková navigace",
 
   "notifications.label": "Oznámení",
   "notifications.close": "Zavřít oznámení",

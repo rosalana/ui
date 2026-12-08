@@ -4,7 +4,7 @@ import { Primitive } from "reka-ui";
 import { tv , type ClassValue } from "tailwind-variants";
 
 const breadcrumbItem = tv({
-  base: "inline-flex items-center gap-1.5",
+  base: "inline-flex min-w-0 items-center",
 });
 
 interface Props extends PrimitiveProps {

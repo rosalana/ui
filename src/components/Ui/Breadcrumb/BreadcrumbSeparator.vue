@@ -5,7 +5,7 @@ import { tv , type ClassValue } from "tailwind-variants";
 import UiIcon from "../Icon/Icon.vue";
 
 const breadcrumbSeparator = tv({
-  base: "[&>svg]:size-3.5",
+  base: "flex items-center text-theme/60 [&>[data-slot=icon]]:size-3.5",
 });
 
 interface Props extends PrimitiveProps {
