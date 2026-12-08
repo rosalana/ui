@@ -55,6 +55,7 @@ export const DONE: string[] = [
   "Sonner",
   "Switch",
   "Table",
+  "Tabs",
   "TimePicker",
   "Toggle",
   "ToggleGroup",
@@ -79,4 +80,4 @@ export const DEPRECATED: string[] = [
 ];
 
 // Everything else is NOT implemented:
-// Collapsible, Tabs
+// Collapsible
