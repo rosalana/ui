@@ -24,6 +24,7 @@ export const DONE: string[] = [
   "Card",
   "Checkbox",
   "Chip",
+  "Collapsible",
   "CodeBlock",
   "ColorPicker",
   "ContextMenu",
@@ -79,5 +80,4 @@ export const DEPRECATED: string[] = [
   "useFetch",
 ];
 
-// Everything else is NOT implemented:
-// Collapsible
+// Everything else is NOT implemented.
