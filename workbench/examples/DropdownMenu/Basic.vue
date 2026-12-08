@@ -38,9 +38,7 @@ import {
         </UiDropdownMenuItem>
       </UiDropdownMenuGroup>
       <UiDropdownMenuSeparator />
-      <UiDropdownMenuItem
-        class="text-destructive focus:bg-destructive/10 focus:text-destructive"
-      >
+      <UiDropdownMenuItem variant="destructive">
         <UiIcon name="lucide:trash-2" />
         Delete tournament
       </UiDropdownMenuItem>

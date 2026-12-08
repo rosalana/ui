@@ -9,7 +9,7 @@ export default {
     section(
       "anatomy",
       "How a dropdown menu is put together",
-      "UiDropdownMenu holds the open state, UiDropdownMenuTrigger opens it and UiDropdownMenuContent renders the menu in a portal with full keyboard navigation (arrows, type-ahead, Escape). Inside, UiDropdownMenuItem is an action: handle it with @select, and the menu closes afterwards. UiDropdownMenuLabel, UiDropdownMenuSeparator and UiDropdownMenuGroup structure the list, UiDropdownMenuShortcut shows a key hint on the right. Items have no destructive variant; give dangerous actions the text-destructive class as in the first example.",
+      "UiDropdownMenu holds the open state, UiDropdownMenuTrigger opens it and UiDropdownMenuContent renders the menu in a portal with full keyboard navigation (arrows, type-ahead, Escape). Inside, UiDropdownMenuItem is an action: handle it with @select, and the menu closes afterwards. UiDropdownMenuLabel, UiDropdownMenuSeparator and UiDropdownMenuGroup structure the list, UiDropdownMenuShortcut shows a key hint on the right. The destructive variant marks a dangerous action: its text and its hover, border included, turn red.",
     ),
     section(
       "choices",

@@ -17,9 +17,20 @@ const dropdownMenuItem = tv({
     "[&>svg]:size-4 [&>svg]:shrink-0",
   ],
   variants: {
+    variant: {
+      default: "",
+      // Tinted all the way, the border included, so it reads as the same hover
+      destructive: [
+        "text-destructive",
+        "focus:bg-destructive/10 focus:border-destructive/20 focus:text-destructive",
+      ],
+    },
     inset: {
       true: "pl-8",
     },
+  },
+  defaultVariants: {
+    variant: "default",
   },
 });
 
@@ -27,6 +38,7 @@ type DropdownMenuItemVariants = VariantProps<typeof dropdownMenuItem>;
 
 interface Props extends DropdownMenuItemProps {
   class?: ClassValue;
+  variant?: DropdownMenuItemVariants["variant"];
   inset?: DropdownMenuItemVariants["inset"];
 }
 
@@ -39,7 +51,7 @@ const forwarded = useForwardPropsEmits(props, emit);
   <DropdownMenuItem
     data-slot="dropdown-menu-item"
     v-bind="forwarded"
-    :class="[dropdownMenuItem({ inset, class: props.class })]"
+    :class="[dropdownMenuItem({ variant, inset, class: props.class })]"
   >
     <slot />
   </DropdownMenuItem>
