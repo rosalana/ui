@@ -12,16 +12,16 @@ import {
   UiSheetTrigger,
 } from "@rosalana/ui";
 
-const tournaments = [
-  { name: "Spring Cup", icon: "lucide:flower-2", teams: 16, active: true },
-  { name: "Summer League", icon: "lucide:sun", teams: 24, active: false },
-  { name: "Winter Open", icon: "lucide:snowflake", teams: 12, active: false },
+const workspaces = [
+  { name: "Acme Inc.", icon: "lucide:building-2", members: 24, active: true },
+  { name: "Marketing", icon: "lucide:megaphone", members: 8, active: false },
+  { name: "Personal", icon: "lucide:user", members: 1, active: false },
 ];
 
-const match = [
-  { label: "Kick-off", value: "Saturday, 10:00", icon: "lucide:clock" },
-  { label: "Court", value: "Hall B, court 2", icon: "lucide:map-pin" },
-  { label: "Referee", value: "Tomáš Novák", icon: "lucide:flag" },
+const invoice = [
+  { label: "Issued", value: "March 1, 2026", icon: "lucide:calendar" },
+  { label: "Plan", value: "Pro, yearly", icon: "lucide:sparkles" },
+  { label: "Amount", value: "$480.00", icon: "lucide:credit-card" },
 ];
 
 const shareActions = [
@@ -43,12 +43,12 @@ const shareActions = [
       </UiSheetTrigger>
       <UiSheetContent side="right">
         <UiSheetHeader>
-          <UiSheetTitle>Night Owls vs Red Foxes</UiSheetTitle>
-          <UiSheetDescription>Quarter-final of the Spring Cup.</UiSheetDescription>
+          <UiSheetTitle>Invoice #1042</UiSheetTitle>
+          <UiSheetDescription>Billed to Acme Inc.</UiSheetDescription>
         </UiSheetHeader>
-        <UiBadge variant="info" class="self-start">Upcoming</UiBadge>
+        <UiBadge variant="success" class="self-start">Paid</UiBadge>
         <ul class="divide-y rounded-xl border">
-          <li v-for="row in match" :key="row.label" class="flex items-center gap-3 px-4 py-3 text-sm">
+          <li v-for="row in invoice" :key="row.label" class="flex items-center gap-3 px-4 py-3 text-sm">
             <UiIcon :name="row.icon" class="size-4 text-theme" />
             <span class="text-theme">{{ row.label }}</span>
             <span class="ml-auto font-medium">{{ row.value }}</span>
@@ -67,18 +67,18 @@ const shareActions = [
       </UiSheetTrigger>
       <UiSheetContent side="left">
         <UiSheetHeader>
-          <UiSheetTitle>Tournaments</UiSheetTitle>
-          <UiSheetDescription>Switch to another tournament you organize.</UiSheetDescription>
+          <UiSheetTitle>Workspaces</UiSheetTitle>
+          <UiSheetDescription>Switch to another workspace you belong to.</UiSheetDescription>
         </UiSheetHeader>
         <nav class="-mx-2 grid gap-1">
-          <UiSheetClose v-for="item in tournaments" :key="item.name" as-child>
+          <UiSheetClose v-for="item in workspaces" :key="item.name" as-child>
             <button
               class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors hover:bg-muted"
               :class="item.active && 'bg-primary/10 text-primary hover:bg-primary/15'"
             >
               <UiIcon :name="item.icon" class="size-4" />
               <span class="font-medium">{{ item.name }}</span>
-              <span class="ml-auto text-xs" :class="!item.active && 'text-theme'">{{ item.teams }} teams</span>
+              <span class="ml-auto text-xs" :class="!item.active && 'text-theme'">{{ item.members }} members</span>
             </button>
           </UiSheetClose>
         </nav>
@@ -96,14 +96,14 @@ const shareActions = [
       <UiSheetContent side="top">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
           <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-warning/10 text-warning">
-            <UiIcon name="lucide:alarm-clock" class="size-5" />
+            <UiIcon name="lucide:hourglass" class="size-5" />
           </div>
           <UiSheetHeader class="flex-1">
-            <UiSheetTitle>Check-in closes in 30 minutes</UiSheetTitle>
-            <UiSheetDescription>3 teams haven't checked in for the Spring Cup yet.</UiSheetDescription>
+            <UiSheetTitle>Your trial ends in 3 days</UiSheetTitle>
+            <UiSheetDescription>Upgrade to keep your projects and invite more people.</UiSheetDescription>
           </UiSheetHeader>
           <UiSheetClose as-child>
-            <UiButton class="mr-8">Remind teams</UiButton>
+            <UiButton class="mr-8">Upgrade</UiButton>
           </UiSheetClose>
         </div>
       </UiSheetContent>
@@ -119,8 +119,8 @@ const shareActions = [
       </UiSheetTrigger>
       <UiSheetContent side="bottom">
         <UiSheetHeader>
-          <UiSheetTitle>Share the bracket</UiSheetTitle>
-          <UiSheetDescription>Send it to the teams or hang it on the wall.</UiSheetDescription>
+          <UiSheetTitle>Share report</UiSheetTitle>
+          <UiSheetDescription>Send the monthly report to your team.</UiSheetDescription>
         </UiSheetHeader>
         <div class="grid grid-cols-3 gap-2">
           <UiSheetClose v-for="action in shareActions" :key="action.label" as-child>

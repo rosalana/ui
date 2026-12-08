@@ -21,11 +21,11 @@ import {
 
 const open = ref(false);
 const saving = ref(false);
-const name = ref("Marta Kovářová");
-const email = ref("marta@nightowls.club");
-const bio = ref("I organize tournaments and break the bracket on purpose.");
+const name = ref("Jana Nováková");
+const email = ref("jana@acme.com");
+const bio = ref("Product designer, mostly working on onboarding.");
 const publicProfile = ref(true);
-const reminders = ref(true);
+const weeklySummary = ref(true);
 
 // Simulated request: a real app would post the form and close the sheet in onSuccess.
 function save() {
@@ -48,7 +48,7 @@ function save() {
     <UiSheetContent>
       <UiSheetHeader>
         <UiSheetTitle>Edit profile</UiSheetTitle>
-        <UiSheetDescription>Other organizers see this on your public page.</UiSheetDescription>
+        <UiSheetDescription>Your teammates see this on your profile.</UiSheetDescription>
       </UiSheetHeader>
 
       <div class="flex items-center gap-4 rounded-xl border p-4">
@@ -77,16 +77,16 @@ function save() {
       <div class="flex items-center justify-between gap-4">
         <div class="grid gap-1">
           <UiLabel for="profile-public">Public profile</UiLabel>
-          <p class="text-sm text-theme">Anyone can find you by name.</p>
+          <p class="text-sm text-theme">Anyone in the workspace can find you.</p>
         </div>
         <UiSwitch id="profile-public" v-model="publicProfile" />
       </div>
       <div class="flex items-center justify-between gap-4">
         <div class="grid gap-1">
-          <UiLabel for="profile-reminders">Match reminders</UiLabel>
-          <p class="text-sm text-theme">An email the day before every match.</p>
+          <UiLabel for="profile-summary">Weekly summary</UiLabel>
+          <p class="text-sm text-theme">An email with your activity every Monday.</p>
         </div>
-        <UiSwitch id="profile-reminders" v-model="reminders" />
+        <UiSwitch id="profile-summary" v-model="weeklySummary" />
       </div>
 
       <UiSheetFooter>
