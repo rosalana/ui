@@ -18,30 +18,28 @@ import {
   <UiBreadcrumb>
     <UiBreadcrumbList>
       <UiBreadcrumbItem>
-        <UiBreadcrumbLink href="/">Home</UiBreadcrumbLink>
+        <UiBreadcrumbLink href="#">Home</UiBreadcrumbLink>
       </UiBreadcrumbItem>
       <UiBreadcrumbSeparator />
       <UiBreadcrumbItem>
         <UiDropdownMenu>
-          <UiDropdownMenuTrigger
-            class="flex items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <UiBreadcrumbEllipsis />
+          <UiDropdownMenuTrigger as-child>
+            <UiBreadcrumbEllipsis as="button" />
           </UiDropdownMenuTrigger>
           <UiDropdownMenuContent align="start">
-            <UiDropdownMenuItem>Tournaments</UiDropdownMenuItem>
-            <UiDropdownMenuItem>Spring Cup 2026</UiDropdownMenuItem>
-            <UiDropdownMenuItem>Group stage</UiDropdownMenuItem>
+            <UiDropdownMenuItem>Acme Inc.</UiDropdownMenuItem>
+            <UiDropdownMenuItem>Marketing</UiDropdownMenuItem>
+            <UiDropdownMenuItem>Campaigns</UiDropdownMenuItem>
           </UiDropdownMenuContent>
         </UiDropdownMenu>
       </UiBreadcrumbItem>
       <UiBreadcrumbSeparator />
       <UiBreadcrumbItem>
-        <UiBreadcrumbLink href="/matches">Matches</UiBreadcrumbLink>
+        <UiBreadcrumbLink href="#">Spring launch</UiBreadcrumbLink>
       </UiBreadcrumbItem>
       <UiBreadcrumbSeparator />
       <UiBreadcrumbItem>
-        <UiBreadcrumbPage>Hawks vs Northern Lights</UiBreadcrumbPage>
+        <UiBreadcrumbPage>Landing page</UiBreadcrumbPage>
       </UiBreadcrumbItem>
     </UiBreadcrumbList>
   </UiBreadcrumb>

@@ -10,7 +10,7 @@ import {
 } from "@rosalana/ui";
 
 defineProps<{
-  team: { id: number; name: string };
+  project: { id: number; name: string };
 }>();
 </script>
 
@@ -19,18 +19,18 @@ defineProps<{
     <UiBreadcrumbList>
       <UiBreadcrumbItem>
         <UiBreadcrumbLink as-child>
-          <Link href="/teams">Teams</Link>
+          <Link href="/projects">Projects</Link>
         </UiBreadcrumbLink>
       </UiBreadcrumbItem>
       <UiBreadcrumbSeparator />
       <UiBreadcrumbItem>
         <UiBreadcrumbLink as-child>
-          <Link :href="`/teams/${team.id}`">{{ team.name }}</Link>
+          <Link :href="`/projects/${project.id}`">{{ project.name }}</Link>
         </UiBreadcrumbLink>
       </UiBreadcrumbItem>
       <UiBreadcrumbSeparator />
       <UiBreadcrumbItem>
-        <UiBreadcrumbPage>Roster</UiBreadcrumbPage>
+        <UiBreadcrumbPage>Members</UiBreadcrumbPage>
       </UiBreadcrumbItem>
     </UiBreadcrumbList>
   </UiBreadcrumb>

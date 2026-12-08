@@ -14,18 +14,24 @@ import {
   <UiBreadcrumb>
     <UiBreadcrumbList>
       <UiBreadcrumbItem>
-        <UiBreadcrumbLink href="/" class="flex items-center gap-1.5">
-          <UiIcon name="lucide:home" class="size-4" />
+        <UiBreadcrumbLink href="#">
+          <UiIcon name="lucide:house" />
           Home
         </UiBreadcrumbLink>
       </UiBreadcrumbItem>
       <UiBreadcrumbSeparator>/</UiBreadcrumbSeparator>
       <UiBreadcrumbItem>
-        <UiBreadcrumbLink href="/teams">Teams</UiBreadcrumbLink>
+        <UiBreadcrumbLink href="#">
+          <UiIcon name="lucide:folder" />
+          Documents
+        </UiBreadcrumbLink>
       </UiBreadcrumbItem>
       <UiBreadcrumbSeparator>/</UiBreadcrumbSeparator>
       <UiBreadcrumbItem>
-        <UiBreadcrumbPage>Northern Lights</UiBreadcrumbPage>
+        <UiBreadcrumbPage>
+          <UiIcon name="lucide:file-text" />
+          Q1 report.pdf
+        </UiBreadcrumbPage>
       </UiBreadcrumbItem>
     </UiBreadcrumbList>
   </UiBreadcrumb>

@@ -15,18 +15,18 @@ import {
       <UiBreadcrumbItem>
         <!-- Plain anchors here: the docs have no Inertia pages. The app code uses Link. -->
         <UiBreadcrumbLink as-child>
-          <a href="#">Teams</a>
+          <a href="#">Projects</a>
         </UiBreadcrumbLink>
       </UiBreadcrumbItem>
       <UiBreadcrumbSeparator />
       <UiBreadcrumbItem>
         <UiBreadcrumbLink as-child>
-          <a href="#">Northern Lights</a>
+          <a href="#">Website redesign</a>
         </UiBreadcrumbLink>
       </UiBreadcrumbItem>
       <UiBreadcrumbSeparator />
       <UiBreadcrumbItem>
-        <UiBreadcrumbPage>Roster</UiBreadcrumbPage>
+        <UiBreadcrumbPage>Members</UiBreadcrumbPage>
       </UiBreadcrumbItem>
     </UiBreadcrumbList>
   </UiBreadcrumb>
