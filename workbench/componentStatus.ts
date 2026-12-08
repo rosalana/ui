@@ -40,6 +40,7 @@ export const DONE: string[] = [
   "Menubar",
   "NavigationMenu",
   "NumberField",
+  "Pagination",
   "PinInput",
   "Progress",
   "RadioGroup",
@@ -68,7 +69,6 @@ export const DONE: string[] = [
 export const UNTOUCHED: string[] = [
   "AspectRatio",
   "Combobox",
-  "Pagination",
   "Resizable",
 ];
 
