@@ -5,7 +5,14 @@ import { tv, type VariantProps , type ClassValue } from "tailwind-variants";
 import UiIcon from "../Icon/Icon.vue";
 
 const contextMenuSubTrigger = tv({
-  base: "flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+  base: [
+    "flex cursor-default select-none items-center gap-1",
+    "rounded-lg px-2 py-1.5 text-sm outline-none border border-transparent",
+    "transition-colors duration-150",
+    "focus:bg-accent focus:border-border/40 data-[state=open]:bg-accent data-[state=open]:border-border/40",
+    "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+    "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  ],
   variants: {
     inset: {
       true: "pl-8",
@@ -13,7 +20,9 @@ const contextMenuSubTrigger = tv({
   },
 });
 
-type ContextMenuSubTriggerVariants = VariantProps<typeof contextMenuSubTrigger>;
+type ContextMenuSubTriggerVariants = VariantProps<
+  typeof contextMenuSubTrigger
+>;
 
 interface Props extends ContextMenuSubTriggerProps {
   class?: ClassValue;
@@ -31,6 +40,6 @@ const forwarded = useForwardProps(props);
     :class="[contextMenuSubTrigger({ inset, class: props.class })]"
   >
     <slot />
-    <UiIcon name="lucide:chevron-right" class="ml-auto size-4" />
+    <UiIcon name="lucide:chevron-right" class="ml-auto" />
   </ContextMenuSubTrigger>
 </template>

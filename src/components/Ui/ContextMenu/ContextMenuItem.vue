@@ -1,14 +1,32 @@
 <script setup lang="ts">
-import type { ContextMenuItemProps } from "reka-ui";
-import { ContextMenuItem, useForwardProps } from "reka-ui";
-import { tv, type VariantProps , type ClassValue } from "tailwind-variants";
+import type { ContextMenuItemEmits, ContextMenuItemProps } from "reka-ui";
+import { ContextMenuItem, useForwardPropsEmits } from "reka-ui";
+import { tv, type VariantProps, type ClassValue } from "tailwind-variants";
 
 const contextMenuItem = tv({
-  base: "relative flex cursor-default select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&>svg]:size-4 [&>svg]:shrink-0",
+  base: [
+    "relative flex cursor-pointer select-none items-center gap-1",
+    "rounded-lg px-2 py-1.5 text-sm outline-none border border-transparent",
+    "transition-colors duration-150",
+    "focus:bg-accent focus:border-border/40 focus:text-accent-foreground",
+    "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+    "[&>svg]:size-4 [&>svg]:shrink-0",
+  ],
   variants: {
+    variant: {
+      default: "",
+      // Tinted all the way, the border included, so it reads as the same hover
+      destructive: [
+        "text-destructive",
+        "focus:bg-destructive/10 focus:border-destructive/20 focus:text-destructive",
+      ],
+    },
     inset: {
       true: "pl-8",
     },
+  },
+  defaultVariants: {
+    variant: "default",
   },
 });
 
@@ -16,18 +34,20 @@ type ContextMenuItemVariants = VariantProps<typeof contextMenuItem>;
 
 interface Props extends ContextMenuItemProps {
   class?: ClassValue;
+  variant?: ContextMenuItemVariants["variant"];
   inset?: ContextMenuItemVariants["inset"];
 }
 
 const props = defineProps<Props>();
-const forwarded = useForwardProps(props);
+const emit = defineEmits<ContextMenuItemEmits>();
+const forwarded = useForwardPropsEmits(props, emit);
 </script>
 
 <template>
   <ContextMenuItem
     data-slot="context-menu-item"
     v-bind="forwarded"
-    :class="[contextMenuItem({ inset, class: props.class })]"
+    :class="[contextMenuItem({ variant, inset, class: props.class })]"
   >
     <slot />
   </ContextMenuItem>

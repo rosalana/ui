@@ -4,7 +4,7 @@ import { ContextMenuSeparator, useForwardProps } from "reka-ui";
 import { tv , type ClassValue } from "tailwind-variants";
 
 const contextMenuSeparator = tv({
-  base: "-mx-1 my-1 h-px bg-border",
+  base: "-mx-1.5 my-1.5 h-px bg-border",
 });
 
 interface Props extends ContextMenuSeparatorProps {

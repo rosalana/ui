@@ -33,9 +33,7 @@ import {
         Archive
       </UiContextMenuItem>
       <UiContextMenuSeparator />
-      <UiContextMenuItem
-        class="text-destructive focus:bg-destructive/10 focus:text-destructive"
-      >
+      <UiContextMenuItem variant="destructive">
         <UiIcon name="lucide:trash-2" />
         Delete team
       </UiContextMenuItem>
