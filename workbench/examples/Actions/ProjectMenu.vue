@@ -26,7 +26,7 @@ const items = [
   {
     label: "Delete",
     icon: "lucide:trash-2",
-    class: "text-destructive",
+    danger: true,
     onClick: () => sonner.error("Project deleted"),
   },
 ];

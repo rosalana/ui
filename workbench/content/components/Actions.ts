@@ -10,7 +10,7 @@ export default {
     section(
       "items",
       "Items",
-      "items is an array, a ref or a getter returning either. A getter is evaluated again whenever the state it reads changes, so hidden and disabled can follow your data. An item can have label, icon, class (e.g. text-destructive), onClick, disabled, hidden, children, divider and preserve. Items are keyed by their label, so keep the labels in one menu unique.",
+      "items is an array, a ref or a getter returning either. A getter is evaluated again whenever the state it reads changes, so hidden and disabled can follow your data. An item can have label, icon, shortcut, onClick, disabled, hidden, children, divider and preserve, heading for a title over the items that follow, checked for a checkbox item and danger for a destructive one. The same items open on a right-click with useContextMenu. Items are keyed by their label, so keep the labels in one menu unique.",
     ),
     section(
       "open",

@@ -44,7 +44,7 @@ function actionsFor(member: (typeof members.value)[number]) {
       icon: "lucide:user-minus",
       disabled: member.archived,
       hidden: !canManage,
-      class: "text-destructive",
+      danger: true,
       onClick: () => sonner.error(`${member.name} removed`),
     },
   ];
