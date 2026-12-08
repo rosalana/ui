@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  UiIcon,
   UiMenubar,
   UiMenubarContent,
   UiMenubarItem,
@@ -13,37 +14,78 @@ import {
 <template>
   <UiMenubar>
     <UiMenubarMenu>
-      <UiMenubarTrigger>Tournament</UiMenubarTrigger>
-      <UiMenubarContent>
+      <UiMenubarTrigger>File</UiMenubarTrigger>
+      <UiMenubarContent class="w-56">
         <UiMenubarItem>
-          New tournament
+          <UiIcon name="lucide:file-plus" />
+          New document
           <UiMenubarShortcut>⌘N</UiMenubarShortcut>
         </UiMenubarItem>
         <UiMenubarItem>
+          <UiIcon name="lucide:folder-open" />
+          Open…
+          <UiMenubarShortcut>⌘O</UiMenubarShortcut>
+        </UiMenubarItem>
+        <UiMenubarItem>
+          <UiIcon name="lucide:copy" />
           Duplicate
           <UiMenubarShortcut>⌘D</UiMenubarShortcut>
         </UiMenubarItem>
-        <UiMenubarItem disabled>Archive</UiMenubarItem>
+        <UiMenubarItem disabled>
+          <UiIcon name="lucide:archive" />
+          Archive
+        </UiMenubarItem>
         <UiMenubarSeparator />
-        <UiMenubarItem
-          class="text-destructive focus:bg-destructive/10 focus:text-destructive"
-        >
+        <UiMenubarItem variant="destructive">
+          <UiIcon name="lucide:trash-2" />
           Delete
         </UiMenubarItem>
       </UiMenubarContent>
     </UiMenubarMenu>
+
     <UiMenubarMenu>
-      <UiMenubarTrigger>Teams</UiMenubarTrigger>
-      <UiMenubarContent>
-        <UiMenubarItem>Add team</UiMenubarItem>
-        <UiMenubarItem>Import roster</UiMenubarItem>
+      <UiMenubarTrigger>Edit</UiMenubarTrigger>
+      <UiMenubarContent class="w-56">
+        <UiMenubarItem>
+          <UiIcon name="lucide:undo-2" />
+          Undo
+          <UiMenubarShortcut>⌘Z</UiMenubarShortcut>
+        </UiMenubarItem>
+        <UiMenubarItem>
+          <UiIcon name="lucide:redo-2" />
+          Redo
+          <UiMenubarShortcut>⇧⌘Z</UiMenubarShortcut>
+        </UiMenubarItem>
+        <UiMenubarSeparator />
+        <UiMenubarItem>
+          <UiIcon name="lucide:scissors" />
+          Cut
+          <UiMenubarShortcut>⌘X</UiMenubarShortcut>
+        </UiMenubarItem>
+        <UiMenubarItem>
+          <UiIcon name="lucide:clipboard" />
+          Paste
+          <UiMenubarShortcut>⌘V</UiMenubarShortcut>
+        </UiMenubarItem>
       </UiMenubarContent>
     </UiMenubarMenu>
+
     <UiMenubarMenu>
       <UiMenubarTrigger>Help</UiMenubarTrigger>
-      <UiMenubarContent>
-        <UiMenubarItem>Rules</UiMenubarItem>
-        <UiMenubarItem>Contact support</UiMenubarItem>
+      <UiMenubarContent class="w-56">
+        <UiMenubarItem>
+          <UiIcon name="lucide:book-open" />
+          Documentation
+        </UiMenubarItem>
+        <UiMenubarItem>
+          <UiIcon name="lucide:keyboard" />
+          Keyboard shortcuts
+          <UiMenubarShortcut>⌘/</UiMenubarShortcut>
+        </UiMenubarItem>
+        <UiMenubarItem>
+          <UiIcon name="lucide:life-buoy" />
+          Contact support
+        </UiMenubarItem>
       </UiMenubarContent>
     </UiMenubarMenu>
   </UiMenubar>

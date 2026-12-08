@@ -9,19 +9,19 @@ export default {
     section(
       "behavior",
       "How a menubar behaves",
-      "The menubar acts as one control: once a menu is open, hovering or pressing the arrow keys moves to the neighbouring menu. Content supports the same items as UiDropdownMenu: items, shortcuts, labels, separators, checkbox and radio items, and submenus. Items have no destructive variant; give dangerous actions the text-destructive class.",
+      "The menubar acts as one control: once a menu is open, hovering or pressing the arrow keys moves to the neighbouring menu. Its menus take the same items as UiDropdownMenu.",
     ),
   ],
   examples: [
     {
       file: "Basic",
       title: "Application menu",
-      description: "Three menus with shortcuts, a disabled item and a destructive command.",
+      description: "Menus with icons, shortcuts, a disabled item and a destructive one.",
     },
     {
       file: "Choices",
       title: "Checkbox, radio and submenu",
-      description: "A View menu with toggles and a layout choice, and an Export menu with a submenu.",
+      description: "Toggles and a density choice in View, a submenu in Share.",
     },
   ],
 } satisfies ComponentArticle;
