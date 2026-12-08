@@ -2,6 +2,8 @@
 import { computed } from "vue";
 import {
   UiBadge,
+  UiButton,
+  UiIcon,
   UiAlert,
   UiAlertTitle,
   UiAlertDescription,
@@ -11,6 +13,12 @@ import {
   UiAccordionContent,
   UiCodeBlock,
   UiCodeBlockGroup,
+  UiTable,
+  UiTableHeader,
+  UiTableBody,
+  UiTableRow,
+  UiTableHead,
+  UiTableCell,
   UiTocIsland,
   type TocHeading,
 } from "@rosalana/ui";
@@ -47,6 +55,10 @@ const index = computed(() =>
 );
 const previous = computed(() => sequence.value[index.value - 1]);
 const next = computed(() => sequence.value[index.value + 1]);
+/** Splits a table cell on backticks: odd parts are inline code. */
+function inlineCode(cell: string) {
+  return cell.split("`").map((text, i) => ({ text, code: i % 2 === 1 }));
+}
 function anchor(id: string) {
   return `#/${props.page.id}/${id}`;
 }
@@ -89,6 +101,21 @@ function onSelect(id: string) {
           </UiBadge>
         </div>
         <p class="document-description">{{ page.description }}</p>
+        <div v-if="page.links?.length" class="document-links">
+          <UiButton
+            v-for="link in page.links"
+            :key="link.href"
+            as="a"
+            :href="link.href"
+            target="_blank"
+            rel="noopener"
+            variant="outline"
+            size="sm"
+          >
+            <UiIcon v-if="link.icon" class="size-4" :name="link.icon" />
+            {{ link.label }}
+          </UiButton>
+        </div>
       </header>
       <UiAlert
         v-if="page.status && statusTexts[page.status].warning"
@@ -123,6 +150,30 @@ function onSelect(id: string) {
           <a :href="anchor(section.id)">{{ section.title }}</a>
         </h2>
         <p v-if="section.text" class="doc-paragraph">{{ section.text }}</p>
+        <div v-if="section.table" class="doc-table">
+          <UiTable>
+            <UiTableHeader>
+              <UiTableRow>
+                <UiTableHead
+                  v-for="column in section.table.columns"
+                  :key="column"
+                >
+                  {{ column }}
+                </UiTableHead>
+              </UiTableRow>
+            </UiTableHeader>
+            <UiTableBody>
+              <UiTableRow v-for="(row, r) in section.table.rows" :key="r">
+                <UiTableCell v-for="(cell, c) in row" :key="c">
+                  <template v-for="(part, p) in inlineCode(cell)" :key="p">
+                    <code v-if="part.code">{{ part.text }}</code>
+                    <template v-else>{{ part.text }}</template>
+                  </template>
+                </UiTableCell>
+              </UiTableRow>
+            </UiTableBody>
+          </UiTable>
+        </div>
         <IntegrationPreview
           v-if="
             page.integration && section.id === 'integration' && section.code

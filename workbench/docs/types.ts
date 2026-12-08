@@ -34,6 +34,13 @@ export interface DocSection {
   language?: string;
   /** Code split into files, shown as one code block with a tab per file. */
   files?: DocCodeFile[];
+  /** Shown between the text and the code. */
+  table?: DocTable;
+}
+/** Cells are plain text, `backticks` render as inline code. */
+export interface DocTable {
+  columns: string[];
+  rows: string[][];
 }
 export interface DocCodeFile {
   filename: string;
@@ -71,4 +78,12 @@ export interface DocPage {
   examples?: DocExampleEntry[];
   integration?: boolean;
   status?: DocStatus;
+  /** External links shown under the description, e.g. the full docs of a re-exported package. */
+  links?: DocLink[];
+}
+export interface DocLink {
+  label: string;
+  href: string;
+  /** Iconify name, e.g. `mdi:github`. */
+  icon?: string;
 }

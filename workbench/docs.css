@@ -166,6 +166,19 @@ body {
   max-width: 65ch;
   margin: 15px 0 0;
 }
+.doc-table {
+  margin: 0 0 20px;
+}
+.doc-table code {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.document-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
 .doc-section {
   margin: 42px 0;
   scroll-margin-top: 30px;
