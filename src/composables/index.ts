@@ -15,3 +15,4 @@ export * from "./useShortcuts";
 export * from "./useColorConverter";
 export * from "./useSelect";
 export * from "./useLocale";export * from "./useDate";
+export * from "./usePredictedProgress";
