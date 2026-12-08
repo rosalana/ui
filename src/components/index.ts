@@ -49,6 +49,8 @@ export { default as UiBreadcrumbLink } from "./Ui/Breadcrumb/BreadcrumbLink.vue"
 export { default as UiBreadcrumbPage } from "./Ui/Breadcrumb/BreadcrumbPage.vue";
 export { default as UiBreadcrumbSeparator } from "./Ui/Breadcrumb/BreadcrumbSeparator.vue";
 export { default as UiBreadcrumbEllipsis } from "./Ui/Breadcrumb/BreadcrumbEllipsis.vue";
+export { useBreadcrumbs } from "./Ui/Breadcrumb/useBreadcrumbs";
+export type { Crumb } from "./Ui/Breadcrumb/types";
 
 // Button
 export { default as UiButton } from "./Ui/Button/Button.vue";
