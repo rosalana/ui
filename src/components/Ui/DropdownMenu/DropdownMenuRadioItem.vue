@@ -33,7 +33,7 @@ const forwarded = useForwardProps(props);
   >
     <span class="absolute left-2 flex size-3.5 items-center justify-center">
       <DropdownMenuItemIndicator>
-        <span class="size-2 rounded-full bg-current" />
+        <span class="block size-2 rounded-full bg-current" />
       </DropdownMenuItemIndicator>
     </span>
     <slot />
