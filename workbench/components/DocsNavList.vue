@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { DocPage } from "../docs/types";
 import type { DocsNavSection } from "./DocsNav.vue";
-import { useDocsLocale } from "../docs/locale";
+import { statusTexts, useDocsLocale } from "../docs/locale";
 
 defineProps<{
   sections: DocsNavSection[];
@@ -10,13 +10,7 @@ defineProps<{
 const { t } = useDocsLocale();
 
 const statusLabel = (status: NonNullable<DocPage["status"]>) =>
-  t(
-    status === "done"
-      ? "ready"
-      : status === "untouched"
-        ? "review"
-        : "unavailable",
-  );
+  t(statusTexts[status].label);
 </script>
 
 <template>

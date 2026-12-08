@@ -1,6 +1,6 @@
 import catalog from "virtual:workbench-catalog";
 import type { Article, ComponentArticle } from "../content/schema";
-import type { DocExample, DocExampleEntry, DocPage, ExportApi } from "./types";
+import type { DocExample, DocExampleEntry, DocPage, DocStatus, ExportApi } from "./types";
 
 const slug = (text: string) =>
   text
@@ -20,7 +20,15 @@ const componentNotes = Object.fromEntries(
     article.default,
   ]),
 );
-import { DONE, UNTOUCHED } from "../componentStatus";
+import { DEPRECATED, DONE, UNTOUCHED } from "../componentStatus";
+
+/** Status of a page from componentStatus.ts. Only Ui components fall back to "unimplemented". */
+function statusOf(id: string, kind: DocPage["kind"]): DocStatus | undefined {
+  if (DEPRECATED.includes(id)) return "deprecated";
+  if (DONE.includes(id)) return "done";
+  if (UNTOUCHED.includes(id)) return "untouched";
+  return kind === "component" ? "unimplemented" : undefined;
+}
 
 const articles = import.meta.glob<{ default: Article }>(
   "../content/{guides,tools}/*.ts",
@@ -88,15 +96,7 @@ const componentPages: DocPage[] = [...familyMap].map(([name, components]) => {
   const guidance =
     article?.guidance ?? "See the public API and complete example below.";
   const kind = components[0].kind === "block" ? "block" : "component";
-  const statusName = name === "RangeCalendar" ? "Calendar" : name;
-  const status =
-    kind === "block"
-      ? undefined
-      : DONE.includes(statusName)
-        ? "done"
-        : UNTOUCHED.includes(statusName)
-          ? "untouched"
-          : "unimplemented";
+  const status = statusOf(name === "RangeCalendar" ? "Calendar" : name, kind);
   return {
     id: name,
     title: name.replace(/([a-z])([A-Z])/g, "$1 $2"),
@@ -140,6 +140,7 @@ const articlePages: DocPage[] = Object.entries(articles).map(
             : ["sandbox", "local", "plugin-api"].includes(id)
               ? "Integration"
               : "Composables",
+      status: statusOf(id, kind),
       symbols,
       examples: exampleEntries(module.default.examples),
     };

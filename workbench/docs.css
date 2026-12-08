@@ -101,6 +101,9 @@ body {
 .status-dot.untouched {
   background: #d69b38;
 }
+.status-dot.deprecated {
+  background: #d4574f;
+}
 .status-dot.unimplemented {
   border: 1px solid #b3bac5;
   background: transparent;

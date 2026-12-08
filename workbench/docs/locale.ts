@@ -1,4 +1,5 @@
 import { useLocale } from "../../src/composables/useLocale";
+import type { DocStatus } from "./types";
 // Documentation chrome lives in the workbench; it does not ship in the library.
 const en = {
   overviewGuidesDescription:
@@ -81,11 +82,14 @@ const en = {
   ready: "Ready",
   review: "Needs review",
   unavailable: "Not implemented",
+  deprecated: "Deprecated",
   block: "Composed block",
   warningReview:
     "This component is usable but has not been fully reviewed against Rosalana UI standards. Verify behavior before using it in an application.",
   warningUnavailable:
     "This component has not been implemented to Rosalana UI standards. Its live examples and API are available for evaluation; review its behavior before adopting it.",
+  warningDeprecated:
+    "This API is deprecated and will be removed. Do not use it in new code and move existing code away from it.",
   warningBlock:
     "Blocks compose several primitives and are not covered by the Ui component readiness list. Review their dependencies and application requirements before adopting them.",
   props: "Props",
@@ -228,11 +232,14 @@ const cs: Record<keyof typeof en, string> = {
   ready: "Připraveno",
   review: "Vyžaduje kontrolu",
   unavailable: "Neimplementováno",
+  deprecated: "Zastaralé",
   block: "Složený blok",
   warningReview:
     "Komponenta je použitelná, ale zatím neprošla úplnou kontrolou standardů Rosalana UI. Před nasazením ověř její chování.",
   warningUnavailable:
     "Komponenta zatím není implementovaná podle standardů Rosalana UI. Živé ukázky a API slouží k vyzkoušení. Před nasazením ověř její chování.",
+  warningDeprecated:
+    "Toto API je zastaralé a bude odstraněno. Nepoužívej ho v novém kódu a stávající kód z něj převeď.",
   warningBlock:
     "Bloky skládají více primitiv a nejsou součástí seznamu stavů Ui komponent. Před použitím ověř jejich závislosti a požadavky na aplikaci.",
   props: "Vlastnosti",
@@ -293,6 +300,14 @@ const cs: Record<keyof typeof en, string> = {
   goHome: "Přejít na úvod",
   locale: "Jazyk dokumentace",
 };
+/** Label and warning of every page status, shared by the navigation, catalog and pages. */
+export const statusTexts = {
+  done: { label: "ready", warning: undefined },
+  untouched: { label: "review", warning: "warningReview" },
+  unimplemented: { label: "unavailable", warning: "warningUnavailable" },
+  deprecated: { label: "deprecated", warning: "warningDeprecated" },
+} as const satisfies Record<DocStatus, { label: keyof typeof en; warning?: keyof typeof en }>;
+
 export function useDocsLocale() {
   const { language } = useLocale();
   return {

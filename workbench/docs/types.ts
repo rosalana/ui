@@ -47,6 +47,8 @@ export interface DocExample {
 export interface DocExampleEntry extends DocExample {
   id: string;
 }
+export type DocStatus = "done" | "untouched" | "unimplemented" | "deprecated";
+
 export interface DocPage {
   id: string;
   title: string;
@@ -58,5 +60,5 @@ export interface DocPage {
   symbols?: ExportApi[];
   examples?: DocExampleEntry[];
   integration?: boolean;
-  status?: "done" | "untouched" | "unimplemented";
+  status?: DocStatus;
 }

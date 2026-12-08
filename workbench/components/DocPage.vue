@@ -15,12 +15,19 @@ import {
 } from "@rosalana/ui";
 import type { DocPage } from "../docs/types";
 import { pagesForSection, sectionForPage } from "../docs/registry";
-import { useDocsLocale } from "../docs/locale";
+import { statusTexts, useDocsLocale } from "../docs/locale";
 import IntegrationPreview from "./IntegrationPreview.vue";
 import ApiReference from "./ApiReference.vue";
 import Example from "./Example.vue";
 const props = defineProps<{ page: DocPage }>();
 const { t } = useDocsLocale();
+const statusVariant = computed(() =>
+  props.page.status === "done"
+    ? "success"
+    : props.page.status === "deprecated"
+      ? "destructive"
+      : "warning",
+);
 const contents = computed(() => [
   ...props.page.sections.map((s) => ({ id: s.id, title: s.title })),
   ...(props.page.examples?.length
@@ -68,17 +75,9 @@ function onSelect(id: string) {
           <UiBadge
             v-if="page.status"
             size="sm"
-            :variant="page.status === 'done' ? 'success' : 'warning'"
+            :variant="statusVariant"
           >
-            {{
-              t(
-                page.status === "done"
-                  ? "ready"
-                  : page.status === "untouched"
-                    ? "review"
-                    : "unavailable",
-              )
-            }}
+            {{ t(statusTexts[page.status].label) }}
           </UiBadge>
           <UiBadge
             v-else-if="page.kind === 'block'"
@@ -91,21 +90,13 @@ function onSelect(id: string) {
         <p class="document-description">{{ page.description }}</p>
       </header>
       <UiAlert
-        v-if="page.status && page.status !== 'done'"
-        variant="warning"
+        v-if="page.status && statusTexts[page.status].warning"
+        :variant="page.status === 'deprecated' ? 'danger' : 'warning'"
         class="my-6"
       >
-        <UiAlertTitle>
-          {{ t(page.status === "untouched" ? "review" : "unavailable") }}
-        </UiAlertTitle>
+        <UiAlertTitle>{{ t(statusTexts[page.status].label) }}</UiAlertTitle>
         <UiAlertDescription>
-          {{
-            t(
-              page.status === "untouched"
-                ? "warningReview"
-                : "warningUnavailable",
-            )
-          }}
+          {{ t(statusTexts[page.status].warning!) }}
         </UiAlertDescription>
       </UiAlert>
       <UiAlert v-if="page.kind === 'block'" variant="info" class="my-6">

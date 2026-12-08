@@ -2,7 +2,8 @@
 import { computed, ref } from "vue";
 import { UiCard, UiInput, UiButton, UiIcon, UiBadge } from "@rosalana/ui";
 import { categories, type DocumentationSection } from "../docs/registry";
-import { useDocsLocale } from "../docs/locale";
+import { statusTexts, useDocsLocale } from "../docs/locale";
+import type { DocStatus } from "../docs/types";
 import { useOverviewSections } from "../docs/overview";
 
 const props = defineProps<{ section: DocumentationSection }>();
@@ -30,14 +31,7 @@ const groups = computed(() =>
 const categoryCount = computed(
   () => new Set(current.value.pages.map((page) => page.group)).size,
 );
-const statusLabel = (status: "done" | "untouched" | "unimplemented") =>
-  t(
-    status === "done"
-      ? "ready"
-      : status === "untouched"
-        ? "review"
-        : "unavailable",
-  );
+const statusLabel = (status: DocStatus) => t(statusTexts[status].label);
 </script>
 
 <template>
