@@ -183,6 +183,7 @@ function onSelect(id: string) {
           "
           :name="page.id"
           :code="section.code"
+          :language="section.language ?? 'ts'"
         />
         <UiCodeBlockGroup
           v-else-if="section.files"

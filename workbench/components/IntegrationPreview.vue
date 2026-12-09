@@ -5,7 +5,7 @@ import {
   UiCodeBlockPreview,
 } from "@rosalana/ui";
 import { useDocsLocale } from "../docs/locale";
-defineProps<{ name: string; code: string }>();
+defineProps<{ name: string; code: string; language: string }>();
 const { t } = useDocsLocale();
 </script>
 <template>
@@ -18,6 +18,6 @@ const { t } = useDocsLocale();
         :style="{ height: name === 'SideNav' ? '520px' : '460px' }"
       />
     </UiCodeBlockPreview>
-    <UiCodeBlock :code="code" language="vue" />
+    <UiCodeBlock :code="code" :language="language" />
   </UiCodeBlockGroup>
 </template>
