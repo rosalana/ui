@@ -21,7 +21,9 @@ const switchThumb = tv({
     "pointer-events-none block size-4 rounded-full",
     "bg-background ring-0 shadow-lg",
     "flex items-center justify-center",
-    "transition-all duration-150 ease-in-out",
+    // Colors only. motion moves the thumb; a CSS transition on transform replayed the whole move
+    // from the start once motion wrote the final position, which showed on phones as a double switch.
+    "transition-colors duration-150 ease-in-out",
     "data-[state=unchecked]:bg-border data-[state=checked]:text-primary data-[state=unchecked]:text-background",
     "data-[state=unchecked]:[&>div]:bg-background data-[state=checked]:[&>div]:bg-primary",
     "data-[state=checked]:[&>div]:h-2 data-[state=checked]:[&>div]:w-1",
@@ -51,11 +53,7 @@ const forwarded = useForwardPropsEmits(props, emit);
   >
     <SwitchThumb :class="switchThumb()" as-child>
       <motion.div
-        :animate="
-          modelValue === (props.trueValue ?? true)
-            ? { transform: 'translateX(16px)' }
-            : { transform: 'translateX(2px)' }
-        "
+        :animate="modelValue === (props.trueValue ?? true) ? { x: 16 } : { x: 2 }"
         :transition="{
           duration: 0.15,
           stiffness: 500,
