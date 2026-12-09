@@ -36,7 +36,7 @@ defineShortcuts({
     {
       file: "Dialog",
       title: "Command palette",
-      description: "UiCommandDialog opened by the button or by ⌘K.",
+      description: "UiCommandDialog opened by the button or by ⌘J (⌘K belongs to the search of these docs).",
     },
     {
       file: "Remote",

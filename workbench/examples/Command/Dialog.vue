@@ -17,9 +17,9 @@ import {
 const sonner = useSonner();
 const open = ref(false);
 
-// ⌘K on macOS, Ctrl+K elsewhere.
+// ⌘J on macOS, Ctrl+J elsewhere. An app usually takes meta_k (⌘K), these docs already use it for their search.
 defineShortcuts({
-  meta_k: {
+  meta_j: {
     usingInput: true,
     handler: () => (open.value = !open.value),
   },
@@ -36,7 +36,7 @@ function go(page: string) {
     <UiButton variant="outline" @click="open = true">
       <UiIcon name="lucide:search" />
       Search
-      <UiCommandShortcut class="ml-4">⌘K</UiCommandShortcut>
+      <UiCommandShortcut class="ml-4">⌘J</UiCommandShortcut>
     </UiButton>
 
     <UiCommandDialog v-model:open="open">
@@ -48,13 +48,13 @@ function go(page: string) {
             <UiIcon name="lucide:layout-dashboard" />
             Dashboard
           </UiCommandItem>
-          <UiCommandItem value="Tournaments" @select="go('Tournaments')">
-            <UiIcon name="lucide:trophy" />
-            Tournaments
+          <UiCommandItem value="Projects" @select="go('Projects')">
+            <UiIcon name="lucide:folder-kanban" />
+            Projects
           </UiCommandItem>
-          <UiCommandItem value="Teams" @select="go('Teams')">
+          <UiCommandItem value="Team" @select="go('Team')">
             <UiIcon name="lucide:users" />
-            Teams
+            Team
           </UiCommandItem>
         </UiCommandGroup>
         <UiCommandGroup heading="Account">
