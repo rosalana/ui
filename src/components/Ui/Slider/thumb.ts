@@ -42,7 +42,9 @@ export const thumbDot = tv({
   base: [
     // Presses go to the thumb itself
     "pointer-events-none block size-full rounded-full",
-    "bg-white shadow-[0_1px_4px_rgba(0,0,0,0.25),0_2px_8px_rgba(0,0,0,0.10)]",
-    "border border-black/10 ring-2 ring-white/50",
+    // Theme colors. In dark mode the shadow can't lift it off the page, a light border and ring outline it.
+    "bg-background shadow-[0_1px_4px_rgba(0,0,0,0.25),0_2px_8px_rgba(0,0,0,0.10)]",
+    "border border-border ring-2 ring-background/50",
+    "dark:ring-foreground/20 dark:border-foreground/30",
   ],
 });
