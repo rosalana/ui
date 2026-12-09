@@ -62,7 +62,7 @@ const colorPickerPreset = tv({
 
 /** The dot of a picked preset. */
 const colorPickerPresetDot = tv({
-  base: "absolute inset-0 m-auto block size-2 rounded-full bg-white",
+  base: "absolute inset-0 m-auto block size-2 rounded-full bg-background",
 });
 
 /** The color disc: small inside the ring, grows a bit on hover and fills the whole preset once picked. */
