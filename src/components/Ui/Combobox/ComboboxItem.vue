@@ -4,12 +4,12 @@ import {
   ComboboxItemIndicator,
   injectComboboxRootContext,
 } from "reka-ui";
-import { computed, ref } from "vue";
+import { computed, inject, ref } from "vue";
 import { tv, type ClassValue } from "tailwind-variants";
 import { motion } from "motion-v";
 import UiIcon from "../Icon/Icon.vue";
 import UiComboboxShortcut from "./ComboboxShortcut.vue";
-import type { ComboboxItem } from "./context";
+import { COMBOBOX_CONTEXT, type ComboboxItem } from "./context";
 
 const comboboxItem = tv({
   base: [
@@ -19,6 +19,8 @@ const comboboxItem = tv({
     "data-[highlighted]:text-accent-foreground",
     "data-[disabled]:pointer-events-none data-[disabled]:text-theme-500",
     "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+    // An inline pointer-events on the content can't let an item of a closing list be picked
+    "group-data-[state=closed]:pointer-events-none",
   ],
 });
 
@@ -35,6 +37,7 @@ defineSlots<{
 }>();
 
 const { highlightedElement } = injectComboboxRootContext();
+const context = inject(COMBOBOX_CONTEXT, null);
 
 const itemRef = ref<{ $el: HTMLElement } | null>(null);
 const isHighlighted = computed(
@@ -63,7 +66,7 @@ const isHighlighted = computed(
         layout-id="combobox-highlight"
         aria-hidden="true"
         class="absolute inset-0 -z-10 rounded-lg border border-border/40 bg-accent"
-        :transition="{ type: 'spring', stiffness: 500, damping: 35 }"
+        :transition="context?.opening.value ? { duration: 0 } : { type: 'spring', stiffness: 500, damping: 35 }"
       />
 
       <slot :item="item">
@@ -72,9 +75,10 @@ const isHighlighted = computed(
         <UiComboboxShortcut v-if="item.shortcut">{{ item.shortcut }}</UiComboboxShortcut>
       </slot>
 
+      <!-- Hidden while the list closes, or the check would pop in on the new item during the exit -->
       <ComboboxItemIndicator as-child>
         <motion.span
-          class="absolute right-2.5 flex text-primary"
+          class="absolute right-2.5 flex text-primary group-data-[state=closed]:invisible"
           :initial="{ opacity: 0, scale: 0.5 }"
           :animate="{ opacity: 1, scale: 1 }"
           :transition="{ type: 'spring', stiffness: 500, damping: 25 }"

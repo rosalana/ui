@@ -66,6 +66,11 @@ export interface ComboboxContext {
   labelOf: (value: unknown) => string | undefined;
   /** Every option of `items`, flat. */
   options: ComputedRef<ComboboxItem[]>;
+  /**
+   * The list has just opened. reka-ui highlights an item before the list is positioned and then
+   * the picked one, so the highlight jumps into place instead of sliding in from far away.
+   */
+  opening: Ref<boolean>;
 }
 
 export const COMBOBOX_CONTEXT: InjectionKey<ComboboxContext> = Symbol("UiCombobox");

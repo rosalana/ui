@@ -228,8 +228,16 @@ function setSearch(value: string) {
   }, props.debounce);
 }
 
+const opening = ref(false);
+let openingTimer: ReturnType<typeof setTimeout> | undefined;
+
 /** Opening lists the results for an empty search right away, so there's something to pick from. */
 function onOpenChange(open: boolean) {
+  if (open) {
+    opening.value = true;
+    clearTimeout(openingTimer);
+    openingTimer = setTimeout(() => (opening.value = false), 250);
+  }
   if (!open || !props.search) return;
   clearTimeout(timer);
   pending.value = false;
@@ -238,6 +246,7 @@ function onOpenChange(open: boolean) {
 
 onBeforeUnmount(() => {
   clearTimeout(timer);
+  clearTimeout(openingTimer);
   controller?.abort();
 });
 
@@ -276,6 +285,7 @@ provide(COMBOBOX_CONTEXT, {
   keyOf,
   labelOf,
   options,
+  opening,
 });
 
 // Scopes the highlight's layoutId, so it only slides between options of this combobox.

@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import type { ComboboxContentProps } from "reka-ui";
-import { ComboboxContent, ComboboxPortal, ComboboxViewport, useForwardProps } from "reka-ui";
+import {
+  ComboboxContent,
+  ComboboxPortal,
+  ComboboxViewport,
+  injectComboboxRootContext,
+  useForwardProps,
+} from "reka-ui";
+import { reactiveOmit } from "@vueuse/core";
 import { ref } from "vue";
 import { useResizeObserver } from "@vueuse/core";
 import { tv, type ClassValue } from "tailwind-variants";
@@ -8,11 +15,13 @@ import { AnimatePresence, motion } from "motion-v";
 
 const comboboxContent = tv({
   base: [
-    "relative z-50 min-w-[var(--reka-combobox-trigger-width)] overflow-hidden",
+    "group relative z-50 min-w-[var(--reka-combobox-trigger-width)] overflow-hidden",
     "rounded-xl border bg-background text-foreground",
     "shadow-[0_4px_16px_-4px,0_8px_32px_-8px] shadow-theme/15",
     "data-[side=bottom]:origin-top data-[side=bottom]:[--y-from:-10px]",
     "data-[side=top]:origin-bottom data-[side=top]:[--y-from:10px]",
+    // Closing, it stays on screen for the exit animation: no clicks go to it meanwhile
+    "data-[state=closed]:pointer-events-none",
   ],
 });
 
@@ -24,7 +33,12 @@ const props = withDefaults(defineProps<Props>(), {
   position: "popper",
   sideOffset: 6,
 });
-const forwarded = useForwardProps(props);
+const delegated = reactiveOmit(props, "class", "forceMount", "asChild");
+const forwarded = useForwardProps(delegated);
+
+// The open state decides what's rendered, not reka-ui's presence: AnimatePresence then owns the
+// exit, so a list closed while it still opens or closes (another combobox clicked) is always removed.
+const { open } = injectComboboxRootContext();
 
 const contentRef = ref<HTMLElement | null>(null);
 
@@ -40,7 +54,9 @@ useResizeObserver(contentRef, ([entry]) => {
   <ComboboxPortal>
     <AnimatePresence>
       <ComboboxContent
+        v-if="open"
         data-slot="combobox-content"
+        force-mount
         v-bind="forwarded"
         :class="comboboxContent({ class: props.class })"
         as-child

@@ -113,11 +113,13 @@ watch(pickedText, (label) => {
 
 // Only while open: closing clears reka-ui's search, which must neither show every item during
 // the exit animation nor send a request. Filtering hides items without reka-ui noticing, so the
-// first one left gets highlighted here.
-watch([root.filterSearch, root.open], ([search, open]) => {
+// first one left gets highlighted here once the search changes. Opening is left to reka-ui,
+// which highlights the picked item; highlighting the first one too would slide the highlight
+// across the list.
+watch([root.filterSearch, root.open], ([search, open], [previousSearch, wasOpen]) => {
   if (!open) return;
   context.setSearch(search);
-  nextTick(() => listbox.highlightFirstItem());
+  if (wasOpen && search !== previousSearch) nextTick(() => listbox.highlightFirstItem());
 });
 
 /**
