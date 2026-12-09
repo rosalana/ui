@@ -22,13 +22,12 @@ const plain = ref([40]);
     </div>
     <div class="flex flex-col gap-3">
       <UiLabel>Brand color hue</UiLabel>
-      <!-- transparent drops the track colors so your own background shows through -->
+      <!-- trackBackground paints the track instead of the fill, cut around the thumb the same way -->
       <UiSlider
         v-model="hue"
         :max="360"
-        transparent
-        class="rounded-full bg-[linear-gradient(to_right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)] [&_[data-slot=slider-track]]:h-2"
-        aria-label="Brand color hue"
+        track-background="linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)"
+        thumb-label="Brand color hue"
       />
     </div>
     <div class="flex flex-col gap-3">

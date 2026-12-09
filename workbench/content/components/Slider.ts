@@ -19,7 +19,7 @@ export default {
     section(
       "fill-pieces",
       "Fill",
-      "The thumbs split the track into pieces numbered from the start: 0 is min to the first thumb, 1 the piece between the first and the second thumb and so on, a negative number counts from the end. fill takes false for nothing or an array of the pieces to color. transparent removes the track colors altogether, for a gradient of your own behind the slider.",
+      "The thumbs split the track into pieces numbered from the start: 0 is min to the first thumb, 1 the piece between the first and the second thumb and so on, a negative number counts from the end. fill takes false for nothing or an array of the pieces to color. trackBackground replaces the fill colors with a CSS background of your own, a gradient for example, painted along the whole track and cut around the thumbs like the fill.",
     ),
   ],
   examples: [
@@ -31,7 +31,7 @@ export default {
       description: "Marks on every step, on chosen values with labels, or every n units.",
     },
     { file: "Tooltips", title: "Tooltips" },
-    { file: "Fill", title: "Fill and transparent track" },
+    { file: "Fill", title: "Fill and track background" },
     { file: "Vertical", title: "Vertical", description: "orientation=\"vertical\" fills the height of its parent." },
     { file: "Disabled", title: "Disabled" },
   ],
