@@ -10,6 +10,8 @@ const menubarItem = tv({
     "transition-colors duration-150",
     "focus:bg-accent focus:border-border/40 focus:text-accent-foreground",
     "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+    // The content of a closing menu keeps an inline pointer-events: auto, the items opt out
+    "group-data-[state=closed]:pointer-events-none",
     "[&>svg]:size-4 [&>svg]:shrink-0",
   ],
   variants: {

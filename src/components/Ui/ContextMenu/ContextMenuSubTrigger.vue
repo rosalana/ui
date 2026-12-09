@@ -11,6 +11,8 @@ const contextMenuSubTrigger = tv({
     "transition-colors duration-150",
     "focus:bg-accent focus:border-border/40 data-[state=open]:bg-accent data-[state=open]:border-border/40",
     "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+    // The content of a closing menu keeps an inline pointer-events: auto, the items opt out
+    "group-data-[state=closed]:pointer-events-none",
     "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   ],
   variants: {
