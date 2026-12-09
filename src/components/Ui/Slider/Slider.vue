@@ -5,6 +5,17 @@ import { computed, onBeforeUnmount, ref, useSlots, useTemplateRef, watch } from 
 import { animate, motion, motionValue, type MotionValue } from "motion-v"
 import { useElementSize } from "@vueuse/core"
 import { tv, type ClassValue } from "tailwind-variants"
+import {
+  DRAG_THRESHOLD_PX,
+  GAP_PX,
+  GLIDE,
+  HOP,
+  THUMB_DOT_SPRING,
+  THUMB_PX,
+  thumbDot,
+  thumbDotScale,
+  thumbFrame,
+} from "./thumb"
 import { useLocale } from "../../../composables/useLocale"
 import UiTooltip from "../Tooltip/Tooltip.vue"
 import UiTooltipTrigger from "../Tooltip/TooltipTrigger.vue"
@@ -12,21 +23,6 @@ import UiTooltipContent from "../Tooltip/TooltipContent.vue"
 
 /** A step at least this wide is worth animating while dragging, so the thumb hops between steps. */
 const MIN_ANIMATED_STEP_PX = 12
-
-/** Pointer travel that turns a press into a drag. Below it the press is a click. */
-const DRAG_THRESHOLD_PX = 3
-
-/** Click, keyboard or a value set from outside: glide over with a soft landing. */
-const GLIDE = { type: "spring", stiffness: 380, damping: 30 } as const
-
-/** Dragging over coarse steps: snappy hop to the next step. */
-const HOP = { type: "spring", stiffness: 700, damping: 32 } as const
-
-/** Thumb size in px, matches `size-4`. */
-const THUMB_PX = 16
-
-/** Space between a thumb and the track pieces on either side of it. */
-const GAP_PX = 4
 
 const sliderRoot = tv({
   base: [
@@ -57,40 +53,20 @@ const sliderSegment = tv({
   ],
   variants: {
     filled: { true: "bg-primary", false: "bg-primary/20" },
-    transparent: { true: "bg-transparent" },
+    // Painted by `trackBackground` from the inside, clipped to the piece's rounded ends
+    painted: { true: "overflow-hidden bg-transparent" },
   },
 })
 
-const sliderThumb = tv({
-  base: "block size-4 rounded-full outline-none cursor-grab active:cursor-grabbing",
-  variants: {
-    // Ring only for keyboard focus. reka-ui focuses the thumb on every click, which the browser
-    // may report as `:focus-visible` too.
-    focusRing: {
-      true: "focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-    },
-    /*
-     * reka-ui positions the thumb with an inline style that jumps straight to the value.
-     * This overrides it with the motion-driven `--slider-thumb` percentage (unitless, 0–100),
-     * with the same in-bounds offset reka-ui applies.
-     */
-    animated: {
-      true: [
-        "data-[orientation=horizontal]:left-[calc(var(--slider-thumb)*1%+8px-var(--slider-thumb)*0.16px)]!",
-        "data-[orientation=vertical]:bottom-[calc(var(--slider-thumb)*1%+8px-var(--slider-thumb)*0.16px)]!",
-      ],
-    },
-  },
-})
-
-const sliderThumbDot = tv({
-  base: [
-    // Presses go to the thumb itself, which reka-ui treats as a grab that keeps the value
-    "pointer-events-none block size-full rounded-full",
-    "bg-white shadow-[0_1px_4px_rgba(0,0,0,0.25),0_2px_8px_rgba(0,0,0,0.10)]",
-    "border border-black/10 ring-2 ring-white/50",
-  ],
-})
+/*
+ * reka-ui positions the thumb with an inline style that jumps straight to the value.
+ * This overrides it with the motion-driven `--slider-thumb` percentage (unitless, 0–100),
+ * with the same in-bounds offset reka-ui applies.
+ */
+const sliderThumbAnimated = [
+  "data-[orientation=horizontal]:left-[calc(var(--slider-thumb)*1%+8px-var(--slider-thumb)*0.16px)]!",
+  "data-[orientation=vertical]:bottom-[calc(var(--slider-thumb)*1%+8px-var(--slider-thumb)*0.16px)]!",
+]
 
 /** A mark on the track: a value, or a value with its own label under the track. */
 export type SliderMark = number | { value: number; label?: string }
@@ -134,7 +110,13 @@ const sliderTooltip = tv({
 
 interface Props extends SliderRootProps {
   class?: ClassValue
-  transparent?: boolean
+  /**
+   * A CSS background painted along the whole track instead of the fill colors (a gradient, a
+   * checkerboard…). The thumbs cut it into pieces the same way they cut the fill.
+   */
+  trackBackground?: string
+  /** Accessible name of each thumb: one for all of them, or an array by the thumbs' order. */
+  thumbLabel?: string | string[]
   /**
    * A tooltip over each thumb with its value, shown on hover, drag and keyboard focus.
    * - `true` shows the value formatted in the app locale.
@@ -179,7 +161,7 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<SliderRootEmits>()
 
 const delegated = computed(() => {
-  const { class: _, transparent, tooltip, tooltipAlways, marks, markLabels, fill, ...rest } = props
+  const { class: _, trackBackground, thumbLabel, tooltip, tooltipAlways, marks, markLabels, fill, ...rest } = props
   return rest
 })
 
@@ -358,9 +340,31 @@ const segments = computed(() => {
       [start]: from === undefined ? "0px" : thumbCenter(from, edge),
       [end]: to === undefined ? "0px" : `calc(100% - ${thumbCenter(to, -edge)})`,
     }
-    return { style, filled: filledPieces.value.has(index) }
+    return { style, filled: filledPieces.value.has(index), paint: paintStyle(from, start) }
   })
 })
+
+/**
+ * `trackBackground` laid over the whole track and shifted back by where the piece starts, so the
+ * pieces together show one continuous background with the gaps cut out of it.
+ */
+function paintStyle(from: number | undefined, start: string) {
+  if (!props.trackBackground) return undefined
+  const length = trackLength.value
+  const offset = from === undefined ? 0 : (from / 100) * (length - THUMB_PX) + THUMB_PX / 2 + edge
+  const vertical = props.orientation === "vertical"
+  return {
+    position: "absolute" as const,
+    [start]: `${-offset}px`,
+    [vertical ? "height" : "width"]: `${length}px`,
+    [vertical ? "left" : "top"]: "0px",
+    [vertical ? "right" : "bottom"]: "0px",
+    background: props.trackBackground,
+  }
+}
+
+const thumbLabelOf = (index: number) =>
+  Array.isArray(props.thumbLabel) ? props.thumbLabel[index] : props.thumbLabel
 
 /** Open while the thumb is hovered, held or focused from the keyboard, or always with `tooltipAlways`. */
 function tooltipOpen(index: number) {
@@ -501,11 +505,8 @@ function onMarkPress(event: PointerEvent, value: number) {
   emit("valueCommit", next)
 }
 
-/** Squeezed while held, springs past its size on release so it lands with a little bounce. */
 function dotScale(index: number) {
-  if (pressing.value && activeThumb.value === index) return 0.82
-  if (hovered.value === index) return 1.1
-  return 1
+  return thumbDotScale(pressing.value && activeThumb.value === index, hovered.value === index)
 }
 </script>
 
@@ -538,8 +539,10 @@ function dotScale(index: number) {
         :data-orientation="orientation"
         :data-filled="segment.filled || undefined"
         :style="segment.style"
-        :class="sliderSegment({ filled: segment.filled, transparent: !!props.transparent })"
-      />
+        :class="sliderSegment({ filled: segment.filled, painted: !!props.trackBackground })"
+      >
+        <span v-if="segment.paint" :style="segment.paint" />
+      </span>
       <template v-if="!marksDense">
         <span
           v-for="mark in markList"
@@ -577,7 +580,8 @@ function dotScale(index: number) {
         <SliderThumb
           data-slot="slider-thumb"
           :style="{ '--slider-thumb': rendered[index] ?? 0 }"
-          :class="sliderThumb({ animated, focusRing: keyboardFocus })"
+          :aria-label="thumbLabelOf(index)"
+          :class="[thumbFrame({ focusRing: keyboardFocus }), animated && sliderThumbAnimated]"
           @focus="activeThumb = index; focusedThumb = index"
           @blur="focusedThumb = null"
           @pointerenter="hovered = index"
@@ -585,9 +589,9 @@ function dotScale(index: number) {
         >
           <motion.span
             data-slot="slider-thumb-dot"
-            :class="sliderThumbDot()"
+            :class="thumbDot()"
             :animate="{ scale: dotScale(index) }"
-            :transition="{ type: 'spring', stiffness: 600, damping: 14 }"
+            :transition="THUMB_DOT_SPRING"
           />
         </SliderThumb>
       </UiTooltipTrigger>
