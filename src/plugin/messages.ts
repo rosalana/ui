@@ -68,6 +68,7 @@ const en = {
   "colorPicker.area": "Saturation and brightness",
   "colorPicker.hue": "Hue",
   "colorPicker.alpha": "Opacity",
+  "colorPicker.presets": "Presets",
 
   "colorInput.placeholder": "Pick a color",
   "colorInput.clear": "Clear",
@@ -212,6 +213,7 @@ const cs: UiMessages = {
   "colorPicker.area": "Sytost a jas",
   "colorPicker.hue": "Odstín",
   "colorPicker.alpha": "Krytí",
+  "colorPicker.presets": "Předvolby",
 
   "colorInput.placeholder": "Vyberte barvu",
   "colorInput.clear": "Vymazat",
