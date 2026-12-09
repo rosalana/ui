@@ -24,15 +24,10 @@ export default {
   ],
   examples: [
     {
-      file: "Teams",
-      title: "Select teams",
-      description: "The cards highlight while the frame touches them, then a button acts on the selection.",
-      preview: "fill",
-    },
-    {
-      file: "Disabled",
-      title: "Disabled",
-      description: "disabled turns the frame off, for example while an action is running or the list is locked.",
+      file: "Projects",
+      title: "Select projects",
+      description:
+        "The cards highlight while the frame touches them, then a button acts on the selection. disabled turns the frame off, for example while an action is running or the list is locked.",
       preview: "fill",
     },
   ],
