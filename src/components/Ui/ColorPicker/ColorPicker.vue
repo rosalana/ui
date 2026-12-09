@@ -76,8 +76,8 @@ const colorPickerSlider = tv({
   base: "[&_[data-slot=slider-track]]:h-3",
 });
 
-/** The checkerboard under a see-through color. */
-const CHECKERBOARD = "repeating-conic-gradient(#d4d4d4 0% 25%, #fff 0% 50%) 0 0 / 8px 8px";
+/** The checkerboard under a see-through color, in the theme's colors like UiColorInput's empty preview. */
+const CHECKERBOARD = "repeating-conic-gradient(var(--color-border) 0% 25%, var(--color-background) 0% 50%) 0 0 / 8px 8px";
 
 /**
  * A color stop at `fraction` of the way between the thumb's centers at both ends, so the color
@@ -407,7 +407,7 @@ const alphaTrack = computed(() => {
           :animate="{ scale: presetFillScale(index, item.value === current) }"
           :transition="{ type: 'spring', stiffness: 500, damping: 30, delay: item.value === current ? 0 : 0.08 }"
         >
-          <span class="absolute inset-0 bg-[repeating-conic-gradient(#d4d4d4_0%_25%,#fff_0%_50%)] bg-size-[8px_8px]" />
+          <span class="absolute inset-0 bg-[repeating-conic-gradient(var(--color-border)_0%_25%,var(--color-background)_0%_50%)] bg-size-[8px_8px]" />
           <span class="absolute inset-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]" :style="{ background: item.value }" />
         </motion.span>
         <motion.span
