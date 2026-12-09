@@ -36,7 +36,8 @@ const forwarded = useForwardProps(props);
     v-bind="forwarded"
     :class="[selectItem({ class: props.class })]"
   >
-    <span class="absolute right-1.75 flex size-3.5 items-center justify-center">
+    <!-- Hidden while the list closes, or the check would jump to the new item during the exit -->
+    <span class="absolute right-1.75 flex size-3.5 items-center justify-center group-data-[state=closed]:invisible">
       <SelectItemIndicator>
         <UiIcon name="lucide:check" class="size-4" />
       </SelectItemIndicator>
