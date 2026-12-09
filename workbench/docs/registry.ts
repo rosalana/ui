@@ -20,15 +20,19 @@ const componentNotes = Object.fromEntries(
     article.default,
   ]),
 );
-import { DEPRECATED, DONE, UNTOUCHED } from "../componentStatus";
+import { DEPRECATED, DONE, WITH_ISSUES } from "../componentStatus";
 
 /** Status of a page from componentStatus.ts. Only Ui components fall back to "unimplemented". */
 function statusOf(id: string, kind: DocPage["kind"]): DocStatus | undefined {
   if (DEPRECATED.includes(id)) return "deprecated";
   if (DONE.includes(id)) return "done";
-  if (UNTOUCHED.includes(id)) return "untouched";
+  if (Object.hasOwn(WITH_ISSUES, id)) return "issues";
   return kind === "component" ? "unimplemented" : undefined;
 }
+
+/** What is wrong with a page listed in WITH_ISSUES, if it says. Deprecation wins over it. */
+const issueOf = (id: string, status: DocStatus | undefined) =>
+  (status === "issues" && WITH_ISSUES[id]) || undefined;
 
 const articles = import.meta.glob<{ default: Article }>(
   "../content/{guides,tools}/*.ts",
@@ -112,7 +116,8 @@ const componentPages: DocPage[] = [...familyMap].map(([name, components]) => {
   const guidance =
     article?.guidance ?? "See the public API and complete example below.";
   const kind = components[0].kind === "block" ? "block" : "component";
-  const status = statusOf(name === "RangeCalendar" ? "Calendar" : name, kind);
+  const statusId = name === "RangeCalendar" ? "Calendar" : name;
+  const status = statusOf(statusId, kind);
   return {
     id: name,
     title: name.replace(/([a-z])([A-Z])/g, "$1 $2"),
@@ -120,6 +125,7 @@ const componentPages: DocPage[] = [...familyMap].map(([name, components]) => {
     description,
     kind,
     status,
+    issue: issueOf(statusId, status),
     components,
     integration: article?.integration,
     links: sourceLink(components.map((component) => component.file)),
@@ -145,6 +151,7 @@ const articlePages: DocPage[] = Object.entries(articles).map(
     const id = path.split("/").pop()!.replace(".ts", "");
     const kind = path.includes("/guides/") ? "guide" : "tool";
     const symbols = catalog.symbols.filter((s) => symbolPage(s) === id);
+    const status = statusOf(id, kind);
     return {
       id,
       ...module.default,
@@ -157,7 +164,8 @@ const articlePages: DocPage[] = Object.entries(articles).map(
             : ["sandbox", "local", "plugin-api"].includes(id)
               ? "Integration"
               : "Composables",
-      status: statusOf(id, kind),
+      status,
+      issue: issueOf(id, status),
       links: [
         ...(module.default.links ?? []),
         ...sourceLink(symbols.map((symbol) => symbol.file)),

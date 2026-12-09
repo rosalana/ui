@@ -36,7 +36,7 @@ export default {
     section(
       "status",
       "Publish honest implementation status",
-      "The DONE and UNTOUCHED arrays in workbench/componentStatus.ts are authoritative for Ui primitives. All primitives have live previews, including those awaiting implementation; their status remains visible as guidance. Blocks are documented separately and carry a review notice rather than borrowing a primitive status.",
+      "DONE and WITH_ISSUES in workbench/componentStatus.ts are authoritative for Ui primitives. WITH_ISSUES maps usable components with a known problem waiting for a fix to a message about it, which the page shows under its warning. All primitives have live previews, including those awaiting implementation; their status remains visible as guidance. Blocks are documented separately and carry a review notice rather than borrowing a primitive status.",
     ),
   ],
 } satisfies Article;

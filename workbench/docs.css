@@ -98,7 +98,7 @@ body {
 .status-dot.done {
   background: #2b9d77;
 }
-.status-dot.untouched {
+.status-dot.issues {
   background: #d69b38;
 }
 .status-dot.deprecated {

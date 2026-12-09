@@ -80,12 +80,12 @@ const en = {
   exampleError: "This example could not load. Reload the page to retry.",
   reload: "Reload page",
   ready: "Ready",
-  review: "Needs review",
+  issue: "Known issue",
   unavailable: "Not implemented",
   deprecated: "Deprecated",
   block: "Composed block",
-  warningReview:
-    "This component is usable but has not been fully reviewed against Rosalana UI standards. Verify behavior before using it in an application.",
+  warningIssue:
+    "This component is usable but has a known issue (in its look, its behavior or a bug) that is waiting for a fix. Check the part you rely on before using it in an application.",
   warningUnavailable:
     "This component has not been implemented to Rosalana UI standards. Its live examples and API are available for evaluation; review its behavior before adopting it.",
   warningDeprecated:
@@ -230,12 +230,12 @@ const cs: Record<keyof typeof en, string> = {
   exampleError: "Ukázku se nepodařilo načíst. Zkus stránku obnovit.",
   reload: "Obnovit stránku",
   ready: "Připraveno",
-  review: "Vyžaduje kontrolu",
+  issue: "Známý problém",
   unavailable: "Neimplementováno",
   deprecated: "Zastaralé",
   block: "Složený blok",
-  warningReview:
-    "Komponenta je použitelná, ale zatím neprošla úplnou kontrolou standardů Rosalana UI. Před nasazením ověř její chování.",
+  warningIssue:
+    "Komponenta je použitelná, ale má známý problém (ve vzhledu, v chování nebo chybu), který čeká na opravu. Před nasazením ověř část, na kterou se spoléháš.",
   warningUnavailable:
     "Komponenta zatím není implementovaná podle standardů Rosalana UI. Živé ukázky a API slouží k vyzkoušení. Před nasazením ověř její chování.",
   warningDeprecated:
@@ -303,7 +303,7 @@ const cs: Record<keyof typeof en, string> = {
 /** Label and warning of every page status, shared by the navigation, catalog and pages. */
 export const statusTexts = {
   done: { label: "ready", warning: undefined },
-  untouched: { label: "review", warning: "warningReview" },
+  issues: { label: "issue", warning: "warningIssue" },
   unimplemented: { label: "unavailable", warning: "warningUnavailable" },
   deprecated: { label: "deprecated", warning: "warningDeprecated" },
 } as const satisfies Record<DocStatus, { label: keyof typeof en; warning?: keyof typeof en }>;

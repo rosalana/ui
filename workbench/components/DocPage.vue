@@ -125,6 +125,9 @@ function onSelect(id: string) {
         <UiAlertTitle>{{ t(statusTexts[page.status].label) }}</UiAlertTitle>
         <UiAlertDescription>
           {{ t(statusTexts[page.status].warning!) }}
+          <span v-if="page.issue" class="mt-3 block text-foreground">
+            {{ page.issue }}
+          </span>
         </UiAlertDescription>
       </UiAlert>
       <UiAlert v-if="page.kind === 'block'" variant="info" class="my-6">

@@ -64,7 +64,7 @@ export interface DocExample {
 export interface DocExampleEntry extends DocExample {
   id: string;
 }
-export type DocStatus = "done" | "untouched" | "unimplemented" | "deprecated";
+export type DocStatus = "done" | "issues" | "unimplemented" | "deprecated";
 
 export interface DocPage {
   id: string;
@@ -78,6 +78,8 @@ export interface DocPage {
   examples?: DocExampleEntry[];
   integration?: boolean;
   status?: DocStatus;
+  /** The known problem of a page with the `issues` status, shown under its warning. */
+  issue?: string;
   /** External links shown under the description, e.g. the full docs of a re-exported package. */
   links?: DocLink[];
 }

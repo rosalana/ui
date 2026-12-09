@@ -2,8 +2,10 @@
  * Implementation status of the documentation pages, listed by page id.
  *
  * DONE       — fully implemented according to Rosalana UI standards. Safe to use.
- * UNTOUCHED  — usable but either has minor issues or was never reviewed.
- *              Use with caution and check before relying on it.
+ * WITH_ISSUES — usable, but a problem was found (look, behavior, a bug) and
+ *               waits for a fix. Check the affected part before relying on it.
+ *               Keyed by page id; the message describes the problem and shows
+ *               on the page under the general warning ("" shows nothing more).
  * DEPRECATED — still exported but on its way out. Do not use it in new code.
  *              Applies to any page (components, blocks, composables, helpers)
  *              and takes precedence over the other lists.
@@ -26,7 +28,6 @@ export const DONE: string[] = [
   "Chip",
   "Collapsible",
   "CodeBlock",
-  "ColorPicker",
   "ContextMenu",
   "Command",
   "DateInput",
@@ -56,7 +57,6 @@ export const DONE: string[] = [
   "Slider",
   "SmallAlert",
   "Sonner",
-  "Switch",
   "Table",
   "Tabs",
   "TimePicker",
@@ -70,9 +70,12 @@ export const DONE: string[] = [
   "UploadImage",
 ];
 
-export const UNTOUCHED: string[] = [
-  "Combobox",
-];
+export const WITH_ISSUES: Record<string, string> = {
+  ColorPicker:
+    "It needs a redesign, because it doesn't feel compact enough and doesn't display correctly on smaller screens.",
+  Combobox: "",
+  Switch: "On mobile devices a change of state animates twice for some reason.",
+};
 
 export const DEPRECATED: string[] = [
   "useActiveRoute",
