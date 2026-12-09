@@ -334,10 +334,10 @@ Every Ui component has an implementation status tracked in `workbench/componentS
 | Status | Dot | Meaning |
 |--------|-----|---------|
 | **Done** | 🟢 green | Fully implemented according to Rosalana UI standards. Safe to use in any app. |
-| **Untouched** | 🟠 orange | Usable but either has a known minor issue or was never reviewed against UI standards. Warn the developer and double-check before relying on it. |
+| **Known issue** | 🟠 orange | Usable, but a problem was found (look, behavior, a bug, anything) and waits for a fix (`WITH_ISSUES`). Not deprecated. Warn the developer and check the affected part before relying on it. |
 | **Not implemented** | hollow dot | Copied from shadcn/reka-ui without Rosalana styling. **Do not use.** If a developer asks to use this component, block the request and explain it must be implemented to standard first. |
 
-When you finish implementing a component to Rosalana standards, add its name to the `DONE` array in `workbench/componentStatus.ts`. Remove it from `UNTOUCHED` if it was there.
+When you finish implementing a component to Rosalana standards, add its name to the `DONE` array in `workbench/componentStatus.ts`. Remove it from `WITH_ISSUES` if it was there. When you find a problem in a finished component that you don't fix right away, move it from `DONE` to `WITH_ISSUES`, an object keyed by the component with a message about the problem (shown on the page under the warning; `""` adds nothing).
 
 ## Using the Package Locally
 
