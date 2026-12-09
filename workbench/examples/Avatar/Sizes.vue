@@ -1,12 +1,7 @@
 <script setup lang="ts">
 import { UiAvatar, UiAvatarFallback, UiAvatarImage } from "@rosalana/ui";
 
-// A small inline picture, so the example needs no network.
-const photo =
-  "data:image/svg+xml;utf8," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#f59e0b"/><circle cx="32" cy="25" r="11" fill="#fff"/><path d="M10 64a22 22 0 0 1 44 0Z" fill="#fff"/></svg>',
-  );
+const photo = "https://i.pravatar.cc/160?img=47";
 </script>
 
 <template>

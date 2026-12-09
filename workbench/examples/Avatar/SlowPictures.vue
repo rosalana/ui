@@ -2,20 +2,11 @@
 import { onMounted, reactive } from "vue";
 import { UiAvatar, UiAvatarFallback, UiAvatarImage, UiAvatarLoading } from "@rosalana/ui";
 
-function picture(color: string) {
-  return (
-    "data:image/svg+xml;utf8," +
-    encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="${color}"/><circle cx="32" cy="25" r="11" fill="#fff"/><path d="M10 64a22 22 0 0 1 44 0Z" fill="#fff"/></svg>`,
-    )
-  );
-}
-
 const members = [
-  { id: 1, name: "Ada Lovelace", role: "Owner", avatar_url: picture("#14b8a6"), delay: 700 },
-  { id: 2, name: "Grace Hopper", role: "Admin", avatar_url: picture("#f59e0b"), delay: 1600 },
+  { id: 1, name: "Ada Lovelace", role: "Owner", avatar_url: "https://i.pravatar.cc/80?img=47", delay: 700 },
+  { id: 2, name: "Grace Hopper", role: "Admin", avatar_url: "https://i.pravatar.cc/80?img=32", delay: 1600 },
   { id: 3, name: "Alan Turing", role: "Member", avatar_url: "/missing/alan.png", delay: 2300 },
-  { id: 4, name: "Katherine Johnson", role: "Member", avatar_url: picture("#8b5cf6"), delay: 1100 },
+  { id: 4, name: "Katherine Johnson", role: "Member", avatar_url: "https://i.pravatar.cc/80?img=45", delay: 1100 },
   { id: 5, name: "Margaret Hamilton", role: "Guest", avatar_url: null, delay: 0 },
 ];
 
