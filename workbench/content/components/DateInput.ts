@@ -1,7 +1,7 @@
 import { section, type ComponentArticle } from "../schema";
 
 export default {
-  category: "Date & time",
+  category: "Forms",
   description: "A date field with optional time and range selection.",
   guidance:
     "Bind an ISO string with v-model (2026-11-21, 2026-11-21T14:30 or 14:30). Use time, range and seconds to change what is edited, and pair it with a UiLabel through id.",
