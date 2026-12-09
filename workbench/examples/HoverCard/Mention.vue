@@ -19,7 +19,7 @@ import {
     <div class="text-sm">
       <p><span class="font-medium">Tom Novák</span> <span class="text-xs text-theme">· 2 min ago</span></p>
       <p class="mt-1">
-        Great draw! Thanks to
+        The report is out! Thanks to
         <UiHoverCard>
           <UiHoverCardTrigger as-child>
             <a href="#" class="font-medium text-primary hover:underline" @click.prevent>@marta</a>
@@ -35,13 +35,13 @@ import {
                 <p class="text-xs text-theme">@marta</p>
               </div>
             </div>
-            <p class="mt-3 text-sm">Organizer of the Spring Cup and the Night League.</p>
+            <p class="mt-3 text-sm">Head of finance. Owns the monthly reports and the billing.</p>
             <p class="mt-3 flex items-center gap-1.5 text-xs text-theme">
               <UiIcon name="lucide:calendar" class="size-3.5" /> Joined March 2024
             </p>
           </UiHoverCardContent>
         </UiHoverCard>
-        for setting it up so quickly.
+        for pulling the numbers together so quickly.
       </p>
     </div>
   </div>

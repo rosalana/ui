@@ -8,8 +8,8 @@ const sent = ref(new Set<File>());
 
 function send(file: File) {
   router.post(
-    "/match-reports",
-    { report: file },
+    "/expense-receipts",
+    { receipt: file },
     {
       preserveScroll: true,
       onSuccess: () => (sent.value = new Set(sent.value).add(file)),
@@ -20,7 +20,7 @@ function send(file: File) {
 
 <template>
   <div class="w-full max-w-md">
-    <UploadFiles v-model="files" title="Drop the match reports">
+    <UploadFiles v-model="files" title="Drop the expense receipts">
       <template #item-actions="{ file }">
         <UiIcon v-if="sent.has(file)" name="lucide:check" class="size-4 text-success" />
         <UiButton v-else variant="outline" size="xs" type="button" @click="send(file)">

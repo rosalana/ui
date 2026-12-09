@@ -3,10 +3,10 @@ import { UiToc, type TocHeading } from "@rosalana/ui";
 
 const headings: TocHeading[] = [
   { id: "list-overview", text: "Overview" },
-  { id: "list-format", text: "Tournament format" },
-  { id: "list-groups", text: "Group stage", level: 3 },
-  { id: "list-playoffs", text: "Playoffs", level: 3 },
-  { id: "list-prizes", text: "Prizes" },
+  { id: "list-plans", text: "Plans" },
+  { id: "list-monthly", text: "Monthly billing", level: 3 },
+  { id: "list-yearly", text: "Yearly billing", level: 3 },
+  { id: "list-invoices", text: "Invoices" },
 ];
 
 </script>
@@ -16,34 +16,34 @@ const headings: TocHeading[] = [
     <article class="space-y-4 text-sm text-theme">
       <h2 id="list-overview" class="text-base font-semibold text-foreground">Overview</h2>
       <p>
-        The Spring Cup brings together sixteen teams from across the region for
-        two weekends of football. Matches are played on Saturday and Sunday.
+        Every workspace has one billing owner who manages the plan, the payment
+        method and the invoices. Other admins can see the billing page.
       </p>
       <p>
-        Registration closes a week before the first match, so make sure every
-        team has its roster confirmed by then.
-      </p>
-
-      <h2 id="list-format" class="text-base font-semibold text-foreground">Tournament format</h2>
-      <p>
-        The cup runs in two phases: a group stage that decides the seeding,
-        followed by a single-elimination playoff.
-      </p>
-      <h3 id="list-groups" class="font-semibold text-foreground">Group stage</h3>
-      <p>
-        Teams are drawn into four groups of four. Everyone plays everyone once
-        and the top two of each group move on.
-      </p>
-      <h3 id="list-playoffs" class="font-semibold text-foreground">Playoffs</h3>
-      <p>
-        Quarterfinals, semifinals and the final are played as single matches.
-        A draw is decided on penalties.
+        Changes to the plan take effect right away, so check the number of
+        seats before you invite new colleagues.
       </p>
 
-      <h2 id="list-prizes" class="text-base font-semibold text-foreground">Prizes</h2>
+      <h2 id="list-plans" class="text-base font-semibold text-foreground">Plans</h2>
       <p>
-        The winners take home the cup and a prize for the whole team. The
-        top scorer gets a trophy of their own.
+        Each plan comes with a number of seats and storage. You can pay for it
+        every month or once a year.
+      </p>
+      <h3 id="list-monthly" class="font-semibold text-foreground">Monthly billing</h3>
+      <p>
+        You are charged on the same day every month. Added seats are billed
+        for the rest of the month right away.
+      </p>
+      <h3 id="list-yearly" class="font-semibold text-foreground">Yearly billing</h3>
+      <p>
+        A yearly plan costs two months less. Seats added during the year are
+        billed at the next renewal.
+      </p>
+
+      <h2 id="list-invoices" class="text-base font-semibold text-foreground">Invoices</h2>
+      <p>
+        Invoices are sent to the billing email after every payment. You can
+        download all of them from the billing page.
       </p>
       <div class="h-32" />
     </article>

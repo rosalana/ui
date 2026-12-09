@@ -14,10 +14,10 @@ import {
 const sonner = useSonner();
 
 const members = [
-  { name: "Marta Kovářová", role: "Captain", position: "Midfielder", photo: "https://i.pravatar.cc/80?img=47", online: true },
-  { name: "Tom Novák", role: "Player", position: "Striker", photo: "https://i.pravatar.cc/80?img=12", online: true },
-  { name: "Eva Dvořák", role: "Player", position: "Defender", photo: null, online: false },
-  { name: "Jan Svoboda", role: "Coach", position: "Since 2021", photo: "https://i.pravatar.cc/80?img=59", online: false },
+  { name: "Marta Kovářová", role: "Design lead", location: "Prague", photo: "https://i.pravatar.cc/80?img=47", online: true },
+  { name: "Tom Novák", role: "Product designer", location: "Brno", photo: "https://i.pravatar.cc/80?img=12", online: true },
+  { name: "Eva Dvořák", role: "UX researcher", location: "Remote", photo: null, online: false },
+  { name: "Jan Svoboda", role: "Illustrator", location: "Prague", photo: "https://i.pravatar.cc/80?img=59", online: false },
 ];
 </script>
 
@@ -48,7 +48,7 @@ const members = [
             </div>
             <div>
               <p class="font-semibold leading-tight">{{ member.name }}</p>
-              <p class="text-xs text-theme">{{ member.role }} · {{ member.position }}</p>
+              <p class="text-xs text-theme">{{ member.role }} · {{ member.location }}</p>
             </div>
           </div>
           <UiButton size="sm" class="w-full mt-4" variant="outline" @click="sonner.default(`Message to ${member.name}`)">
@@ -58,6 +58,6 @@ const members = [
         </UiHoverCardContent>
       </UiHoverCard>
     </div>
-    <p class="text-xs text-theme">Falcons · {{ members.length }} members · {{ members.filter((m) => m.online).length }} online</p>
+    <p class="text-xs text-theme">Design team · {{ members.length }} members · {{ members.filter((m) => m.online).length }} online</p>
   </div>
 </template>

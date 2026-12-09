@@ -21,7 +21,7 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 // Wait for a pause in typing before asking the backend.
 async function load(term: string) {
   try {
-    results.value = await useFetch(`/api/players?search=${encodeURIComponent(term)}`);
+    results.value = await useFetch(`/api/members?search=${encodeURIComponent(term)}`);
   } finally {
     loading.value = false;
   }
@@ -37,14 +37,14 @@ watch(search, (term) => {
 
 <template>
   <UiCommand ignore-filter :loading="loading" class="w-full max-w-sm">
-    <UiCommandInput v-model="search" placeholder="Search players..." />
+    <UiCommandInput v-model="search" placeholder="Search members..." />
     <UiCommandList>
       <UiCommandLoading>Searching...</UiCommandLoading>
-      <UiCommandEmpty v-if="search">No players found.</UiCommandEmpty>
-      <UiCommandGroup v-if="results.length" heading="Players">
-        <UiCommandItem v-for="player in results" :key="player.id" :value="player.name">
+      <UiCommandEmpty v-if="search">No members found.</UiCommandEmpty>
+      <UiCommandGroup v-if="results.length" heading="Members">
+        <UiCommandItem v-for="member in results" :key="member.id" :value="member.name">
           <UiIcon name="lucide:user" />
-          {{ player.name }}
+          {{ member.name }}
         </UiCommandItem>
       </UiCommandGroup>
     </UiCommandList>

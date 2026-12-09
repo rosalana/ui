@@ -20,7 +20,7 @@ function resend() {
     <UiAlert v-if="visible" variant="warning" icon="lucide:mail-warning">
       <UiAlertTitle>Verify your e-mail</UiAlertTitle>
       <UiAlertDescription class="mb-3">
-        We sent a link to anna@nightowls.cz. Confirm it to join tournaments.
+        We sent a link to anna@example.com. Confirm it to join the workspace.
       </UiAlertDescription>
       <UiButton size="sm" variant="outline" :loading="resending" @click="resend">
         Resend e-mail

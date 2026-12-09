@@ -4,10 +4,10 @@ import { CalendarDate, type DateValue } from "@internationalized/date";
 import { UiCalendar } from "@rosalana/ui";
 
 const placeholder = new CalendarDate(2026, 11, 1);
-const courtDay = shallowRef<DateValue | undefined>();
+const bookingDay = shallowRef<DateValue | undefined>();
 const locked = shallowRef<DateValue | undefined>(new CalendarDate(2026, 11, 14));
 
-// The gym is closed on weekends
+// The office is closed on weekends
 const isWeekend = (date: DateValue) => [0, 6].includes(date.toDate("UTC").getUTCDay());
 </script>
 
@@ -16,12 +16,12 @@ const isWeekend = (date: DateValue) => [0, 6].includes(date.toDate("UTC").getUTC
     <div class="flex flex-col items-center gap-2">
       <p class="text-sm font-medium">Open weekdays in November</p>
       <UiCalendar
-        v-model="courtDay"
+        v-model="bookingDay"
         :default-placeholder="placeholder"
         :min-value="new CalendarDate(2026, 11, 4)"
         :max-value="new CalendarDate(2026, 11, 27)"
         :is-date-unavailable="isWeekend"
-        aria-label="Court booking day"
+        aria-label="Meeting room booking day"
         class="rounded-2xl border border-border p-3"
       />
     </div>
@@ -31,7 +31,7 @@ const isWeekend = (date: DateValue) => [0, 6].includes(date.toDate("UTC").getUTC
         v-model="locked"
         :default-placeholder="placeholder"
         readonly
-        aria-label="Confirmed match day"
+        aria-label="Confirmed meeting day"
         class="rounded-2xl border border-border p-3"
       />
     </div>
@@ -40,7 +40,7 @@ const isWeekend = (date: DateValue) => [0, 6].includes(date.toDate("UTC").getUTC
       <UiCalendar
         :default-placeholder="placeholder"
         disabled
-        aria-label="Closed season"
+        aria-label="Office closed"
         class="rounded-2xl border border-border p-3"
       />
     </div>

@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { UiButton, UiLabel, UiProgress } from "@rosalana/ui";
 
-const actions = ["Generating matches", "Sending invitations", "Publishing the schedule"];
+const actions = ["Creating the workspace", "Importing members", "Sending invitations"];
 
 // What the server reports on every poll: the action it is on and that action's progress
 const action = ref(1);
@@ -41,7 +41,7 @@ onBeforeUnmount(() => clearTimeout(timer));
     </p>
     <div class="flex flex-col gap-2">
       <UiLabel>One bar per action</UiLabel>
-      <UiProgress :model-value="progress" :step="action" predict active aria-label="Preparing the tournament" />
+      <UiProgress :model-value="progress" :step="action" predict active aria-label="Setting up the workspace" />
     </div>
     <div class="flex flex-col gap-2">
       <UiLabel>All actions in one bar</UiLabel>
@@ -51,7 +51,7 @@ onBeforeUnmount(() => clearTimeout(timer));
         :steps="actions.length"
         predict
         active
-        aria-label="Preparing the tournament"
+        aria-label="Setting up the workspace"
       />
     </div>
     <div class="flex items-center justify-between text-sm text-theme">

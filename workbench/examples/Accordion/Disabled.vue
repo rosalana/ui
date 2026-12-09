@@ -11,11 +11,11 @@ import {
   <UiAccordion type="single" collapsible class="w-full max-w-md">
     <UiAccordionItem value="basic">
       <UiAccordionTrigger>Basic plan</UiAccordionTrigger>
-      <UiAccordionContent>One tournament at a time, up to 16 teams.</UiAccordionContent>
+      <UiAccordionContent>Three projects and up to 5 members.</UiAccordionContent>
     </UiAccordionItem>
     <UiAccordionItem value="pro" disabled>
       <UiAccordionTrigger>Pro plan (coming soon)</UiAccordionTrigger>
-      <UiAccordionContent>Unlimited tournaments and live brackets.</UiAccordionContent>
+      <UiAccordionContent>Unlimited projects and advanced reports.</UiAccordionContent>
     </UiAccordionItem>
   </UiAccordion>
 </template>

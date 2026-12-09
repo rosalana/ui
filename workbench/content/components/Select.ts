@@ -27,7 +27,7 @@ export default {
     {
       file: "Required",
       title: "Required and disabled",
-      description: "The button waits until a team is picked; a disabled select shows a value that can't change.",
+      description: "The button waits until a workspace is picked; a disabled select shows a value that can't change.",
     },
   ],
 } satisfies ComponentArticle;

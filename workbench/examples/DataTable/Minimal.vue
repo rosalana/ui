@@ -2,18 +2,18 @@
 import { ref } from "vue";
 import { DataTable, UiButton, type Column } from "@rosalana/ui";
 
-type Match = { id: number; teams: string; time: string; court: string };
+type Meeting = { id: number; title: string; time: string; room: string };
 
-const upcoming = ref<Match[]>([
-  { id: 1, teams: "Falcons vs. Wolves", time: "18:00", court: "Court 1" },
-  { id: 2, teams: "Ravens vs. Tigers", time: "18:45", court: "Court 2" },
-  { id: 3, teams: "Sharks vs. Bears", time: "19:30", court: "Court 1" },
+const upcoming = ref<Meeting[]>([
+  { id: 1, title: "Weekly sync", time: "09:00", room: "Room A" },
+  { id: 2, title: "Design review", time: "10:30", room: "Room B" },
+  { id: 3, title: "Client call", time: "14:00", room: "Room A" },
 ]);
 
-const columns: Column<Match>[] = [
-  { key: "teams", header: "Match", sortable: false },
+const columns: Column<Meeting>[] = [
+  { key: "title", header: "Meeting", sortable: false },
   { key: "time", header: "Starts" },
-  { key: "court", header: "Court", sortable: false },
+  { key: "room", header: "Room", sortable: false },
 ];
 </script>
 
@@ -27,8 +27,8 @@ const columns: Column<Match>[] = [
       :column-toggle="false"
       :paginate="false"
     >
-      <template #empty-state>Everything has been played. See you next round!</template>
+      <template #empty-state>No more meetings today. Enjoy the focus time!</template>
     </DataTable>
-    <UiButton variant="outline" size="sm" @click="upcoming = []">Finish the evening</UiButton>
+    <UiButton variant="outline" size="sm" @click="upcoming = []">Finish the day</UiButton>
   </div>
 </template>

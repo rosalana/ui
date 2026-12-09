@@ -19,7 +19,7 @@ function update(value: string | number) {
 <template>
   <div class="flex w-full max-w-sm flex-col gap-3">
     <div class="flex flex-col gap-1.5">
-      <UiLabel for="starts-at">Kick-off ({{ date.timeZone.value }})</UiLabel>
+      <UiLabel for="starts-at">Meeting starts ({{ date.timeZone.value }})</UiLabel>
       <UiInput
         id="starts-at"
         type="datetime-local"

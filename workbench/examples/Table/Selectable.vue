@@ -14,17 +14,17 @@ import {
 
 const sonner = useSonner();
 
-const teams = [
-  { id: 1, name: "Falcons", captain: "Anna Nováková", players: 9 },
-  { id: 2, name: "Wolves", captain: "Jan Dvořák", players: 11 },
-  { id: 3, name: "Ravens", captain: "Eva Králová", players: 8 },
-  { id: 4, name: "Tigers", captain: "Petr Svoboda", players: 10 },
+const projects = [
+  { id: 1, name: "Website redesign", owner: "Anna Nováková", members: 6 },
+  { id: 2, name: "Mobile app", owner: "Jan Dvořák", members: 9 },
+  { id: 3, name: "Brand guidelines", owner: "Eva Králová", members: 3 },
+  { id: 4, name: "Customer portal", owner: "Petr Svoboda", members: 5 },
 ];
 
 const selected = ref<number[]>([]);
 
 const allSelected = computed<boolean | "indeterminate">(() =>
-  selected.value.length === teams.length
+  selected.value.length === projects.length
     ? true
     : selected.value.length > 0
       ? "indeterminate"
@@ -32,7 +32,7 @@ const allSelected = computed<boolean | "indeterminate">(() =>
 );
 
 function toggleAll() {
-  selected.value = selected.value.length === teams.length ? [] : teams.map((team) => team.id);
+  selected.value = selected.value.length === projects.length ? [] : projects.map((project) => project.id);
 }
 
 function toggle(id: number) {
@@ -41,8 +41,8 @@ function toggle(id: number) {
     : [...selected.value, id];
 }
 
-function invite() {
-  sonner.success(`${selected.value.length} captains invited`);
+function archive() {
+  sonner.success(`${selected.value.length} projects archived`);
   selected.value = [];
 }
 </script>
@@ -55,37 +55,37 @@ function invite() {
           <UiTableHead class="w-10 pl-4">
             <UiCheckbox
               :model-value="allSelected"
-              aria-label="Select all teams"
+              aria-label="Select all projects"
               @update:model-value="toggleAll"
             />
           </UiTableHead>
-          <UiTableHead>Team</UiTableHead>
-          <UiTableHead>Captain</UiTableHead>
-          <UiTableHead class="pr-4 text-right">Players</UiTableHead>
+          <UiTableHead>Project</UiTableHead>
+          <UiTableHead>Owner</UiTableHead>
+          <UiTableHead class="pr-4 text-right">Members</UiTableHead>
         </UiTableRow>
       </UiTableHeader>
       <UiTableBody>
         <UiTableRow
-          v-for="team in teams"
-          :key="team.id"
-          :data-state="selected.includes(team.id) ? 'selected' : undefined"
+          v-for="project in projects"
+          :key="project.id"
+          :data-state="selected.includes(project.id) ? 'selected' : undefined"
         >
           <UiTableCell class="pl-4">
             <UiCheckbox
-              :model-value="selected.includes(team.id)"
-              :aria-label="`Select ${team.name}`"
-              @update:model-value="toggle(team.id)"
+              :model-value="selected.includes(project.id)"
+              :aria-label="`Select ${project.name}`"
+              @update:model-value="toggle(project.id)"
             />
           </UiTableCell>
-          <UiTableCell class="font-medium">{{ team.name }}</UiTableCell>
-          <UiTableCell class="text-theme">{{ team.captain }}</UiTableCell>
-          <UiTableCell class="pr-4 text-right">{{ team.players }}</UiTableCell>
+          <UiTableCell class="font-medium">{{ project.name }}</UiTableCell>
+          <UiTableCell class="text-theme">{{ project.owner }}</UiTableCell>
+          <UiTableCell class="pr-4 text-right">{{ project.members }}</UiTableCell>
         </UiTableRow>
       </UiTableBody>
     </UiTable>
     <div class="flex items-center justify-between gap-3">
-      <span class="text-sm text-theme">{{ selected.length }} of {{ teams.length }} teams selected</span>
-      <UiButton :disabled="!selected.length" @click="invite">Invite captains</UiButton>
+      <span class="text-sm text-theme">{{ selected.length }} of {{ projects.length }} projects selected</span>
+      <UiButton :disabled="!selected.length" @click="archive">Archive projects</UiButton>
     </div>
   </div>
 </template>

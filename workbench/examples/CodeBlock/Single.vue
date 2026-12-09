@@ -3,10 +3,10 @@ import { UiCodeBlock } from "@rosalana/ui";
 
 const code = `import { useForm } from "@inertiajs/vue3";
 
-const form = useForm({ name: "", teams: 8 });
+const form = useForm({ name: "", visibility: "private" });
 
 function create() {
-  form.post("/tournaments", {
+  form.post("/projects", {
     onSuccess: () => form.reset(),
   });
 }`;
@@ -17,7 +17,7 @@ function create() {
     class="w-full max-w-xl"
     :code="code"
     language="ts"
-    filename="createTournament.ts"
+    filename="createProject.ts"
     line-numbers
   />
 </template>

@@ -17,15 +17,15 @@ const title = computed(() => user.value?.name ?? 'Guest');`,
     section(
       "dot-notation",
       "Dot notation",
-      "The key walks the props with dots, so 'tournament.owner.name' reads props.tournament.owner.name. When a part of the path is missing or null, the result is undefined instead of an error. Include undefined in your type when the prop can be absent.",
-      `const ownerName = useComputedPage<string | undefined>('tournament.owner.name');`,
+      "The key walks the props with dots, so 'project.owner.name' reads props.project.owner.name. When a part of the path is missing or null, the result is undefined instead of an error. Include undefined in your type when the prop can be absent.",
+      `const ownerName = useComputedPage<string | undefined>('project.owner.name');`,
     ),
     section(
       "whole-page",
       "Read all props",
       "Without a key you get the whole props object. The ref is computed from usePage(), so it updates when an Inertia visit replaces the props. Use it in components that are not page components as well, there is no need to pass props down.",
       `const props = useComputedPage<{
-  tournaments: { id: number; name: string }[];
+  projects: { id: number; name: string }[];
 }>();`,
     ),
   ],

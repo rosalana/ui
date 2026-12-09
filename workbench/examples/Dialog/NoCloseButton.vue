@@ -19,9 +19,9 @@ import {
     </UiDialogTrigger>
     <UiDialogContent hide-close-button>
       <UiDialogHeader>
-        <UiDialogTitle>Brackets are here</UiDialogTitle>
+        <UiDialogTitle>Recurring invoices are here</UiDialogTitle>
         <UiDialogDescription>
-          Tournaments now draw their bracket on their own once check-in closes.
+          Invoices for your regular customers now go out on their own every month.
         </UiDialogDescription>
       </UiDialogHeader>
       <UiDialogFooter>

@@ -13,15 +13,15 @@ export default {
 
 const { confirm, match, verify } = useConfirm();
 
-async function removeTeam() {
-  if (!(await confirm('Remove the Falcons?'))) return;
+async function removeMember() {
+  if (!(await confirm('Remove Eva Novak?'))) return;
   // Perform the confirmed action here.
 }`,
     ),
     section(
       "match",
       "Typing a phrase",
-      "match adds an input and enables the confirmation only once the user types exactly the given phrase, for actions that can't be undone, like deleting a tournament. It takes the options plus match and an optional placeholder.",
+      "match adds an input and enables the confirmation only once the user types exactly the given phrase, for actions that can't be undone, like deleting a project. It takes the options plus match and an optional placeholder.",
     ),
     section(
       "verify",
@@ -49,13 +49,13 @@ async function removeTeam() {
     {
       file: "Match",
       title: "Type the name to confirm",
-      description: "Deleting the tournament needs its exact name.",
+      description: "Deleting the project needs its exact name.",
     },
     {
       file: "Verify",
       title: "Verify with a password",
       description:
-        "The callback checks the password asynchronously. The right one in this demo is tigers.",
+        "The callback checks the password asynchronously. The right one in this demo is secret.",
     },
   ],
 } satisfies Article;

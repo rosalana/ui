@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { router } from "@inertiajs/vue3";
+import { onMounted, ref } from "vue";
 import {
   ColumnRender,
   HeaderRender,
@@ -18,51 +17,55 @@ import {
   type Column,
 } from "@rosalana/ui";
 
-type Team = { id: number; name: string; city: string; points: number };
+type Client = { id: number; name: string; city: string; projects: number };
 
-// The controller answers with only the requested page and the number of all matching records.
-const props = defineProps<{ teams: { data: Team[]; total: number } }>();
+const clients: Client[] = [
+  ["Northwind", "Prague", 21], ["Bluebird Labs", "Brno", 15], ["Lumen Studio", "Ostrava", 12], ["Brightpath", "Plzeň", 3],
+  ["Cobalt Systems", "Olomouc", 18], ["Fernhill", "Liberec", 9], ["Kestrel Media", "Zlín", 14], ["Orbit Logistics", "Pardubice", 6],
+  ["Pinecrest", "Ostrava", 11], ["Vantage Health", "Brno", 7],
+].map(([name, city, projects], index) => ({ id: index + 1, name, city, projects }) as Client);
 
-const columns: Column<Team>[] = [
-  { key: "name", header: "Team", toggleable: false },
+const columns: Column<Client>[] = [
+  { key: "name", header: "Client", toggleable: false },
   { key: "city", header: "City" },
-  { key: "points", header: "Points", searchable: false },
+  { key: "projects", header: "Projects", searchable: false },
 ];
 
-const loading = ref(false);
+const rows = ref<Client[]>([]);
+const total = ref(0);
+const loading = ref(true);
+let version = 0;
 
+// Stands in for the request: the server filters, sorts and slices, then answers.
 function load() {
+  const current = ++version;
+  loading.value = true;
   const sort = table.state.sort;
-  const sortColumn = sort.id ? table.columns.getById(sort.id) : undefined;
-  router.get(
-    "/teams",
-    {
-      page: table.paginator.current,
-      size: table.paginator.size,
-      search: table.state.search || undefined,
-      sort: sortColumn?.key,
-      direction: sortColumn ? sort.order : undefined,
-    },
-    {
-      only: ["teams"],
-      preserveState: true,
-      preserveScroll: true,
-      replace: true,
-      onStart: () => (loading.value = true),
-      onFinish: () => (loading.value = false),
-    },
-  );
+  const key = sort.id ? (table.columns.getById(sort.id)?.key as keyof Client | undefined) : undefined;
+  const search = table.state.search.toLowerCase();
+  const size = Number(table.paginator.size);
+  setTimeout(() => {
+    if (current !== version) return;
+    const matching = clients
+      .filter((client) => `${client.name} ${client.city}`.toLowerCase().includes(search))
+      .sort((a, b) =>
+        key ? String(a[key]).localeCompare(String(b[key]), "en", { numeric: true }) * (sort.order === "asc" ? 1 : -1) : 0,
+      );
+    total.value = matching.length;
+    rows.value = matching.slice((table.paginator.current - 1) * size, table.paginator.current * size);
+    loading.value = false;
+  }, 400);
 }
 
-const table = useRemoteTable<Team>({
+const table = useRemoteTable<Client>({
   get data() {
-    return props.teams.data;
+    return rows.value;
   },
   get total() {
-    return props.teams.total;
+    return total.value;
   },
   columns: columns.map((column) => ({ ...column })),
-  options: { key: "id", id: "standings" },
+  options: { key: "id", id: "clients" },
   state: { pageSize: 4 },
   on: { page: load, pageSize: load, sort: load, search: load },
 });
@@ -71,14 +74,16 @@ function sortIcon(id: string) {
   if (table.state.sort.id !== id) return "lucide:arrows-up-down";
   return table.state.sort.order === "asc" ? "lucide:arrow-up" : "lucide:arrow-down";
 }
+
+onMounted(load);
 </script>
 
 <template>
   <div class="w-full space-y-4">
     <UiInput
       :model-value="table.search"
-      placeholder="Search teams or cities…"
-      aria-label="Search teams"
+      placeholder="Search clients or cities…"
+      aria-label="Search clients"
       class="max-w-sm"
       @update:model-value="table.search = String($event ?? '')"
     />
@@ -103,7 +108,7 @@ function sortIcon(id: string) {
         </template>
         <UiTableRow v-else-if="!table.data.final.length">
           <UiTableCell :colspan="table.columns.visible.length" class="h-24 text-center text-theme">
-            No team found.
+            No client found.
           </UiTableCell>
         </UiTableRow>
         <UiTableRow v-else v-for="row in table.data.final" :key="table.getRowId(row)">
@@ -115,7 +120,7 @@ function sortIcon(id: string) {
     </UiTable>
     <div class="flex items-center justify-between gap-3">
       <span class="text-sm text-theme">
-        {{ table.data.total }} teams, page {{ table.paginator.current }} of {{ table.paginator.total }}
+        {{ table.data.total }} clients, page {{ table.paginator.current }} of {{ table.paginator.total }}
       </span>
       <div class="flex gap-2">
         <UiButton variant="outline" size="sm" :disabled="table.paginator.first" @click="table.paginator.prev()">

@@ -20,7 +20,7 @@ export default {
       "button",
       "Tooltip on a button",
       "UiButton has a tooltip prop (and tooltipVariant) that builds this composition for you, which is shorter when the button is the only trigger. Use the components directly for any other trigger or for custom content.",
-      `<UiButton size="icon" aria-label="Share bracket" tooltip="Share bracket">
+      `<UiButton size="icon" aria-label="Share report" tooltip="Share report">
   <UiIcon name="lucide:share-2" />
 </UiButton>`,
       "vue-html",

@@ -5,12 +5,12 @@ import { UiSeparator } from "@rosalana/ui";
 <template>
   <div class="w-full max-w-sm space-y-4">
     <div>
-      <h4 class="text-sm font-semibold">Spring Cup</h4>
-      <p class="text-sm text-theme">Tournament overview</p>
+      <h4 class="text-sm font-semibold">Quarterly review</h4>
+      <p class="text-sm text-theme">Meeting overview</p>
     </div>
     <UiSeparator />
-    <p class="text-sm">16 teams, 3 days, one champion.</p>
+    <p class="text-sm">12 attendees, 90 minutes, one agenda.</p>
     <UiSeparator text="or" />
-    <p class="text-sm">Watch the live stream instead.</p>
+    <p class="text-sm">Watch the recording instead.</p>
   </div>
 </template>

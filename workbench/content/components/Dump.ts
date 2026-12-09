@@ -21,7 +21,7 @@ export default {
     {
       file: "Project",
       title: "Inspecting a model",
-      description: "A nested tournament with auto-collapse of 2. Try the search and the raw JSON switch in the header.",
+      description: "A nested project with auto-collapse of 2. Try the search and the raw JSON switch in the header.",
       preview: "fill",
     },
     {

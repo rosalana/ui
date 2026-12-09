@@ -3,9 +3,9 @@ import { ref } from "vue";
 import { UiCard, UiCardDescription, UiCardHeader, UiCardTitle } from "@rosalana/ui";
 
 const plans = [
-  { id: "solo", title: "Solo", description: "Play on your own, 1 player." },
-  { id: "team", title: "Team", description: "Bring your squad, up to 12 players." },
-  { id: "club", title: "Club", description: "Several teams under one name." },
+  { id: "personal", title: "Personal", description: "Just for you, 1 seat." },
+  { id: "team", title: "Team", description: "Work with colleagues, up to 12 members." },
+  { id: "business", title: "Business", description: "Several teams under one account." },
 ];
 
 const selected = ref("team");

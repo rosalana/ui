@@ -7,8 +7,8 @@ const progress = ref([65]);
 
 <template>
   <div class="flex w-full max-w-sm flex-col gap-3">
-    <UiLabel>Season progress</UiLabel>
+    <UiLabel>Storage used</UiLabel>
     <UiSlider v-model="progress" disabled />
-    <p class="text-xs text-theme">Calculated from the games played so far.</p>
+    <p class="text-xs text-theme">Calculated from the files in this workspace.</p>
   </div>
 </template>

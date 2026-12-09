@@ -14,7 +14,7 @@ const unread = ref(128);
       </UiButton>
     </UiChip>
     <UiChip pulse variant="success">
-      <UiButton variant="outline" size="icon" aria-label="Live matches">
+      <UiButton variant="outline" size="icon" aria-label="Live updates">
         <UiIcon name="lucide:radio" />
       </UiButton>
     </UiChip>

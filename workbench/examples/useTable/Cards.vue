@@ -11,27 +11,27 @@ import {
   type Column,
 } from "@rosalana/ui";
 
-type Team = { id: number; name: string; city: string; players: number };
+type Department = { id: number; name: string; city: string; members: number };
 
-const teams = ref<Team[]>([
-  { id: 1, name: "Falcons", city: "Prague", players: 9 },
-  { id: 2, name: "Wolves", city: "Brno", players: 11 },
-  { id: 3, name: "Ravens", city: "Ostrava", players: 8 },
-  { id: 4, name: "Tigers", city: "Plzeň", players: 10 },
-  { id: 5, name: "Sharks", city: "Olomouc", players: 12 },
-  { id: 6, name: "Bears", city: "Liberec", players: 9 },
+const departments = ref<Department[]>([
+  { id: 1, name: "Engineering", city: "Prague", members: 14 },
+  { id: 2, name: "Design", city: "Brno", members: 6 },
+  { id: 3, name: "Marketing", city: "Prague", members: 8 },
+  { id: 4, name: "Sales", city: "Ostrava", members: 11 },
+  { id: 5, name: "Support", city: "Brno", members: 9 },
+  { id: 6, name: "Finance", city: "Prague", members: 4 },
 ]);
 
-const columns: Column<Team>[] = [
-  { key: "name", header: "Team", bindTo: "title" },
+const columns: Column<Department>[] = [
+  { key: "name", header: "Department", bindTo: "title" },
   { key: "city", header: "City" },
-  { key: "players", header: "Players", searchable: false },
+  { key: "members", header: "Members", searchable: false },
 ];
 
 // The same controller as for a table, only the template differs.
-const table = useTable<Team>({
+const table = useTable<Department>({
   get data() {
-    return teams.value;
+    return departments.value;
   },
   columns: columns.map((column) => ({ ...column })),
   options: { key: "id" },
@@ -39,7 +39,7 @@ const table = useTable<Team>({
 });
 
 const title = table.columns.binded("title");
-const players = table.columns.getByKey("players")!;
+const members = table.columns.getByKey("members")!;
 
 function setSearch(value: unknown) {
   table.search = String(value ?? "");
@@ -52,12 +52,12 @@ function setSearch(value: unknown) {
     <div class="flex flex-wrap items-center gap-3">
       <UiInput
         :model-value="table.search"
-        placeholder="Search teams…"
-        aria-label="Search teams"
+        placeholder="Search departments…"
+        aria-label="Search departments"
         class="min-w-48 flex-1"
         @update:model-value="setSearch"
       />
-      <UiButton variant="outline" @click="table.sort(players)">Sort by players</UiButton>
+      <UiButton variant="outline" @click="table.sort(members)">Sort by members</UiButton>
     </div>
     <div class="grid gap-4 sm:grid-cols-2">
       <UiCard v-for="row in table.data.final" :key="table.getRowId(row)">
@@ -68,12 +68,12 @@ function setSearch(value: unknown) {
             </h3>
             <p class="text-sm text-theme">{{ row.city }}</p>
           </div>
-          <UiBadge variant="outline">{{ row.players }} players</UiBadge>
+          <UiBadge variant="outline">{{ row.members }} members</UiBadge>
         </UiCardContent>
       </UiCard>
     </div>
     <div class="flex items-center justify-between gap-3">
-      <span class="text-sm text-theme">{{ table.data.filtered.length }} teams</span>
+      <span class="text-sm text-theme">{{ table.data.filtered.length }} departments</span>
       <div class="flex gap-2">
         <UiButton variant="outline" size="sm" :disabled="table.paginator.first" @click="table.paginator.prev()">
           Previous

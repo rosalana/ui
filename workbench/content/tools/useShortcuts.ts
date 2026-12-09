@@ -12,7 +12,7 @@ export default {
       `import { defineShortcuts, useShortcuts } from '@rosalana/ui';
 
 defineShortcuts({
-  meta_k: { usingInput: true, handler: openSearch },
+  meta_j: { usingInput: true, handler: openSearch },
   'g-h': () => router.visit('/'),
 });
 
@@ -37,9 +37,9 @@ const { metaSymbol, usingInput } = useShortcuts();`,
   examples: [
     {
       file: "Shortcuts",
-      title: "Shortcuts for a match desk",
+      title: "Shortcuts for a project dashboard",
       description:
-        "Ctrl K focuses the search from anywhere, N and G then S work outside fields, Ctrl Enter saves only inside the note, and Escape discards it while it is being edited.",
+        "Ctrl J focuses the search from anywhere, N and G then S work outside fields, Ctrl Enter saves only inside the note, and Escape discards it while it is being edited.",
     },
     {
       file: "Hints",

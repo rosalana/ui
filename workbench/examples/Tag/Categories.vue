@@ -5,13 +5,13 @@ import { UiCard, UiCardContent, UiCardDescription, UiCardHeader, UiCardTitle, Ui
 <template>
   <UiCard class="w-full max-w-md">
     <UiCardHeader>
-      <UiCardTitle>Spring Cup 2026</UiCardTitle>
-      <UiCardDescription>Open amateur tournament, 16 teams.</UiCardDescription>
+      <UiCardTitle>Website redesign</UiCardTitle>
+      <UiCardDescription>Client project, 6 members.</UiCardDescription>
     </UiCardHeader>
     <UiCardContent class="flex flex-wrap gap-2">
-      <UiTag color="emerald" icon="lucide:trophy">Football</UiTag>
+      <UiTag color="emerald" icon="lucide:palette">Design</UiTag>
       <UiTag color="sky" icon="lucide:map-pin">Prague</UiTag>
-      <UiTag color="violet" icon="lucide:users">Mixed</UiTag>
+      <UiTag color="violet" icon="lucide:users">Shared</UiTag>
       <UiTag color="amber" icon="lucide:calendar">March</UiTag>
     </UiCardContent>
   </UiCard>

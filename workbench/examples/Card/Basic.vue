@@ -13,11 +13,11 @@ import {
 <template>
   <UiCard class="w-full max-w-sm">
     <UiCardHeader>
-      <UiCardTitle>Spring Cup</UiCardTitle>
-      <UiCardDescription>Starts on 12 April in Riverside Sports Hall.</UiCardDescription>
+      <UiCardTitle>Quarterly review</UiCardTitle>
+      <UiCardDescription>Thursday 12 April at 10:00 in Meeting room 2.</UiCardDescription>
     </UiCardHeader>
     <UiCardContent class="text-sm">
-      16 teams are signed up. Group stage on Saturday, finals on Sunday afternoon.
+      16 colleagues have accepted. The agenda and slides are attached to the invite.
     </UiCardContent>
     <UiCardFooter class="justify-between gap-2">
       <UiButton variant="ghost">Details</UiButton>

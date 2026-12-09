@@ -16,10 +16,10 @@ const count = ref(0);
     <template #default="{ isOverDropZone, open }">
       <div class="flex flex-col items-center gap-3 px-6 py-8 text-center">
         <p class="text-sm font-medium">
-          {{ isOverDropZone ? "Let go to attach" : "Drag the rulebook PDF here" }}
+          {{ isOverDropZone ? "Let go to attach" : "Drag the signed contract PDF here" }}
         </p>
         <UiButton size="sm" variant="outline" @click="open">Choose files</UiButton>
-        <p class="text-xs text-theme">{{ count }} rulebook(s) attached</p>
+        <p class="text-xs text-theme">{{ count }} contract(s) attached</p>
       </div>
     </template>
   </UiDropfile>

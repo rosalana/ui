@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { UiCodeBlock, UiCodeBlockGroup } from "@rosalana/ui";
 
-const route = `Route::post('/tournaments/{tournament}/start', StartTournament::class)
-    ->middleware('can:manage,tournament');`;
+const route = `Route::post('/projects/{project}/archive', ArchiveProject::class)
+    ->middleware('can:update,project');`;
 
-const action = `final class StartTournament
+const action = `final class ArchiveProject
 {
-    public function __invoke(Tournament $tournament): RedirectResponse
+    public function __invoke(Project $project): RedirectResponse
     {
-        $tournament->start();
+        $project->archive();
 
         // Redirect back with a success message
-        return back()->with('success', 'Tournament started');
+        return back()->with('success', 'Project archived');
     }
 }`;
 
@@ -21,7 +21,7 @@ const install = `npm install @rosalana/ui`;
 <template>
   <UiCodeBlockGroup class="w-full max-w-xl" default-value="routes/web.php">
     <UiCodeBlock :code="route" language="php" filename="routes/web.php" />
-    <UiCodeBlock :code="action" language="php" filename="StartTournament.php" />
+    <UiCodeBlock :code="action" language="php" filename="ArchiveProject.php" />
     <UiCodeBlock :code="install" language="bash" value="install" label="Install" />
   </UiCodeBlockGroup>
 </template>

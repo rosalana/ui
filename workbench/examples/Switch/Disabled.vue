@@ -5,8 +5,8 @@ import { UiLabel, UiSwitch } from "@rosalana/ui";
 <template>
   <div class="grid w-full max-w-sm gap-5">
     <div class="flex items-center justify-between gap-4">
-      <UiLabel for="live-scores">Live scores</UiLabel>
-      <UiSwitch id="live-scores" disabled />
+      <UiLabel for="sso-login">Single sign-on (Business plan)</UiLabel>
+      <UiSwitch id="sso-login" disabled />
     </div>
     <div class="flex items-center justify-between gap-4">
       <UiLabel for="account-emails">Account emails (required)</UiLabel>

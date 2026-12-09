@@ -3,18 +3,18 @@ import { reactive, ref } from "vue";
 import { router } from "@inertiajs/vue3";
 import { RemoteTable, type Column } from "@rosalana/ui";
 
-type Tournament = { id: number; name: string; city: string; teams: number };
+type Invoice = { id: number; number: string; client: string; amount: number };
 
 // The controller answers with only the requested page and the number of all matching records.
 const props = defineProps<{
-  tournaments: { data: Tournament[]; total: number };
+  invoices: { data: Invoice[]; total: number };
   filters: { page: number; size: number; search: string; sort: string | null; direction: "asc" | "desc" };
 }>();
 
-const columns: Column<Tournament>[] = [
-  { key: "name", header: "Tournament", toggleable: false },
-  { key: "city", header: "City" },
-  { key: "teams", header: "Teams", searchable: false },
+const columns: Column<Invoice>[] = [
+  { key: "number", header: "Invoice", toggleable: false },
+  { key: "client", header: "Client" },
+  { key: "amount", header: "Amount", searchable: false },
 ];
 
 const loading = ref(false);
@@ -27,7 +27,7 @@ const query = reactive({
 
 function load() {
   router.get(
-    "/tournaments",
+    "/invoices",
     {
       page: query.page,
       size: query.size,
@@ -36,7 +36,7 @@ function load() {
       direction: query.sort.id ? query.sort.order : undefined,
     },
     {
-      only: ["tournaments", "filters"],
+      only: ["invoices", "filters"],
       preserveState: true,
       preserveScroll: true,
       replace: true,
@@ -50,8 +50,8 @@ function load() {
 <template>
   <RemoteTable
     class="w-full"
-    :data="props.tournaments.data"
-    :total="props.tournaments.total"
+    :data="props.invoices.data"
+    :total="props.invoices.total"
     :columns="columns"
     row-key="id"
     :page="query.page"
@@ -65,6 +65,6 @@ function load() {
     @update:sort="query.sort = $event"
     @update="load"
   >
-    <template #empty-state>No tournament matches your search.</template>
+    <template #empty-state>No invoice matches your search.</template>
   </RemoteTable>
 </template>

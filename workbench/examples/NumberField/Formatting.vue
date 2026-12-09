@@ -2,27 +2,27 @@
 import { ref } from "vue";
 import { UiLabel, UiNumberField } from "@rosalana/ui";
 
-const fee = ref(250);
+const price = ref(250);
 const discount = ref(0.15);
-const distance = ref(12.5);
+const storage = ref(12.5);
 </script>
 
 <template>
   <div class="grid w-full max-w-xl gap-4 sm:grid-cols-3">
     <div class="flex flex-col gap-1.5">
-      <UiLabel for="entry-fee">Entry fee</UiLabel>
+      <UiLabel for="monthly-price">Monthly price</UiLabel>
       <UiNumberField
-        id="entry-fee"
-        v-model="fee"
+        id="monthly-price"
+        v-model="price"
         :min="0"
         :step="50"
         :format-options="{ style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }"
       />
     </div>
     <div class="flex flex-col gap-1.5">
-      <UiLabel for="early-discount">Early bird discount</UiLabel>
+      <UiLabel for="annual-discount">Annual discount</UiLabel>
       <UiNumberField
-        id="early-discount"
+        id="annual-discount"
         v-model="discount"
         :min="0"
         :max="1"
@@ -31,13 +31,13 @@ const distance = ref(12.5);
       />
     </div>
     <div class="flex flex-col gap-1.5">
-      <UiLabel for="route-length">Route length</UiLabel>
+      <UiLabel for="storage-limit">Storage limit</UiLabel>
       <UiNumberField
-        id="route-length"
-        v-model="distance"
+        id="storage-limit"
+        v-model="storage"
         :min="0"
         :step="0.5"
-        :format-options="{ style: 'unit', unit: 'kilometer' }"
+        :format-options="{ style: 'unit', unit: 'gigabyte' }"
       />
     </div>
   </div>

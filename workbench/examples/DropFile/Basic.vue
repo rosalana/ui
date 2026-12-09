@@ -15,7 +15,7 @@ function onDropped(dropped: File[]) {
   <div class="flex w-full max-w-md flex-col gap-3">
     <UiDropfile
       accept="image/*"
-      title="Drop the team photos here"
+      title="Drop the screenshots here"
       subtext="or click to browse, images only"
       @dropped="onDropped"
       @rejected="rejected = $event.length"

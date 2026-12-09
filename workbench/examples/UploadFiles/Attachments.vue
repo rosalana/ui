@@ -26,20 +26,20 @@ function submit() {
   setTimeout(() => {
     processing.value = false;
     files.value = [];
-    sonner.success("Documents sent to the organizer");
+    sonner.success("Documents shared with the project");
   }, 1500);
 }
 </script>
 
 <template>
   <form class="flex w-full max-w-md flex-col gap-3" @submit.prevent="submit">
-    <UiLabel>Team documents</UiLabel>
+    <UiLabel>Project documents</UiLabel>
     <UploadFiles
       v-model="files"
       accept="application/pdf,image/*"
       :max-size="5 * 1024 * 1024"
       :max-files="4"
-      title="Drop the roster and the consents"
+      title="Drop the contract and the signed NDAs"
       @rejected="rejected"
     />
     <UiButton type="submit" :loading="processing" :disabled="!files.length" class="self-end">

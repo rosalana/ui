@@ -5,14 +5,14 @@ import { Actions, UiBadge, UiButton, UiIcon, useSonner } from "@rosalana/ui";
 const sonner = useSonner();
 
 const members = ref([
-  { id: 1, name: "Eliska Novakova", role: "Organizer", archived: false },
-  { id: 2, name: "Tomas Dvorak", role: "Referee", archived: false },
+  { id: 1, name: "Eliska Novakova", role: "Admin", archived: false },
+  { id: 2, name: "Tomas Dvorak", role: "Editor", archived: false },
   { id: 3, name: "Jana Svobodova", role: "Viewer", archived: false },
 ]);
 
 // A getter: the list is rebuilt whenever the state it reads changes.
 function actionsFor(member: (typeof members.value)[number]) {
-  const canManage = member.role === "Organizer";
+  const canManage = member.role === "Admin";
 
   return () => [
     {
@@ -40,7 +40,7 @@ function actionsFor(member: (typeof members.value)[number]) {
       },
     },
     {
-      label: "Remove from team",
+      label: "Remove from workspace",
       icon: "lucide:user-minus",
       disabled: member.archived,
       hidden: !canManage,

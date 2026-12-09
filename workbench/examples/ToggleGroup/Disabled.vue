@@ -4,15 +4,15 @@ import { UiToggleGroup, UiToggleGroupItem } from "@rosalana/ui";
 
 <template>
   <div class="flex flex-col items-center gap-4">
-    <UiToggleGroup type="single" variant="outline" default-value="solo" disabled>
-      <UiToggleGroupItem value="solo">Solo</UiToggleGroupItem>
-      <UiToggleGroupItem value="teams">Teams</UiToggleGroupItem>
+    <UiToggleGroup type="single" variant="outline" default-value="private" disabled>
+      <UiToggleGroupItem value="private">Private</UiToggleGroupItem>
+      <UiToggleGroupItem value="shared">Shared</UiToggleGroupItem>
     </UiToggleGroup>
 
-    <UiToggleGroup type="single" variant="outline" default-value="single">
-      <UiToggleGroupItem value="single">Single elimination</UiToggleGroupItem>
-      <UiToggleGroupItem value="double" disabled>Double elimination</UiToggleGroupItem>
-      <UiToggleGroupItem value="swiss">Swiss</UiToggleGroupItem>
+    <UiToggleGroup type="single" variant="outline" default-value="monthly">
+      <UiToggleGroupItem value="monthly">Monthly</UiToggleGroupItem>
+      <UiToggleGroupItem value="quarterly" disabled>Quarterly</UiToggleGroupItem>
+      <UiToggleGroupItem value="yearly">Yearly</UiToggleGroupItem>
     </UiToggleGroup>
   </div>
 </template>

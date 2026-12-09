@@ -3,8 +3,8 @@ import { Actions, UiButton } from "@rosalana/ui";
 
 // Nothing is allowed here, e.g. a viewer without any permissions.
 const items = [
-  { label: "Edit match", hidden: true },
-  { label: "Cancel match", hidden: true },
+  { label: "Edit project", hidden: true },
+  { label: "Delete project", hidden: true },
 ];
 </script>
 

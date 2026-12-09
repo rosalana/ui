@@ -18,7 +18,7 @@ const invalid = computed(() => complete.value && slot.value!.end! <= slot.value!
     class="flex w-full max-w-md flex-col gap-3 rounded-2xl border border-border p-4"
     @submit.prevent="booked = true"
   >
-    <UiLabel for="slot">Pitch booking</UiLabel>
+    <UiLabel for="slot">Meeting room booking</UiLabel>
     <UiDateInput
       id="slot"
       v-model="slot"
@@ -29,7 +29,7 @@ const invalid = computed(() => complete.value && slot.value!.end! <= slot.value!
       @update:model-value="booked = false"
     />
     <p v-if="invalid" class="text-xs text-destructive">The booking has to end after it starts.</p>
-    <UiButton type="submit" :disabled="!complete || invalid">Book the pitch</UiButton>
-    <p v-if="booked" class="text-sm text-theme">The pitch is yours.</p>
+    <UiButton type="submit" :disabled="!complete || invalid">Book the room</UiButton>
+    <p v-if="booked" class="text-sm text-theme">The room is yours.</p>
   </form>
 </template>

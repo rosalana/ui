@@ -18,17 +18,17 @@ const country = ref<string | undefined>("cz");
 
 <template>
   <div class="flex w-full max-w-xs flex-col gap-1.5">
-    <UiLabel for="team-country">Team country</UiLabel>
+    <UiLabel for="billing-country">Billing country</UiLabel>
     <UiCombobox
-      id="team-country"
+      id="billing-country"
       v-model="country"
       :items="countries"
       placeholder="Search countries..."
       clearable
     />
     <p class="text-xs text-theme">
-      Try "deutschland" or "uk", options also match their keywords. Hungary is closed for
-      registration.
+      Try "deutschland" or "uk", options also match their keywords. Hungary is not supported
+      yet.
     </p>
   </div>
 </template>

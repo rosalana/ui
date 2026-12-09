@@ -20,7 +20,7 @@ await preferences.update({ locale: 'cs' });`,
       "The adapter does the saving",
       "update calls the preferences adapter from createRosalanaApp with the changed keys. It should send them to the backend and return the saved preferences, not an Axios response. The result is merged into the context, so every reader of get() sees the new value at once. Without a configured adapter update rejects with an error.",
       `app.use(createRosalanaApp, {
-  name: 'Tournaments',
+  name: 'Projects',
   adapters: {
     preferences: async (data) => {
       const response = await axios.patch('/preferences', data);

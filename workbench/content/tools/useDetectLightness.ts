@@ -15,7 +15,7 @@ import { useDetectLightness } from '@rosalana/ui';
 const cover = ref<HTMLElement | null>(null);
 const { isLight, process } = useDetectLightness(cover);
 
-// <img ref="cover" :src="tournament.cover" alt="" />
+// <img ref="cover" :src="event.cover" alt="" />
 // <h3 :class="isLight ? 'text-neutral-900' : 'text-white'">...</h3>`,
     ),
     section(
@@ -41,7 +41,7 @@ const { isLight } = useDetectLightness(cover, index);`,
       file: "Covers",
       title: "Readable text over covers",
       description:
-        "Tournament covers of different brightness. The text color follows isLight when the cover changes.",
+        "Event covers of different brightness. The text color follows isLight when the cover changes.",
     },
   ],
 } satisfies Article;

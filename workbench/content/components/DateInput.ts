@@ -10,8 +10,8 @@ export default {
       "model",
       "The model",
       "The v-model is always an ISO string, or null while the field is empty, so it goes to and from a backend as is. The shape follows the props: date alone gives 2026-11-21, date with time gives 2026-11-21T14:30, time with :date=\"false\" gives 14:30, and seconds adds :ss. With range the model is { start, end }, each end a string or null. A date and time with a zone, like the UTC 2026-11-21T14:30:00Z a backend sends, shows as clock time in the app's time zone (see useDate) and goes back as UTC, 2026-11-21T15:30:00.000Z: what comes from the server in UTC returns in UTC. The same value written differently (microseconds, no milliseconds) is not reported as a change. A value without a zone stays clock time.",
-      `const kickoff = ref<string | null>("2026-11-21T14:30");
-// <UiDateInput v-model="kickoff" time />
+      `const meeting = ref<string | null>("2026-11-21T14:30");
+// <UiDateInput v-model="meeting" time />
 
 const slot = ref<DateInputRange | null>({ start: "2026-11-21T14:00", end: "2026-11-21T15:30" });
 // <UiDateInput v-model="slot" range time />`,

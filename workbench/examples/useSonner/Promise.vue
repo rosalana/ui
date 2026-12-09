@@ -7,11 +7,11 @@ const sonner = useSonner();
 const offline = ref(false);
 const saving = ref(false);
 
-// Stands in for the request that saves the roster.
-function saveRoster() {
-  return new Promise<{ players: number }>((resolve, reject) =>
+// Stands in for the request that saves the settings.
+function saveSettings() {
+  return new Promise<{ changes: number }>((resolve, reject) =>
     setTimeout(
-      () => (offline.value ? reject(new Error("offline")) : resolve({ players: 12 })),
+      () => (offline.value ? reject(new Error("offline")) : resolve({ changes: 3 })),
       1500,
     ),
   );
@@ -20,10 +20,10 @@ function saveRoster() {
 async function save() {
   saving.value = true;
   try {
-    await sonner.promise(saveRoster, {
-      loading: "Saving the roster…",
-      success: (result) => `Roster saved, ${result.players} players`,
-      error: { title: "Could not save the roster", description: "Check your connection and try again." },
+    await sonner.promise(saveSettings, {
+      loading: "Saving the settings…",
+      success: (result) => `Settings saved, ${result.changes} changes`,
+      error: { title: "Could not save the settings", description: "Check your connection and try again." },
     });
   } catch {
     // promise returns the original promise, so the rejection is still ours to handle.
@@ -39,6 +39,6 @@ async function save() {
       <UiLabel for="promise-offline">Simulate a lost connection</UiLabel>
       <UiSwitch id="promise-offline" v-model="offline" />
     </div>
-    <UiButton :loading="saving" @click="save">Save roster</UiButton>
+    <UiButton :loading="saving" @click="save">Save settings</UiButton>
   </div>
 </template>

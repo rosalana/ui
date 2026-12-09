@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import { UiButton, UiProgress } from "@rosalana/ui";
 
-const steps = ["Team", "Players", "Payment", "Confirm"];
+const steps = ["Workspace", "Members", "Payment", "Confirm"];
 const step = ref(1);
 </script>
 
@@ -11,7 +11,7 @@ const step = ref(1);
     <div class="flex flex-col gap-2">
       <p class="text-sm font-medium">Step {{ step }} of {{ steps.length }}: {{ steps[step - 1] }}</p>
       <!-- Every step reached so far is full -->
-      <UiProgress :model-value="100" :step="step" :steps="steps.length" aria-label="Registration progress" />
+      <UiProgress :model-value="100" :step="step" :steps="steps.length" aria-label="Signup progress" />
     </div>
     <div class="flex justify-between">
       <UiButton variant="outline" :disabled="step === 1" @click="step--">Back</UiButton>

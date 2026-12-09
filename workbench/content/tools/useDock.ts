@@ -50,7 +50,7 @@ useDock(uploading, () => h(UploadProgress, { progress: progress.value, onCancel:
       file: "Selection",
       title: "Bulk actions for a selection",
       description:
-        "Select matches to get the dock. Copy links shows a toast above the dock, which stays while the selection does. Archive waits for the request, then its flash message replaces the dock.",
+        "Select meetings to get the dock. Copy links shows a toast above the dock, which stays while the selection does. Archive waits for the request, then its flash message replaces the dock.",
     },
     {
       file: "Custom",
@@ -62,7 +62,7 @@ useDock(uploading, () => h(UploadProgress, { progress: progress.value, onCancel:
       file: "Condition",
       title: "An action the state offers",
       description:
-        "Check in the last team: each check-in shows a toast, and once every team is in, the dock offers to start the tournament right where the organizer is.",
+        "Approve as the last reviewer: each approval shows a toast, and once every reviewer approves, the dock offers to publish the document right where the author is.",
     },
   ],
 } satisfies Article;

@@ -8,29 +8,29 @@ import {
   UiButton,
 } from "@rosalana/ui";
 
-const open = ref<string[]>(["rules"]);
-const all = ["rules", "prizes", "venue"];
+const open = ref<string[]>(["projects"]);
+const all = ["projects", "billing", "security"];
 </script>
 
 <template>
   <div class="w-full max-w-md space-y-3">
     <UiAccordion v-model="open" type="multiple">
-      <UiAccordionItem value="rules">
-        <UiAccordionTrigger>Rules</UiAccordionTrigger>
+      <UiAccordionItem value="projects">
+        <UiAccordionTrigger>Projects</UiAccordionTrigger>
         <UiAccordionContent>
-          Best of three sets, 15 points each. The winner advances to the next round.
+          A project groups documents, tasks and files. Invite colleagues to work on it together.
         </UiAccordionContent>
       </UiAccordionItem>
-      <UiAccordionItem value="prizes">
-        <UiAccordionTrigger>Prizes</UiAccordionTrigger>
+      <UiAccordionItem value="billing">
+        <UiAccordionTrigger>Billing</UiAccordionTrigger>
         <UiAccordionContent>
-          The top three teams take home a trophy and a share of the prize pool.
+          Invoices are sent on the first day of each month and can be downloaded in Settings.
         </UiAccordionContent>
       </UiAccordionItem>
-      <UiAccordionItem value="venue">
-        <UiAccordionTrigger>Venue</UiAccordionTrigger>
+      <UiAccordionItem value="security">
+        <UiAccordionTrigger>Security</UiAccordionTrigger>
         <UiAccordionContent>
-          Riverside Sports Hall, Court 2. Doors open at 8:00 and parking is free.
+          Every member can turn on two-factor authentication, and admins can require it.
         </UiAccordionContent>
       </UiAccordionItem>
     </UiAccordion>

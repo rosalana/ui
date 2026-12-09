@@ -3,9 +3,9 @@ import { computed, ref } from "vue";
 import { UiCheckbox, UiLabel } from "@rosalana/ui";
 
 const notifications = ref([
-  { id: "matches", label: "Match reminders", checked: true },
-  { id: "results", label: "Results and standings", checked: false },
-  { id: "news", label: "Club news", checked: false },
+  { id: "meetings", label: "Meeting reminders", checked: true },
+  { id: "reports", label: "Weekly reports", checked: false },
+  { id: "news", label: "Product news", checked: false },
 ]);
 
 // "indeterminate" when only some of the options are selected.

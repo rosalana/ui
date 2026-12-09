@@ -16,7 +16,7 @@ const cover = ref<File | null>(null);
       :quality="0.85"
       :filters="['brightness', 'contrast']"
       :presets="false"
-      title="Upload a tournament cover"
+      title="Upload a project cover"
       subtext="Wide photos work best"
     />
   </div>

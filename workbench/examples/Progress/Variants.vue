@@ -2,10 +2,10 @@
 import { UiLabel, UiProgress } from "@rosalana/ui";
 
 const bars = [
-  { label: "Registration", variant: "default", value: 75 },
-  { label: "Group stage", variant: "info", value: 60 },
-  { label: "Prize pool", variant: "success", value: 90 },
-  { label: "Roster spots left", variant: "warning", value: 25 },
+  { label: "Onboarding", variant: "default", value: 75 },
+  { label: "Sprint tasks", variant: "info", value: 60 },
+  { label: "Revenue target", variant: "success", value: 90 },
+  { label: "Seats left", variant: "warning", value: 25 },
   { label: "Server capacity", variant: "destructive", value: 98 },
 ] as const;
 </script>

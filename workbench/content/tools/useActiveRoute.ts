@@ -12,19 +12,19 @@ export default {
 
 const { currentPath, isActive } = useActiveRoute();
 
-// <Link href="/tournaments" :class="{ 'font-semibold': isActive('/tournaments') }">
-//   Tournaments
+// <Link href="/projects" :class="{ 'font-semibold': isActive('/projects') }">
+//   Projects
 // </Link>`,
     ),
     section(
       "matching",
       "Matching rules",
-      "Links and the current URL are reduced to a pathname, so absolute links (what Ziggy's route() produces) and relative links match the same way. Query strings, hashes and trailing slashes are ignored. A link matches its own path and any descendant at a slash boundary: /tournaments is active on /tournaments/42, but /tournament is not active on /tournaments. The root link / is active only on the root, since every other path would otherwise match it as a parent. isActive returns false for an empty href.",
-      `// current page: /tournaments/42/matches?tab=live
-isActive('/tournaments');           // true
-isActive('/tournaments/42');        // true
-isActive('/tournaments/4');         // false
-isActive('https://app.test/tournaments/42/matches/'); // true
+      "Links and the current URL are reduced to a pathname, so absolute links (what Ziggy's route() produces) and relative links match the same way. Query strings, hashes and trailing slashes are ignored. A link matches its own path and any descendant at a slash boundary: /projects is active on /projects/42, but /project is not active on /projects. The root link / is active only on the root, since every other path would otherwise match it as a parent. isActive returns false for an empty href.",
+      `// current page: /projects/42/tasks?tab=open
+isActive('/projects');              // true
+isActive('/projects/42');           // true
+isActive('/projects/4');            // false
+isActive('https://app.test/projects/42/tasks/'); // true
 isActive('/');                      // false`,
     ),
     section(

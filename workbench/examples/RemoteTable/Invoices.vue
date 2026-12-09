@@ -2,22 +2,22 @@
 import { onMounted, reactive, ref } from "vue";
 import { RemoteTable, type Column } from "@rosalana/ui";
 
-type Tournament = { id: number; name: string; city: string; teams: number };
+type Invoice = { id: number; number: string; client: string; amount: number };
 
-const all: Tournament[] = Array.from({ length: 27 }, (_, index) => ({
+const all: Invoice[] = Array.from({ length: 27 }, (_, index) => ({
   id: index + 1,
-  name: ["Spring Cup", "Summer Open", "Autumn Classic", "Winter League", "City Derby"][index % 5] + ` ${2020 + Math.floor(index / 5)}`,
-  city: ["Prague", "Brno", "Ostrava", "Plzeň", "Olomouc", "Zlín"][index % 6],
-  teams: 8 + ((index * 3) % 9),
+  number: `INV-2026-${String(index + 1).padStart(3, "0")}`,
+  client: ["Northwind", "Acme Studio", "Bluefield", "Lumen Labs", "Orbit Media", "Greenleaf"][index % 6],
+  amount: 400 + ((index * 137) % 2600),
 }));
 
-const columns: Column<Tournament>[] = [
-  { key: "name", header: "Tournament", toggleable: false },
-  { key: "city", header: "City" },
-  { key: "teams", header: "Teams", searchable: false },
+const columns: Column<Invoice>[] = [
+  { key: "number", header: "Invoice", toggleable: false },
+  { key: "client", header: "Client" },
+  { key: "amount", header: "Amount", searchable: false },
 ];
 
-const rows = ref<Tournament[]>([]);
+const rows = ref<Invoice[]>([]);
 const total = ref(0);
 const loading = ref(true);
 const query = reactive({
@@ -32,9 +32,9 @@ function load() {
   loading.value = true;
   setTimeout(() => {
     const needle = query.search.toLowerCase();
-    const key = query.sort.id as keyof Tournament | null;
+    const key = query.sort.id as keyof Invoice | null;
     const matching = all
-      .filter((row) => `${row.name} ${row.city}`.toLowerCase().includes(needle))
+      .filter((row) => `${row.number} ${row.client}`.toLowerCase().includes(needle))
       .sort((a, b) =>
         key ? String(a[key]).localeCompare(String(b[key]), "en", { numeric: true }) * (query.sort.order === "asc" ? 1 : -1) : 0,
       );
@@ -64,6 +64,6 @@ onMounted(load);
     @update:sort="query.sort = $event"
     @update="load"
   >
-    <template #empty-state>No tournament matches your search.</template>
+    <template #empty-state>No invoice matches your search.</template>
   </RemoteTable>
 </template>

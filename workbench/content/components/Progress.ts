@@ -24,7 +24,7 @@ export default {
     section(
       "active",
       "Active sheen",
-      "active runs a soft sheen backwards over the bar while the task is running. A pattern moving against the direction of the progress makes the same wait feel shorter. Leave it off for bars that are a value rather than a task, like a quota or a score.",
+      "active runs a soft sheen backwards over the bar while the task is running. A pattern moving against the direction of the progress makes the same wait feel shorter. Leave it off for bars that are a value rather than a task, like a quota or a rating.",
     ),
   ],
   examples: [

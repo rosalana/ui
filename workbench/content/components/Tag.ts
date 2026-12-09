@@ -10,6 +10,6 @@ export default {
       "Pick any Tailwind palette color name." },
     { file: "Sizes", title: "Sizes and icons" },
     { file: "Categories", title: "Categorizing content", description:
-      "Tags in a card describe a tournament." },
+      "Tags in a card describe a project." },
   ],
 } satisfies ComponentArticle;

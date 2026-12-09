@@ -12,7 +12,7 @@ const confirmed = shallowRef<Range>({
 });
 const placeholder = new CalendarDate(2026, 11, 1);
 
-// The hall is taken for the club party
+// The hall is taken for the company party
 const isBooked = (date: DateValue) => date.compare(new CalendarDate(2026, 11, 25)) === 0;
 </script>
 

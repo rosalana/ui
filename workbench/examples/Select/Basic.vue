@@ -9,21 +9,21 @@ import {
   UiSelectValue,
 } from "@rosalana/ui";
 
-const format = ref<string>();
+const plan = ref<string>();
 </script>
 
 <template>
   <div class="flex w-full max-w-xs flex-col gap-1.5">
-    <UiLabel for="tournament-format">Tournament format</UiLabel>
-    <UiSelect v-model="format">
-      <UiSelectTrigger id="tournament-format">
-        <UiSelectValue placeholder="Pick a format" />
+    <UiLabel for="billing-plan">Billing plan</UiLabel>
+    <UiSelect v-model="plan">
+      <UiSelectTrigger id="billing-plan">
+        <UiSelectValue placeholder="Pick a plan" />
       </UiSelectTrigger>
       <UiSelectContent>
-        <UiSelectItem value="single">Single elimination</UiSelectItem>
-        <UiSelectItem value="double">Double elimination</UiSelectItem>
-        <UiSelectItem value="round-robin">Round robin</UiSelectItem>
-        <UiSelectItem value="swiss">Swiss system</UiSelectItem>
+        <UiSelectItem value="free">Free</UiSelectItem>
+        <UiSelectItem value="starter">Starter</UiSelectItem>
+        <UiSelectItem value="business">Business</UiSelectItem>
+        <UiSelectItem value="enterprise">Enterprise</UiSelectItem>
       </UiSelectContent>
     </UiSelect>
   </div>

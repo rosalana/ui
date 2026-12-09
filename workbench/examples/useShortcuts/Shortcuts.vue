@@ -9,15 +9,15 @@ const editing = ref(false);
 
 defineShortcuts({
   // Works while typing too.
-  meta_k: {
+  meta_j: {
     usingInput: true,
     handler: () => {
       (document.getElementById("shortcut-search") as HTMLInputElement | null)?.focus();
     },
   },
   // Chain: press g, then s.
-  "g-s": () => sonner.default("Opening the standings"),
-  n: () => sonner.default("New match created"),
+  "g-s": () => sonner.default("Opening the settings"),
+  n: () => sonner.default("New project created"),
   // Only while the note field named "note" has the focus.
   meta_enter: {
     usingInput: "note",
@@ -41,16 +41,16 @@ defineShortcuts({
 
 <template>
   <div class="flex w-full max-w-sm flex-col gap-4">
-    <UiInput id="shortcut-search" placeholder="Search matches (Ctrl K)" aria-label="Search matches" />
+    <UiInput id="shortcut-search" placeholder="Search projects (Ctrl J)" aria-label="Search projects" />
     <UiTextarea
       v-model="note"
       name="note"
-      placeholder="Match note. Ctrl Enter saves, Esc discards."
-      aria-label="Match note"
+      placeholder="Project note. Ctrl Enter saves, Esc discards."
+      aria-label="Project note"
       @input="editing = true"
     />
     <p class="text-sm text-theme">
-      Press <kbd>N</kbd> for a new match or <kbd>G</kbd> then <kbd>S</kbd> for the standings, with no field focused.
+      Press <kbd>N</kbd> for a new project or <kbd>G</kbd> then <kbd>S</kbd> for the settings, with no field focused.
     </p>
   </div>
 </template>

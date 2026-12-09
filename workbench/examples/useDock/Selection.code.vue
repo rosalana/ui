@@ -6,7 +6,7 @@ import { UiCheckbox, UiLabel, useDock, useSonner } from "@rosalana/ui";
 const sonner = useSonner();
 
 const props = defineProps<{
-  matches: { id: number; name: string; time: string }[];
+  meetings: { id: number; name: string; time: string }[];
 }>();
 
 const selected = ref<number[]>([]);
@@ -19,7 +19,7 @@ function toggle(id: number, checked: boolean | "indeterminate") {
 
 // The selection stays, so the dock stays too and the toast stacks above it.
 async function copyLinks() {
-  const links = selected.value.map((id) => `${location.origin}/matches/${id}`);
+  const links = selected.value.map((id) => `${location.origin}/meetings/${id}`);
   await navigator.clipboard.writeText(links.join("\n"));
   sonner.default(`${links.length} links copied`);
 }
@@ -28,7 +28,7 @@ async function copyLinks() {
 function archive() {
   return new Promise((done) =>
     router.post(
-      "/matches/archive",
+      "/meetings/archive",
       { ids: selected.value },
       {
         onSuccess: () => (selected.value = []),
@@ -53,14 +53,14 @@ useDock(
 
 <template>
   <ul class="w-full max-w-sm divide-y divide-border rounded-xl border">
-    <li v-for="match in props.matches" :key="match.id" class="flex items-center gap-3 px-4 py-3">
+    <li v-for="meeting in props.meetings" :key="meeting.id" class="flex items-center gap-3 px-4 py-3">
       <UiCheckbox
-        :id="`match-${match.id}`"
-        :model-value="selected.includes(match.id)"
-        @update:model-value="toggle(match.id, $event)"
+        :id="`meeting-${meeting.id}`"
+        :model-value="selected.includes(meeting.id)"
+        @update:model-value="toggle(meeting.id, $event)"
       />
-      <UiLabel :for="`match-${match.id}`" class="flex-1">{{ match.name }}</UiLabel>
-      <span class="text-xs text-theme">{{ match.time }}</span>
+      <UiLabel :for="`meeting-${meeting.id}`" class="flex-1">{{ meeting.name }}</UiLabel>
+      <span class="text-xs text-theme">{{ meeting.time }}</span>
     </li>
   </ul>
 </template>

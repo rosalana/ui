@@ -16,44 +16,44 @@ import {
   type Column,
 } from "@rosalana/ui";
 
-type Player = { id: number; name: string; team: string; fee: number };
+type Invoice = { id: number; number: string; client: string; amount: number };
 
 const sonner = useSonner();
 
-const players = ref<Player[]>([
-  { id: 1, name: "Anna Nováková", team: "Falcons", fee: 20 },
-  { id: 2, name: "Jan Dvořák", team: "Wolves", fee: 20 },
-  { id: 3, name: "Eva Králová", team: "Ravens", fee: 25 },
-  { id: 4, name: "Petr Svoboda", team: "Tigers", fee: 20 },
-  { id: 5, name: "Marie Horáková", team: "Sharks", fee: 25 },
-  { id: 6, name: "Tomáš Procházka", team: "Bears", fee: 20 },
+const invoices = ref<Invoice[]>([
+  { id: 1, number: "INV-1041", client: "Northwind", amount: 1200 },
+  { id: 2, number: "INV-1042", client: "Bluebird Labs", amount: 850 },
+  { id: 3, number: "INV-1043", client: "Lumen Studio", amount: 2400 },
+  { id: 4, number: "INV-1044", client: "Northwind", amount: 600 },
+  { id: 5, number: "INV-1045", client: "Cobalt Systems", amount: 1750 },
+  { id: 6, number: "INV-1046", client: "Fernhill", amount: 920 },
 ]);
 
-const columns: Column<Player>[] = [
-  { key: "name", header: "Player", toggleable: false },
-  { key: "team", header: "Team" },
-  { key: "fee", header: "Fee (EUR)" },
+const columns: Column<Invoice>[] = [
+  { key: "number", header: "Invoice", toggleable: false },
+  { key: "client", header: "Client" },
+  { key: "amount", header: "Amount (EUR)" },
 ];
 
-const table = useTable<Player>({
+const table = useTable<Invoice>({
   get data() {
-    return players.value;
+    return invoices.value;
   },
   columns: columns.map((column) => ({ ...column })),
   options: { key: "id" },
   state: { pageSize: 3 },
 });
 
-const selectedFees = computed(() =>
-  table.data.selected.reduce((sum, player) => sum + (player?.fee ?? 0), 0),
+const selectedTotal = computed(() =>
+  table.data.selected.reduce((sum, invoice) => sum + (invoice?.amount ?? 0), 0),
 );
 
 function remove() {
-  const ids = table.data.selected.map((player) => player?.id);
-  players.value = players.value.filter((player) => !ids.includes(player.id));
+  const ids = table.data.selected.map((invoice) => invoice?.id);
+  invoices.value = invoices.value.filter((invoice) => !ids.includes(invoice.id));
   table.state.select.clear();
   table.paginator.current = 1;
-  sonner.success(`${ids.length} players removed`);
+  sonner.success(`${ids.length} invoices deleted`);
 }
 </script>
 
@@ -66,7 +66,7 @@ function remove() {
             <UiCheckbox
               :model-value="table.select.isAllOnPage() && table.data.final.length > 0"
               :disabled="!table.data.final.length"
-              aria-label="Select the players on this page"
+              aria-label="Select the invoices on this page"
               @update:model-value="table.select.toggleAll()"
             />
           </UiTableHead>
@@ -84,7 +84,7 @@ function remove() {
           <UiTableCell class="pl-4">
             <UiCheckbox
               :model-value="table.select.isSelected(row)"
-              :aria-label="`Select ${row.name}`"
+              :aria-label="`Select ${row.number}`"
               @update:model-value="table.select.toggle(row)"
             />
           </UiTableCell>
@@ -107,10 +107,10 @@ function remove() {
       </div>
       <div class="flex items-center gap-3">
         <UiBadge variant="outline">
-          {{ table.data.selected.length }} selected · {{ selectedFees }} EUR in fees
+          {{ table.data.selected.length }} selected · {{ selectedTotal }} EUR in total
         </UiBadge>
         <UiButton variant="destructive" size="sm" :disabled="!table.data.selected.length" @click="remove">
-          Remove selected
+          Delete selected
         </UiButton>
       </div>
     </div>

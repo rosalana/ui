@@ -9,14 +9,14 @@ const tooLong = computed(() => bio.value.length > MAX);
 
 <template>
   <div class="grid w-full max-w-md gap-2">
-    <UiLabel for="team-bio">About the team</UiLabel>
+    <UiLabel for="workspace-bio">About the workspace</UiLabel>
     <UiTextarea
-      id="team-bio"
+      id="workspace-bio"
       v-model="bio"
       :rows="4"
       :variant="tooLong ? 'destructive' : 'default'"
       :aria-invalid="tooLong"
-      placeholder="Tell other teams who you are and where you play."
+      placeholder="Tell new members what this workspace is for and how you work."
     />
     <p class="text-sm" :class="tooLong ? 'text-destructive' : 'text-theme'">
       {{ bio.length }} / {{ MAX }}

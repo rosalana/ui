@@ -11,7 +11,7 @@ import {
   UiPopoverTrigger,
 } from "@rosalana/ui";
 
-const name = ref("Spring Cup");
+const name = ref("Q3 report");
 const draft = ref(name.value);
 
 function save() {
@@ -29,8 +29,8 @@ function save() {
     </UiPopoverTrigger>
     <UiPopoverContent class="space-y-3 p-4">
       <div class="space-y-1.5">
-        <UiLabel for="tournament-name">Tournament name</UiLabel>
-        <UiInput id="tournament-name" v-model="draft" />
+        <UiLabel for="report-name">Report name</UiLabel>
+        <UiInput id="report-name" v-model="draft" />
       </div>
       <div class="flex justify-end gap-2">
         <UiPopoverClose as-child>

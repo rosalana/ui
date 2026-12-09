@@ -8,9 +8,9 @@ const committed = ref("");
 
 <template>
   <div class="grid w-full max-w-md gap-2">
-    <UiLabel for="match-note">Match note (.lazy.trim)</UiLabel>
+    <UiLabel for="meeting-note">Meeting note (.lazy.trim)</UiLabel>
     <UiTextarea
-      id="match-note"
+      id="meeting-note"
       v-model.lazy.trim="note"
       :rows="3"
       placeholder="The model updates when you leave the field."

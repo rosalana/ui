@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import { Dump } from "@rosalana/ui";
 
-const tournament = {
+const project = {
   id: 42,
-  name: "Summer cup 2026",
-  started: false,
-  prize: null,
-  organizer: { id: 7, name: "Eliska Novakova", email: "eliska@example.com" },
-  teams: [
-    { id: 1, name: "Falcons", players: 11, checkedIn: true },
-    { id: 2, name: "Wolves", players: 12, checkedIn: false },
-    { id: 3, name: "Ravens", players: 10, checkedIn: true },
+  name: "Website redesign",
+  archived: false,
+  budget: null,
+  owner: { id: 7, name: "Eliska Novakova", email: "eliska@example.com" },
+  members: [
+    { id: 1, name: "Anna Novak", tasks: 11, active: true },
+    { id: 2, name: "Jan Svoboda", tasks: 12, active: false },
+    { id: 3, name: "Petra Dvorak", tasks: 10, active: true },
   ],
-  tags: ["outdoor", "amateur"],
+  tags: ["design", "frontend"],
 };
 </script>
 
 <template>
-  <Dump :dump="tournament" title="Tournament" :auto-collapse="2" class="w-full" />
+  <Dump :dump="project" title="Project" :auto-collapse="2" class="w-full" />
 </template>

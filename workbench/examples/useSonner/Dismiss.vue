@@ -8,8 +8,8 @@ let id: string | number | undefined;
 
 // A toast that stays until the app closes it or the user does.
 function remind() {
-  id = sonner.warning("Roster closes in 10 minutes", {
-    description: "Submit your lineup before the first match.",
+  id = sonner.warning("Timesheets close in 10 minutes", {
+    description: "Submit your hours before the payroll runs.",
     duration: Infinity,
     onDismiss: () => sonner.default("Reminder dismissed"),
     onAutoClose: () => sonner.default("Reminder expired"),
@@ -18,7 +18,7 @@ function remind() {
 
 function submit() {
   sonner.dismiss(id);
-  sonner.success("Lineup submitted");
+  sonner.success("Timesheet submitted");
 }
 
 // Closes every toast, whatever created it.
@@ -32,7 +32,7 @@ onBeforeUnmount(() => sonner.dismiss(id));
 <template>
   <div class="flex flex-wrap justify-center gap-2">
     <UiButton variant="outline" @click="remind">Remind me</UiButton>
-    <UiButton @click="submit">Submit lineup</UiButton>
+    <UiButton @click="submit">Submit timesheet</UiButton>
     <UiButton variant="ghost" @click="clear">Dismiss all</UiButton>
   </div>
 </template>

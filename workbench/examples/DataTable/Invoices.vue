@@ -1,43 +1,44 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { DataTable, UiButton, useSonner, type Column } from "@rosalana/ui";
+import { plural } from "@rosalana/ui/helpers";
 
-type Registration = {
+type Invoice = {
   id: number;
-  team: string;
-  captain: string;
+  number: string;
+  customer: string;
   email: string;
   paid: boolean;
 };
 
 const sonner = useSonner();
 
-const registrations = ref<Registration[]>([
-  { id: 1, team: "Falcons", captain: "Anna Nováková", email: "anna@falcons.cz", paid: true },
-  { id: 2, team: "Wolves", captain: "Jan Dvořák", email: "jan@wolves.cz", paid: true },
-  { id: 3, team: "Ravens", captain: "Eva Králová", email: "eva@ravens.cz", paid: false },
-  { id: 4, team: "Tigers", captain: "Petr Svoboda", email: "petr@tigers.cz", paid: false },
-  { id: 5, team: "Sharks", captain: "Marie Horáková", email: "marie@sharks.cz", paid: true },
+const invoices = ref<Invoice[]>([
+  { id: 1, number: "INV-1041", customer: "Northwind s.r.o.", email: "billing@northwind.cz", paid: true },
+  { id: 2, number: "INV-1042", customer: "Bluebird Studio", email: "hello@bluebird.cz", paid: true },
+  { id: 3, number: "INV-1043", customer: "Atlas Logistics", email: "finance@atlas.cz", paid: false },
+  { id: 4, number: "INV-1044", customer: "Greenleaf a.s.", email: "accounts@greenleaf.cz", paid: false },
+  { id: 5, number: "INV-1045", customer: "Pixel & Co.", email: "office@pixelco.cz", paid: true },
 ]);
-const selected = ref<Registration[]>([]);
+const selected = ref<Invoice[]>([]);
 const table = ref<{ table: { state: { select: { clear(): void } } } }>();
 
-const columns: Column<Registration>[] = [
-  { key: "team", header: "Team", toggleable: false },
-  { key: "captain", header: "Captain" },
+const columns: Column<Invoice>[] = [
+  { key: "number", header: "Invoice", toggleable: false },
+  { key: "customer", header: "Customer" },
   { key: "email", header: "Email", hidden: true, relevant: true },
   { key: "paid", header: "Paid", render: (row) => (row.paid ? "Yes" : "No"), searchable: false },
 ];
 
 function remove(ids: number[]) {
-  registrations.value = registrations.value.filter((row) => !ids.includes(row.id));
+  invoices.value = invoices.value.filter((row) => !ids.includes(row.id));
   table.value?.table.state.select.clear();
   selected.value = [];
-  sonner.success(`${ids.length} registration${ids.length === 1 ? "" : "s"} removed`);
+  sonner.success(`${ids.length} ${plural(ids.length, { one: "invoice", other: "invoices" })} removed`);
 }
 
-function remind(row: Registration) {
-  sonner.info(`Payment reminder sent to ${row.captain}`);
+function remind(row: Invoice) {
+  sonner.info(`Payment reminder sent to ${row.customer}`);
 }
 </script>
 
@@ -45,7 +46,7 @@ function remind(row: Registration) {
   <div class="w-full space-y-3">
     <DataTable
       ref="table"
-      :data="registrations"
+      :data="invoices"
       :columns="columns"
       row-key="id"
       selectable
@@ -62,7 +63,7 @@ function remind(row: Registration) {
       ]"
       @select="selected = $event"
     >
-      <template #empty-state>No registrations left. New teams will show up here.</template>
+      <template #empty-state>No invoices left. New ones will show up here.</template>
     </DataTable>
     <div class="flex items-center justify-between gap-3">
       <span class="text-sm text-theme">{{ selected.length }} selected</span>

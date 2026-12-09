@@ -14,6 +14,6 @@ const photo = ref<File | null>(null);
       skip-editor
       title="Drop a photo, crop it later"
     />
-    <UploadImage disabled title="Photos are locked" subtext="The team is archived" />
+    <UploadImage disabled title="Photos are locked" subtext="The project is archived" />
   </div>
 </template>

@@ -15,9 +15,9 @@ import {
   UiContextMenuTrigger,
 } from "@rosalana/ui";
 
-const layout = ref("grid");
-const showScores = ref(true);
-const showSeeds = ref(false);
+const layout = ref("board");
+const showDueDates = ref(true);
+const showAssignees = ref(false);
 </script>
 
 <template>
@@ -25,25 +25,25 @@ const showSeeds = ref(false);
     <UiContextMenuTrigger
       class="flex h-40 w-full max-w-sm items-center justify-center rounded-2xl border border-dashed text-sm text-theme"
     >
-      Right-click the bracket
+      Right-click the task board
     </UiContextMenuTrigger>
     <UiContextMenuContent class="w-56">
-      <UiContextMenuLabel>Bracket</UiContextMenuLabel>
-      <UiContextMenuCheckboxItem v-model="showScores">Show scores</UiContextMenuCheckboxItem>
-      <UiContextMenuCheckboxItem v-model="showSeeds">Show seeds</UiContextMenuCheckboxItem>
+      <UiContextMenuLabel>Board</UiContextMenuLabel>
+      <UiContextMenuCheckboxItem v-model="showDueDates">Show due dates</UiContextMenuCheckboxItem>
+      <UiContextMenuCheckboxItem v-model="showAssignees">Show assignees</UiContextMenuCheckboxItem>
       <UiContextMenuSeparator />
       <UiContextMenuSub>
         <UiContextMenuSubTrigger>Layout</UiContextMenuSubTrigger>
         <UiContextMenuSubContent>
           <UiContextMenuRadioGroup v-model="layout">
-            <UiContextMenuRadioItem value="grid">Grid</UiContextMenuRadioItem>
-            <UiContextMenuRadioItem value="tree">Tree</UiContextMenuRadioItem>
+            <UiContextMenuRadioItem value="board">Board</UiContextMenuRadioItem>
             <UiContextMenuRadioItem value="list">List</UiContextMenuRadioItem>
+            <UiContextMenuRadioItem value="timeline">Timeline</UiContextMenuRadioItem>
           </UiContextMenuRadioGroup>
         </UiContextMenuSubContent>
       </UiContextMenuSub>
       <UiContextMenuSeparator />
-      <UiContextMenuItem>Print bracket</UiContextMenuItem>
+      <UiContextMenuItem>Print board</UiContextMenuItem>
     </UiContextMenuContent>
   </UiContextMenu>
 </template>

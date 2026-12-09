@@ -20,17 +20,17 @@ import {
           </UiNavigationMenuLink>
         </UiNavigationMenuItem>
         <UiNavigationMenuItem>
-          <UiNavigationMenuTrigger active>Tournaments</UiNavigationMenuTrigger>
+          <UiNavigationMenuTrigger active>Projects</UiNavigationMenuTrigger>
           <UiNavigationMenuContent>
             <ul class="grid w-56 gap-1 p-2">
               <li>
-                <UiNavigationMenuLink href="#" active @click.prevent>Spring Open</UiNavigationMenuLink>
+                <UiNavigationMenuLink href="#" active @click.prevent>Website redesign</UiNavigationMenuLink>
               </li>
               <li>
-                <UiNavigationMenuLink href="#" @click.prevent>Summer League</UiNavigationMenuLink>
+                <UiNavigationMenuLink href="#" @click.prevent>Mobile app</UiNavigationMenuLink>
               </li>
               <li>
-                <UiNavigationMenuLink href="#" @click.prevent>Autumn Cup</UiNavigationMenuLink>
+                <UiNavigationMenuLink href="#" @click.prevent>Help center</UiNavigationMenuLink>
               </li>
             </ul>
           </UiNavigationMenuContent>

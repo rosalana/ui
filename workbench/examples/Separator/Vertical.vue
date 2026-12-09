@@ -4,10 +4,10 @@ import { UiSeparator } from "@rosalana/ui";
 
 <template>
   <div class="flex h-5 items-center gap-4 text-sm">
-    <span>Matches</span>
+    <span>Projects</span>
     <UiSeparator orientation="vertical" />
-    <span>Teams</span>
+    <span>Members</span>
     <UiSeparator orientation="vertical" />
-    <span>Results</span>
+    <span>Reports</span>
   </div>
 </template>

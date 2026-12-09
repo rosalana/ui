@@ -2,41 +2,41 @@
 import { computed, ref } from "vue";
 import { UiCombobox, UiLabel, type ComboboxItem } from "@rosalana/ui";
 
-type Player = { id: number; name: string; team: string };
+type Member = { id: number; name: string; email: string };
 
-// Stands in for the players endpoint of the real app, see the Code tab.
-const everyone: Player[] = [
-  { id: 1, name: "Anna Novak", team: "North Owls" },
-  { id: 2, name: "Jan Svoboda", team: "River Foxes" },
-  { id: 3, name: "Petra Dvorak", team: "Iron Bears" },
-  { id: 4, name: "Eva Cerna", team: "North Owls" },
-  { id: 5, name: "Tomas Prochazka", team: "River Foxes" },
-  { id: 6, name: "Lucie Kucerova", team: "Iron Bears" },
-  { id: 7, name: "Martin Vesely", team: "North Owls" },
-  { id: 8, name: "Tereza Markova", team: "River Foxes" },
+// Stands in for the members endpoint of the real app, see the Code tab.
+const everyone: Member[] = [
+  { id: 1, name: "Anna Novak", email: "anna@acme.com" },
+  { id: 2, name: "Jan Svoboda", email: "jan@acme.com" },
+  { id: 3, name: "Petra Dvorak", email: "petra@acme.com" },
+  { id: 4, name: "Eva Cerna", email: "eva@acme.com" },
+  { id: 5, name: "Tomas Prochazka", email: "tomas@acme.com" },
+  { id: 6, name: "Lucie Kucerova", email: "lucie@acme.com" },
+  { id: 7, name: "Martin Vesely", email: "martin@acme.com" },
+  { id: 8, name: "Tereza Markova", email: "tereza@acme.com" },
 ];
 
-const playerId = ref<number | undefined>(3);
-const players = ref<Player[]>(everyone.filter((p) => p.id === playerId.value));
+const memberId = ref<number | undefined>(3);
+const members = ref<Member[]>(everyone.filter((p) => p.id === memberId.value));
 
-type PlayerItem = ComboboxItem & { team: string; initials: string };
+type MemberItem = ComboboxItem & { email: string; initials: string };
 
-// The picked player is in the first results, so the name shows before any search ran.
-const items = computed<PlayerItem[]>(() =>
-  players.value.map((player) => ({
-    value: player.id,
-    label: player.name,
-    team: player.team,
-    initials: player.name
+// The picked member is in the first results, so the name shows before any search ran.
+const items = computed<MemberItem[]>(() =>
+  members.value.map((member) => ({
+    value: member.id,
+    label: member.name,
+    email: member.email,
+    initials: member.name
       .split(" ")
       .map((part) => part[0])
       .join(""),
   })),
 );
 
-async function searchPlayers(search: string, signal: AbortSignal) {
+async function searchMembers(search: string, signal: AbortSignal) {
   // Simulated request: waits a moment and honours the abort signal like fetch does.
-  players.value = await new Promise<Player[]>((resolve, reject) => {
+  members.value = await new Promise<Member[]>((resolve, reject) => {
     const timer = setTimeout(() => {
       const term = search.toLowerCase();
       resolve(everyone.filter((p) => p.name.toLowerCase().includes(term)).slice(0, 5));
@@ -51,14 +51,14 @@ async function searchPlayers(search: string, signal: AbortSignal) {
 
 <template>
   <div class="flex w-full max-w-sm flex-col gap-1.5">
-    <UiLabel for="captain">Team captain</UiLabel>
+    <UiLabel for="owner">Project owner</UiLabel>
     <UiCombobox
-      id="captain"
-      v-model="playerId"
+      id="owner"
+      v-model="memberId"
       :items="items"
-      :search="searchPlayers"
+      :search="searchMembers"
       icon="lucide:user"
-      placeholder="Search players..."
+      placeholder="Search members..."
       clearable
     >
       <template #item="{ item }">
@@ -69,10 +69,10 @@ async function searchPlayers(search: string, signal: AbortSignal) {
         </span>
         <div class="flex min-w-0 flex-col">
           <span class="truncate">{{ item.label }}</span>
-          <span class="truncate text-xs text-theme">{{ item.team }}</span>
+          <span class="truncate text-xs text-theme">{{ item.email }}</span>
         </div>
       </template>
-      <template #empty>Nobody plays under that name.</template>
+      <template #empty>No member goes by that name.</template>
     </UiCombobox>
   </div>
 </template>

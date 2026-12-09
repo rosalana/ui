@@ -14,8 +14,8 @@ export default {
     ),
   ],
   examples: [
-    { file: "Teams", title: "Search, sort and paginate", preview: "fill", description: "Search, sortable headings, the column toggle and pagination with a render function for the status column." },
-    { file: "Registrations", title: "Selection and actions", preview: "fill", description: "selectable adds a checkbox column, rowActions and headerActions add an actions menu. The table exposes its controller through a ref." },
+    { file: "Members", title: "Search, sort and paginate", preview: "fill", description: "Search, sortable headings, the column toggle and pagination with a render function for the status column." },
+    { file: "Invoices", title: "Selection and actions", preview: "fill", description: "selectable adds a checkbox column, rowActions and headerActions add an actions menu. The table exposes its controller through a ref." },
     { file: "Minimal", title: "Minimal table and empty state", preview: "fill", description: "Turn off the search, column toggle and pagination; the empty-state slot replaces the default text." },
   ],
 } satisfies ComponentArticle;

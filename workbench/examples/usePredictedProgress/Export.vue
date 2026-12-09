@@ -27,11 +27,11 @@ onBeforeUnmount(() => clearTimeout(timer));
 <template>
   <div class="flex w-full max-w-sm flex-col gap-2 rounded-2xl border border-border p-4">
     <div class="flex items-center justify-between text-sm">
-      <span class="font-medium">Exporting season results</span>
+      <span class="font-medium">Exporting the annual report</span>
       <span class="text-theme tabular-nums">{{ percent }}%</span>
     </div>
     <!-- The bar predicts on its own, the number above follows the same prediction -->
-    <UiProgress :model-value="progress" predict active aria-label="Exporting season results" />
+    <UiProgress :model-value="progress" predict active aria-label="Exporting the annual report" />
     <UiButton size="sm" variant="outline" class="mt-2 self-start" @click="start">Export again</UiButton>
   </div>
 </template>

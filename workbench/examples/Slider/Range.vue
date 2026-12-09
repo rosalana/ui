@@ -8,7 +8,7 @@ const price = ref([200, 600]);
 
 <template>
   <div class="flex w-full max-w-sm flex-col gap-3">
-    <UiLabel>Entry fee range</UiLabel>
+    <UiLabel>Price range</UiLabel>
     <UiSlider
       v-model="price"
       :min="0"
@@ -16,8 +16,8 @@ const price = ref([200, 600]);
       :step="50"
       :min-steps-between-thumbs="1"
       :tooltip="['from {value} €', 'to {value} €']"
-      aria-label="Entry fee range"
+      aria-label="Price range"
     />
-    <p class="text-sm text-theme">Showing tournaments from {{ price[0] }} to {{ price[1] }} €.</p>
+    <p class="text-sm text-theme">Showing plans from {{ price[0] }} to {{ price[1] }} € a month.</p>
   </div>
 </template>

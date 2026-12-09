@@ -11,9 +11,9 @@ import {
 } from "@rosalana/ui";
 
 const sections = [
-  { title: "Tournaments", text: "Brackets, schedules and results.", icon: "lucide:trophy", href: "/tournaments" },
-  { title: "Teams", text: "Rosters, invites and roles.", icon: "lucide:users", href: "/teams" },
-  { title: "Venues", text: "Courts, fields and opening hours.", icon: "lucide:map-pin", href: "/venues" },
+  { title: "Projects", text: "Boards, tasks and deadlines.", icon: "lucide:folder-kanban", href: "/projects" },
+  { title: "Team", text: "Members, invites and roles.", icon: "lucide:users", href: "/team" },
+  { title: "Reports", text: "Usage, revenue and exports.", icon: "lucide:chart-column", href: "/reports" },
 ];
 </script>
 
@@ -22,7 +22,7 @@ const sections = [
     <UiNavigationMenu>
       <UiNavigationMenuList>
         <UiNavigationMenuItem>
-          <UiNavigationMenuTrigger>Organize</UiNavigationMenuTrigger>
+          <UiNavigationMenuTrigger>Workspace</UiNavigationMenuTrigger>
           <UiNavigationMenuContent>
             <ul class="grid w-72 gap-1 p-2">
               <li v-for="section in sections" :key="section.href">

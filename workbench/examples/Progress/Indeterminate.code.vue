@@ -7,5 +7,5 @@ const progress = ref<number | null>(null);
 </script>
 
 <template>
-  <UiProgress :model-value="progress" aria-label="Generating the bracket" />
+  <UiProgress :model-value="progress" aria-label="Generating the report" />
 </template>

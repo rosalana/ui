@@ -20,17 +20,17 @@ onBeforeUnmount(() => clearInterval(timer));
   <div class="flex w-full max-w-sm flex-col gap-2 rounded-2xl border border-border p-4">
     <div class="flex items-center gap-2 text-sm">
       <UiIcon name="lucide:file-spreadsheet" class="size-4 text-theme" />
-      <span class="flex-1 truncate font-medium">spring-cup-roster.csv</span>
+      <span class="flex-1 truncate font-medium">members-2026.csv</span>
       <span class="text-theme tabular-nums">{{ progress }}%</span>
     </div>
     <UiProgress
       :model-value="progress"
       :active="progress < 100"
       :variant="progress === 100 ? 'success' : 'default'"
-      aria-label="Uploading spring-cup-roster.csv"
+      aria-label="Uploading members-2026.csv"
     />
     <p class="text-xs text-theme">
-      {{ progress === 100 ? "Roster imported" : "Uploading roster..." }}
+      {{ progress === 100 ? "Members imported" : "Uploading members..." }}
     </p>
   </div>
 </template>

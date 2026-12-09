@@ -13,10 +13,10 @@ const iconSizes = ["icon-sm", "icon"] as const;
       type="single"
       variant="outline"
       :size="size"
-      default-value="teams"
+      default-value="projects"
     >
-      <UiToggleGroupItem value="teams">Teams</UiToggleGroupItem>
-      <UiToggleGroupItem value="players">Players</UiToggleGroupItem>
+      <UiToggleGroupItem value="projects">Projects</UiToggleGroupItem>
+      <UiToggleGroupItem value="members">Members</UiToggleGroupItem>
     </UiToggleGroup>
 
     <UiToggleGroup

@@ -2,10 +2,10 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { UiAvatar, UiAvatarFallback, UiBadge, UiSkeleton } from "@rosalana/ui";
 
-const teams = [
-  { name: "Night Owls", initials: "NO", points: "12 pts", variant: "success" },
-  { name: "Red Foxes", initials: "RF", points: "9 pts", variant: "info" },
-  { name: "Blue Herons", initials: "BH", points: "4 pts", variant: "outline" },
+const members = [
+  { name: "Anna Nováková", initials: "AN", role: "Owner", variant: "success" },
+  { name: "Jan Dvořák", initials: "JD", role: "Admin", variant: "info" },
+  { name: "Eva Králová", initials: "EK", role: "Member", variant: "outline" },
 ] as const;
 
 const loading = ref(true);
@@ -21,7 +21,7 @@ onBeforeUnmount(() => clearTimeout(timer));
 
 <template>
   <div class="w-full max-w-sm">
-    <div v-if="loading" role="status" aria-label="Loading standings" class="flex flex-col gap-4">
+    <div v-if="loading" role="status" aria-label="Loading members" class="flex flex-col gap-4">
       <div v-for="i in 3" :key="i" class="flex items-center gap-3">
         <UiSkeleton class="size-10 rounded-full" />
         <UiSkeleton class="h-4 flex-1" />
@@ -29,10 +29,10 @@ onBeforeUnmount(() => clearTimeout(timer));
       </div>
     </div>
     <ul v-else class="flex flex-col gap-4">
-      <li v-for="team in teams" :key="team.name" class="flex items-center gap-3">
-        <UiAvatar><UiAvatarFallback>{{ team.initials }}</UiAvatarFallback></UiAvatar>
-        <span class="flex-1 text-sm font-medium">{{ team.name }}</span>
-        <UiBadge :variant="team.variant" size="sm">{{ team.points }}</UiBadge>
+      <li v-for="member in members" :key="member.name" class="flex items-center gap-3">
+        <UiAvatar><UiAvatarFallback>{{ member.initials }}</UiAvatarFallback></UiAvatar>
+        <span class="flex-1 text-sm font-medium">{{ member.name }}</span>
+        <UiBadge :variant="member.variant" size="sm">{{ member.role }}</UiBadge>
       </li>
     </ul>
   </div>

@@ -15,7 +15,7 @@ export default {
   examples: [
     {
       file: "Basic",
-      title: "Actions on a team card",
+      title: "Actions on a project card",
       description: "Items with shortcut hints, a disabled item and a destructive action.",
       preview: "fill",
     },

@@ -26,6 +26,6 @@ const textClass = computed(() => [
         <UiIcon name="lucide:underline" />
       </UiToggle>
     </div>
-    <p :class="textClass">Registration closes on Friday at noon, bring your own racket.</p>
+    <p :class="textClass">The quarterly report is due on Friday at noon, please add your numbers.</p>
   </div>
 </template>

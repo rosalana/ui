@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { RemoteTable, type Column } from "@rosalana/ui";
 
-type Match = { id: number; teams: string; time: string };
+type Meeting = { id: number; title: string; time: string };
 
-const columns: Column<Match>[] = [{ key: "teams", header: "Match" }, { key: "time", header: "Starts" }];
+const columns: Column<Meeting>[] = [{ key: "title", header: "Meeting" }, { key: "time", header: "Starts" }];
 </script>
 
 <template>
@@ -29,7 +29,7 @@ const columns: Column<Match>[] = [{ key: "teams", header: "Match" }, { key: "tim
       :column-toggle="false"
       :paginate="false"
     >
-      <template #empty-state>No matches scheduled yet.</template>
+      <template #empty-state>No meetings scheduled yet.</template>
     </RemoteTable>
   </div>
 </template>

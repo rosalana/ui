@@ -9,9 +9,9 @@ const svg = (from: string, to: string) =>
   )}`;
 
 const covers = [
-  { title: "Summer Cup", date: "June 14 to 16", src: svg("#fde68a", "#fef9c3") },
-  { title: "Night League", date: "Every Friday, 21:00", src: svg("#1e1b4b", "#312e81") },
-  { title: "Autumn Open", date: "October 3 to 5", src: svg("#fb923c", "#f59e0b") },
+  { title: "Summer offsite", date: "June 14 to 16", src: svg("#fde68a", "#fef9c3") },
+  { title: "Product webinar", date: "Every Friday, 17:00", src: svg("#1e1b4b", "#312e81") },
+  { title: "Annual planning", date: "October 3 to 5", src: svg("#fb923c", "#f59e0b") },
 ];
 
 const index = ref(0);
@@ -42,7 +42,7 @@ function next() {
       </div>
     </div>
     <UiButton variant="outline" class="w-full" @click="next">
-      Next tournament
+      Next event
       <UiIcon name="lucide:arrow-right" />
     </UiButton>
   </div>

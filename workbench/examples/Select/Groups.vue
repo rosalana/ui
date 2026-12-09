@@ -17,9 +17,9 @@ const timezone = ref("europe-prague");
 
 <template>
   <div class="flex w-full max-w-xs flex-col gap-1.5">
-    <UiLabel for="match-timezone">Match time zone</UiLabel>
+    <UiLabel for="meeting-timezone">Meeting time zone</UiLabel>
     <UiSelect v-model="timezone">
-      <UiSelectTrigger id="match-timezone">
+      <UiSelectTrigger id="meeting-timezone">
         <UiSelectValue placeholder="Pick a time zone" />
       </UiSelectTrigger>
       <UiSelectContent>

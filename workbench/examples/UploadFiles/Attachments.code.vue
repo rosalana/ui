@@ -3,7 +3,7 @@ import { useForm } from "@inertiajs/vue3";
 import { UploadFiles, UiButton, UiLabel, useSonner } from "@rosalana/ui";
 import type { UploadFilesRejection } from "@rosalana/ui";
 
-const props = defineProps<{ team: { id: number } }>();
+const props = defineProps<{ project: { id: number } }>();
 
 const sonner = useSonner();
 
@@ -23,7 +23,7 @@ function rejected(rejections: UploadFilesRejection[]) {
 
 // Inertia sends the files as multipart form data. The flash message of the response is the success toast.
 function submit() {
-  form.post(`/teams/${props.team.id}/documents`, {
+  form.post(`/projects/${props.project.id}/documents`, {
     onSuccess: () => form.reset(),
   });
 }
@@ -31,13 +31,13 @@ function submit() {
 
 <template>
   <form class="flex w-full max-w-md flex-col gap-3" @submit.prevent="submit">
-    <UiLabel>Team documents</UiLabel>
+    <UiLabel>Project documents</UiLabel>
     <UploadFiles
       v-model="form.documents"
       accept="application/pdf,image/*"
       :max-size="5 * 1024 * 1024"
       :max-files="4"
-      title="Drop the roster and the consents"
+      title="Drop the contract and the signed NDAs"
       @rejected="rejected"
     />
     <p v-if="form.errors.documents" class="text-sm text-destructive">

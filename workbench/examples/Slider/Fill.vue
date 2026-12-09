@@ -11,7 +11,7 @@ const plain = ref([40]);
 <template>
   <div class="flex w-full max-w-sm flex-col gap-6">
     <div class="flex flex-col gap-3">
-      <UiLabel>At least this many wins</UiLabel>
+      <UiLabel>At least this many seats</UiLabel>
       <!-- the thumbs split the track into pieces, -1 is the last one: from the thumb to max -->
       <UiSlider v-model="minimum" :fill="[-1]" />
     </div>
@@ -21,14 +21,14 @@ const plain = ref([40]);
       <UiSlider v-model="middle" :fill="[0, 2]" />
     </div>
     <div class="flex flex-col gap-3">
-      <UiLabel>Team color hue</UiLabel>
+      <UiLabel>Brand color hue</UiLabel>
       <!-- transparent drops the track colors so your own background shows through -->
       <UiSlider
         v-model="hue"
         :max="360"
         transparent
         class="rounded-full bg-[linear-gradient(to_right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)] [&_[data-slot=slider-track]]:h-2"
-        aria-label="Team color hue"
+        aria-label="Brand color hue"
       />
     </div>
     <div class="flex flex-col gap-3">

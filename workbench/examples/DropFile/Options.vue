@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import { UiDropfile } from "@rosalana/ui";
 
-const roster = ref<string>();
+const members = ref<string>();
 </script>
 
 <template>
@@ -12,17 +12,17 @@ const roster = ref<string>();
       :multiple="false"
       accept=".csv"
       icon="lucide:file-spreadsheet"
-      title="Import the roster"
+      title="Import members"
       subtext="A single .csv file"
-      @dropped="roster = $event[0].name"
+      @dropped="members = $event[0].name"
     >
-      <template v-if="roster" #message>
+      <template v-if="members" #message>
         <div class="px-6 py-10 text-center text-sm">
-          <p class="font-medium">{{ roster }}</p>
+          <p class="font-medium">{{ members }}</p>
           <p class="text-xs text-theme">Drop another file to replace it.</p>
         </div>
       </template>
     </UiDropfile>
-    <UiDropfile disabled title="Uploads are closed" subtext="The tournament has already started" />
+    <UiDropfile disabled title="Uploads are closed" subtext="The project has been archived" />
   </div>
 </template>

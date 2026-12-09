@@ -27,10 +27,10 @@ function book() {
       :default-placeholder="new CalendarDate(2026, 11, 1)"
       :min-value="new CalendarDate(2026, 11, 2)"
       :is-date-unavailable="isWeekend"
-      aria-label="Training room day"
+      aria-label="Meeting room day"
       @update:model-value="booked = null"
     />
-    <UiButton class="w-full" :disabled="!day" @click="book">Book the training room</UiButton>
+    <UiButton class="w-full" :disabled="!day" @click="book">Book the meeting room</UiButton>
     <p v-if="booked" class="text-center text-sm text-theme">Booked for {{ booked }}.</p>
   </div>
 </template>

@@ -7,11 +7,11 @@ import {
 } from "@rosalana/ui";
 
 const hints = [
-  { variant: "default", label: "Scheduled", text: "Starts on Saturday at 10:00." },
-  { variant: "info", label: "Seeding", text: "Teams are seeded by last season's ranking." },
-  { variant: "success", label: "Checked in", text: "All 12 teams are ready to play." },
-  { variant: "warning", label: "Waiting", text: "2 teams have not checked in yet." },
-  { variant: "destructive", label: "Disqualified", text: "Red Foxes missed two matches." },
+  { variant: "default", label: "Scheduled", text: "Sends on Monday at 9:00." },
+  { variant: "info", label: "Syncing", text: "Changes sync every 5 minutes." },
+  { variant: "success", label: "Paid", text: "All 12 invoices are paid." },
+  { variant: "warning", label: "Pending", text: "2 invitations have not been accepted yet." },
+  { variant: "destructive", label: "Failed", text: "The last payment was declined." },
 ] as const;
 </script>
 

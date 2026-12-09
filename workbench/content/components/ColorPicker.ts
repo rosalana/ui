@@ -13,7 +13,7 @@ export default {
     ),
   ],
   examples: [
-    { file: "Basic", title: "Basic", description: "A team color with a live preview." },
+    { file: "Basic", title: "Basic", description: "A workspace color with a live preview." },
     { file: "Formats", title: "Formats", description: "hex, rgb, hsl and oklch." },
     { file: "Options", title: "Palettes and input", description: "palette adds ready-made swatches, input hides the text field." },
   ],

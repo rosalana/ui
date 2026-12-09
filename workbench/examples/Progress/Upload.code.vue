@@ -10,6 +10,6 @@ const progress = ref(0); // from the request's upload progress
     :model-value="progress"
     :active="progress < 100"
     :variant="progress === 100 ? 'success' : 'default'"
-    aria-label="Uploading spring-cup-roster.csv"
+    aria-label="Uploading members-2026.csv"
   />
 </template>

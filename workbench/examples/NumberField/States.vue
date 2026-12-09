@@ -8,20 +8,20 @@ import {
   UiNumberFieldInput,
 } from "@rosalana/ui";
 
-const rounds = ref(5);
-const locked = ref(16);
+const seats = ref(5);
+const storage = ref(16);
 const guests = ref(2);
 </script>
 
 <template>
   <div class="grid w-full max-w-xl gap-4 sm:grid-cols-3">
     <div class="flex flex-col gap-1.5">
-      <UiLabel for="rounds-disabled">Disabled</UiLabel>
-      <UiNumberField id="rounds-disabled" v-model="rounds" disabled />
+      <UiLabel for="seats-disabled">Disabled</UiLabel>
+      <UiNumberField id="seats-disabled" v-model="seats" disabled />
     </div>
     <div class="flex flex-col gap-1.5">
-      <UiLabel for="bracket-size">Read-only</UiLabel>
-      <UiNumberField id="bracket-size" v-model="locked" readonly />
+      <UiLabel for="storage-readonly">Read-only</UiLabel>
+      <UiNumberField id="storage-readonly" v-model="storage" readonly />
     </div>
     <div class="flex flex-col gap-1.5">
       <UiLabel for="guests">Custom controls</UiLabel>

@@ -10,11 +10,11 @@ export default {
       "useFetch(url, options) sends a JSON request and resolves with the response body. The options are method (GET by default, POST, PUT or DELETE), headers and body. It is a plain async function, not a reactive fetch object, so call it from event handlers or inside your own state handling.",
       `import { useFetch } from '@rosalana/ui';
 
-const teams = await useFetch('/teams');
+const projects = await useFetch('/projects');
 
-const created = await useFetch('/teams', {
+const created = await useFetch('/projects', {
   method: 'POST',
-  body: { name: 'Falcons' },
+  body: { name: 'Website refresh' },
 });`,
     ),
     section(
@@ -26,11 +26,11 @@ const created = await useFetch('/teams', {
       "errors",
       "Errors",
       "When the server answers with an error status, useFetch throws an Error whose message contains the status, for example HTTP error! status: 422. The response body, including Laravel's validation errors, is not preserved, so for forms prefer Inertia's useForm and use useFetch for lightweight requests such as lookups. A network failure is rethrown as it is. Always catch at the place where you can show feedback.",
-      `async function saveTeam(name: string) {
+      `async function saveProject(name: string) {
   try {
-    return await useFetch('/teams', { method: 'POST', body: { name } });
+    return await useFetch('/projects', { method: 'POST', body: { name } });
   } catch (error) {
-    sonner.error('The team could not be saved.');
+    sonner.error('The project could not be saved.');
   }
 }`,
     ),

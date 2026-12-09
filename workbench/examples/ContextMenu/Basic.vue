@@ -15,17 +15,17 @@ import {
     <UiContextMenuTrigger
       class="flex h-40 w-full max-w-sm items-center justify-center rounded-2xl border border-dashed text-sm text-theme"
     >
-      Right-click a team card
+      Right-click a project card
     </UiContextMenuTrigger>
     <UiContextMenuContent class="w-56">
       <UiContextMenuItem>
-        <UiIcon name="lucide:users" />
-        Open roster
+        <UiIcon name="lucide:folder-open" />
+        Open project
         <UiContextMenuShortcut>⌘O</UiContextMenuShortcut>
       </UiContextMenuItem>
       <UiContextMenuItem>
         <UiIcon name="lucide:pencil" />
-        Rename team
+        Rename project
         <UiContextMenuShortcut>F2</UiContextMenuShortcut>
       </UiContextMenuItem>
       <UiContextMenuItem disabled>
@@ -35,7 +35,7 @@ import {
       <UiContextMenuSeparator />
       <UiContextMenuItem variant="destructive">
         <UiIcon name="lucide:trash-2" />
-        Delete team
+        Delete project
       </UiContextMenuItem>
     </UiContextMenuContent>
   </UiContextMenu>

@@ -4,7 +4,7 @@ export default {
   category: "Actions",
   description: "A pressable control with a persistent on/off state.",
   guidance:
-    "Use a toggle for a setting that stays on until it is pressed again, like bold text or watching a tournament. Bind a boolean with v-model, or let it manage itself with default-value. Label icon-only toggles with aria-label. For a set of related choices use UiToggleGroup.",
+    "Use a toggle for a setting that stays on until it is pressed again, like bold text or watching a project. Bind a boolean with v-model, or let it manage itself with default-value. Label icon-only toggles with aria-label. For a set of related choices use UiToggleGroup.",
   sections: [
     section(
       "state",
@@ -23,7 +23,7 @@ export default {
     { file: "Sizes", title: "Sizes", description: "The same sizes as UiButton, including two icon sizes." },
     {
       file: "Bookmark",
-      title: "Watch a tournament",
+      title: "Watch a project",
       description: "An icon toggle whose icon and text follow the state.",
     },
     {

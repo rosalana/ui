@@ -8,5 +8,5 @@ const predicted = usePredictedProgress(progress);
 
 <template>
   <span>{{ Math.floor(predicted ?? 0) }}%</span>
-  <UiProgress :model-value="progress" predict aria-label="Exporting season results" />
+  <UiProgress :model-value="progress" predict aria-label="Exporting the annual report" />
 </template>

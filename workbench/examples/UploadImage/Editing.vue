@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import { UploadImage, UiButton, UiInput, UiLabel } from "@rosalana/ui";
 
-const name = ref("Falcons");
+const name = ref("Acme Studio");
 const logo = ref<File | null>(null);
 const editing = ref(false);
 </script>
@@ -14,10 +14,10 @@ const editing = ref(false);
     <!-- The rest of the form steps aside while the crop editor is open. -->
     <template v-if="!editing">
       <div class="flex flex-col gap-1.5">
-        <UiLabel for="team-name">Team name</UiLabel>
-        <UiInput id="team-name" v-model="name" />
+        <UiLabel for="workspace-name">Workspace name</UiLabel>
+        <UiInput id="workspace-name" v-model="name" />
       </div>
-      <UiButton type="submit" class="self-end">Save team</UiButton>
+      <UiButton type="submit" class="self-end">Save workspace</UiButton>
     </template>
   </form>
 </template>

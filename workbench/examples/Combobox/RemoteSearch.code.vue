@@ -2,22 +2,22 @@
 import { computed, ref } from "vue";
 import { UiCombobox, UiLabel, type ComboboxItem } from "@rosalana/ui";
 
-type Player = { id: number; name: string; team: string };
+type Member = { id: number; name: string; email: string };
 
-// The form holds just the id; the page passes the picked player so it can be shown.
-const props = defineProps<{ captain: Player }>();
+// The form holds just the id; the page passes the picked member so it can be shown.
+const props = defineProps<{ owner: Member }>();
 
-const playerId = ref<number | undefined>(props.captain.id);
-const players = ref<Player[]>([props.captain]);
+const memberId = ref<number | undefined>(props.owner.id);
+const members = ref<Member[]>([props.owner]);
 
-type PlayerItem = ComboboxItem & { team: string; initials: string };
+type MemberItem = ComboboxItem & { email: string; initials: string };
 
-const items = computed<PlayerItem[]>(() =>
-  players.value.map((player) => ({
-    value: player.id,
-    label: player.name,
-    team: player.team,
-    initials: player.name
+const items = computed<MemberItem[]>(() =>
+  members.value.map((member) => ({
+    value: member.id,
+    label: member.name,
+    email: member.email,
+    initials: member.name
       .split(" ")
       .map((part) => part[0])
       .join(""),
@@ -26,25 +26,25 @@ const items = computed<PlayerItem[]>(() =>
 
 // Called debounced while typing and once when the list opens. A newer search aborts the
 // older one through the signal, so a slow answer never overwrites a newer one.
-async function searchPlayers(search: string, signal: AbortSignal) {
-  const response = await fetch(`/players?search=${encodeURIComponent(search)}`, {
+async function searchMembers(search: string, signal: AbortSignal) {
+  const response = await fetch(`/members?search=${encodeURIComponent(search)}`, {
     signal,
     headers: { Accept: "application/json" },
   });
-  players.value = await response.json();
+  members.value = await response.json();
 }
 </script>
 
 <template>
   <div class="flex w-full max-w-sm flex-col gap-1.5">
-    <UiLabel for="captain">Team captain</UiLabel>
+    <UiLabel for="owner">Project owner</UiLabel>
     <UiCombobox
-      id="captain"
-      v-model="playerId"
+      id="owner"
+      v-model="memberId"
       :items="items"
-      :search="searchPlayers"
+      :search="searchMembers"
       icon="lucide:user"
-      placeholder="Search players..."
+      placeholder="Search members..."
       clearable
     >
       <template #item="{ item }">
@@ -55,10 +55,10 @@ async function searchPlayers(search: string, signal: AbortSignal) {
         </span>
         <div class="flex min-w-0 flex-col">
           <span class="truncate">{{ item.label }}</span>
-          <span class="truncate text-xs text-theme">{{ item.team }}</span>
+          <span class="truncate text-xs text-theme">{{ item.email }}</span>
         </div>
       </template>
-      <template #empty>Nobody plays under that name.</template>
+      <template #empty>No member goes by that name.</template>
     </UiCombobox>
   </div>
 </template>

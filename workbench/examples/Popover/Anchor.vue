@@ -17,7 +17,7 @@ const email = ref("");
   <UiPopover>
     <UiPopoverAnchor as-child>
       <div class="flex w-full max-w-sm items-center gap-2">
-        <UiInput v-model="email" type="email" placeholder="captain@team.com" aria-label="Captain email" />
+        <UiInput v-model="email" type="email" placeholder="billing@company.com" aria-label="Billing email" />
         <UiPopoverTrigger as-child>
           <UiButton variant="outline" size="icon" aria-label="Why we ask">
             <UiIcon name="lucide:circle-help" />
@@ -26,7 +26,7 @@ const email = ref("");
       </div>
     </UiPopoverAnchor>
     <UiPopoverContent align="start" class="p-4 text-sm">
-      We send the match schedule and check-in reminders to the captain. The panel is
+      We send invoices and payment reminders to this address. The panel is
       anchored to the whole field, not just to the button that opens it.
     </UiPopoverContent>
   </UiPopover>

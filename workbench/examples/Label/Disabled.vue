@@ -4,8 +4,8 @@ import { UiInput, UiLabel } from "@rosalana/ui";
 
 <template>
   <div class="grid w-full max-w-sm gap-2">
-    <UiLabel for="season">Season</UiLabel>
-    <UiInput id="season" model-value="2026" disabled />
+    <UiLabel for="plan">Plan</UiLabel>
+    <UiInput id="plan" model-value="Business" disabled />
     <p class="text-sm text-theme">The label stays clickable, but a disabled control ignores focus.</p>
   </div>
 </template>

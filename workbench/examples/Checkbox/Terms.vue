@@ -9,8 +9,8 @@ const accepted = ref(false);
   <div class="flex flex-col items-start gap-4">
     <div class="flex items-center gap-2">
       <UiCheckbox id="terms" v-model="accepted" />
-      <UiLabel for="terms">I accept the tournament rules</UiLabel>
+      <UiLabel for="terms">I accept the terms of service</UiLabel>
     </div>
-    <UiButton :disabled="!accepted">Register my team</UiButton>
+    <UiButton :disabled="!accepted">Create workspace</UiButton>
   </div>
 </template>

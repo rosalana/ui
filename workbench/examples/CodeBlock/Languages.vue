@@ -14,64 +14,64 @@ const snippets = [
   {
     language: "vue",
     label: "Vue",
-    filename: "TournamentCard.vue",
+    filename: "ProjectCard.vue",
     code: `<script setup lang="ts">
 import { computed } from "vue";
 import { UiBadge, UiCard } from "@rosalana/ui";
 
-const props = defineProps<{ name: string; teams: number; live?: boolean }>();
-const label = computed(() => \`\${props.teams} teams\`);
+const props = defineProps<{ name: string; members: number; archived?: boolean }>();
+const label = computed(() => \`\${props.members} members\`);
 <\/script>
 
 <template>
   <UiCard class="p-4">
     <h3>{{ name }}</h3>
-    <p>Signed up: {{ label }}</p>
-    <UiBadge v-if="live" variant="success">Live</UiBadge>
+    <p>Shared with: {{ label }}</p>
+    <UiBadge v-if="archived" variant="secondary">Archived</UiBadge>
   </UiCard>
 </template>`,
   },
   {
     language: "ts",
     label: "TypeScript",
-    filename: "bracket.ts",
-    code: `export interface Match {
+    filename: "invoices.ts",
+    code: `export interface Invoice {
   id: number;
-  home: string;
-  away: string | null;
+  amount: number;
+  paidAt: string | null;
 }
 
-// Pairs the teams for the first round, odd teams get a bye
-export function firstRound(teams: string[]): Match[] {
-  const matches: Match[] = [];
-  for (let i = 0; i < teams.length; i += 2) {
-    matches.push({ id: i / 2 + 1, home: teams[i], away: teams[i + 1] ?? null });
+// Sums what is still open, paid invoices are skipped
+export function outstanding(invoices: Invoice[]): number {
+  let total = 0;
+  for (let i = 0; i < invoices.length; i += 1) {
+    total += invoices[i].paidAt === null ? invoices[i].amount : 0;
   }
-  return matches;
+  return total;
 }`,
   },
   {
     language: "php",
     label: "PHP",
-    filename: "Tournament.php",
+    filename: "Project.php",
     code: `<?php
 
 namespace App\\Models;
 
 use Illuminate\\Database\\Eloquent\\Model;
 
-class Tournament extends Model
+class Project extends Model
 {
-    protected $fillable = ['name', 'teams', 'starts_at'];
+    protected $fillable = ['name', 'visibility', 'due_at'];
 
-    public function start(): void
+    public function archive(): void
     {
-        // A tournament can start only once
-        if ($this->started_at !== null) {
-            throw new \\LogicException('Already started');
+        // A project can be archived only once
+        if ($this->archived_at !== null) {
+            throw new \\LogicException('Already archived');
         }
 
-        $this->update(['started_at' => now()]);
+        $this->update(['archived_at' => now()]);
     }
 }`,
   },
@@ -79,11 +79,11 @@ class Tournament extends Model
     language: "blade",
     label: "Blade",
     filename: "show.blade.php",
-    code: `<x-layout :title="$tournament->name">
-    <h1>{{ $tournament->name }}</h1>
+    code: `<x-layout :title="$project->name">
+    <h1>{{ $project->name }}</h1>
 
-    @foreach ($tournament->teams as $team)
-        <p class="team">{{ $team->name }} ({{ $team->players_count }} players)</p>
+    @foreach ($project->members as $member)
+        <p class="member">{{ $member->name }} ({{ $member->tasks_count }} tasks)</p>
     @endforeach
 </x-layout>`,
   },
@@ -95,11 +95,11 @@ class Tournament extends Model
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Spring Cup</title>
+    <title>Acme Workspace</title>
   </head>
   <body>
     <!-- Filled in by the app -->
-    <main id="app" class="bracket">Loading the bracket…</main>
+    <main id="app" class="dashboard">Loading the dashboard…</main>
     <script type="module" src="/app.js"><\/script>
   </body>
 </html>`,
@@ -107,15 +107,15 @@ class Tournament extends Model
   {
     language: "css",
     label: "CSS",
-    filename: "bracket.css",
-    code: `.bracket {
+    filename: "dashboard.css",
+    code: `.dashboard {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
-/* The winner stands out */
-.match[data-winner="true"] {
+/* The selected card stands out */
+.card[data-selected="true"] {
   color: var(--color-primary);
   font-weight: 600;
 }`,
@@ -123,13 +123,13 @@ class Tournament extends Model
   {
     language: "json",
     label: "JSON",
-    filename: "tournament.json",
+    filename: "project.json",
     code: `{
-  "name": "Spring Cup",
-  "teams": 8,
+  "name": "Website redesign",
+  "members": 8,
   "public": true,
-  "prize": null,
-  "rounds": ["quarterfinal", "semifinal", "final"]
+  "archivedAt": null,
+  "labels": ["design", "frontend", "content"]
 }`,
   },
   {
@@ -148,32 +148,32 @@ echo "Deployed $(git rev-parse --short HEAD)"`,
   {
     language: "sql",
     label: "SQL",
-    filename: "standings.sql",
-    code: `-- Points per team, three for a win
-SELECT teams.name, SUM(CASE WHEN matches.winner_id = teams.id THEN 3 ELSE 0 END) AS points
-FROM teams
-LEFT JOIN matches ON matches.winner_id = teams.id
-WHERE teams.tournament_id = 42
-GROUP BY teams.name
-ORDER BY points DESC
+    filename: "revenue.sql",
+    code: `-- Revenue per customer, paid invoices only
+SELECT customers.name, SUM(CASE WHEN invoices.paid_at IS NOT NULL THEN invoices.amount ELSE 0 END) AS revenue
+FROM customers
+LEFT JOIN invoices ON invoices.customer_id = customers.id
+WHERE customers.workspace_id = 42
+GROUP BY customers.name
+ORDER BY revenue DESC
 LIMIT 10;`,
   },
   {
     language: "python",
     label: "Python",
-    filename: "seeding.py",
+    filename: "priority.py",
     code: `from dataclasses import dataclass
 
 
 @dataclass
-class Team:
-    name: str
-    rating: int = 1000
+class Task:
+    title: str
+    priority: int = 0
 
 
-def seed(teams: list[Team]) -> list[Team]:
-    """Strongest teams first."""
-    return sorted(teams, key=lambda team: team.rating, reverse=True)`,
+def prioritize(tasks: list[Task]) -> list[Task]:
+    """Most urgent tasks first."""
+    return sorted(tasks, key=lambda task: task.priority, reverse=True)`,
   },
   {
     language: "yaml",
@@ -194,12 +194,12 @@ jobs:
     language: "md",
     label: "Markdown",
     filename: "README.md",
-    code: `# Spring Cup
+    code: `# Acme Workspace
 
-Tournament management for **amateur leagues**.
+Project management for **small companies**.
 
-- Sign up teams with \`php artisan teams:import\`
-- Read the [rules](https://example.com/rules)`,
+- Import members with \`php artisan members:import\`
+- Read the [guide](https://example.com/guide)`,
   },
 ];
 

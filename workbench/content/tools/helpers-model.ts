@@ -23,7 +23,7 @@ function onInput(event: Event) {
 }
 
 applyModelModifiers(' 42 ', { trim: true, number: true }); // 42
-applyModelModifiers('Falcons ', { trim: true });           // 'Falcons'`,
+applyModelModifiers('Acme ', { trim: true });              // 'Acme'`,
     ),
     section(
       "numbers",

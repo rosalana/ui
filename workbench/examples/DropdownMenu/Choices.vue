@@ -14,8 +14,8 @@ import {
 } from "@rosalana/ui";
 
 const sort = ref("newest");
-const showFinished = ref(true);
-const showCancelled = ref(false);
+const showCompleted = ref(true);
+const showArchived = ref(false);
 </script>
 
 <template>
@@ -27,19 +27,19 @@ const showCancelled = ref(false);
       </UiButton>
     </UiDropdownMenuTrigger>
     <UiDropdownMenuContent class="w-56" align="start">
-      <UiDropdownMenuLabel>Sort tournaments</UiDropdownMenuLabel>
+      <UiDropdownMenuLabel>Sort projects</UiDropdownMenuLabel>
       <UiDropdownMenuRadioGroup v-model="sort">
         <UiDropdownMenuRadioItem value="newest">Newest first</UiDropdownMenuRadioItem>
         <UiDropdownMenuRadioItem value="name">By name</UiDropdownMenuRadioItem>
-        <UiDropdownMenuRadioItem value="players">Most players</UiDropdownMenuRadioItem>
+        <UiDropdownMenuRadioItem value="members">Most members</UiDropdownMenuRadioItem>
       </UiDropdownMenuRadioGroup>
       <UiDropdownMenuSeparator />
       <UiDropdownMenuLabel>Show</UiDropdownMenuLabel>
-      <UiDropdownMenuCheckboxItem v-model="showFinished">
-        Finished tournaments
+      <UiDropdownMenuCheckboxItem v-model="showCompleted">
+        Completed projects
       </UiDropdownMenuCheckboxItem>
-      <UiDropdownMenuCheckboxItem v-model="showCancelled">
-        Cancelled tournaments
+      <UiDropdownMenuCheckboxItem v-model="showArchived">
+        Archived projects
       </UiDropdownMenuCheckboxItem>
     </UiDropdownMenuContent>
   </UiDropdownMenu>

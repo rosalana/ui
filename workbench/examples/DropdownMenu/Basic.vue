@@ -16,10 +16,10 @@ import {
 <template>
   <UiDropdownMenu>
     <UiDropdownMenuTrigger as-child>
-      <UiButton variant="outline">Spring Open 2026</UiButton>
+      <UiButton variant="outline">Website redesign</UiButton>
     </UiDropdownMenuTrigger>
     <UiDropdownMenuContent class="w-56" align="start">
-      <UiDropdownMenuLabel>Tournament</UiDropdownMenuLabel>
+      <UiDropdownMenuLabel>Project</UiDropdownMenuLabel>
       <UiDropdownMenuSeparator />
       <UiDropdownMenuGroup>
         <UiDropdownMenuItem>
@@ -40,7 +40,7 @@ import {
       <UiDropdownMenuSeparator />
       <UiDropdownMenuItem variant="destructive">
         <UiIcon name="lucide:trash-2" />
-        Delete tournament
+        Delete project
       </UiDropdownMenuItem>
     </UiDropdownMenuContent>
   </UiDropdownMenu>

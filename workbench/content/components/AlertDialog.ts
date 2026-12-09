@@ -34,7 +34,7 @@ export default {
       file: "Destructive",
       title: "Destructive action",
       description:
-        "ActionDanger for something that cannot be undone. Each row has its own dialog whose text names the team.",
+        "ActionDanger for something that cannot be undone. Each row has its own dialog whose text names the member.",
       preview: "fill",
     },
   ],

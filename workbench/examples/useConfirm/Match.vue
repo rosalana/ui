@@ -4,24 +4,24 @@ import { UiButton, UiIcon, useConfirm, useSonner } from "@rosalana/ui";
 const { match } = useConfirm();
 const sonner = useSonner();
 
-async function deleteTournament() {
+async function deleteProject() {
   const confirmed = await match({
-    title: "Delete Spring Cup 2026?",
-    description: "All teams, matches and results are lost. Type the name to confirm.",
-    match: "Spring Cup 2026",
-    placeholder: "Spring Cup 2026",
-    confirm: "Delete tournament",
+    title: "Delete Website Redesign?",
+    description: "All tasks, files and comments are lost. Type the name to confirm.",
+    match: "Website Redesign",
+    placeholder: "Website Redesign",
+    confirm: "Delete project",
     danger: true,
   });
   if (!confirmed) return;
 
-  sonner.success("Spring Cup 2026 deleted");
+  sonner.success("Website Redesign deleted");
 }
 </script>
 
 <template>
-  <UiButton variant="destructive" @click="deleteTournament">
+  <UiButton variant="destructive" @click="deleteProject">
     <UiIcon name="lucide:trash-2" />
-    Delete tournament
+    Delete project
   </UiButton>
 </template>

@@ -2,22 +2,22 @@
 import { ref } from "vue";
 import { UiButton, UiCheckbox, UiLabel, useSelect } from "@rosalana/ui";
 
-type Match = { id: number; name: string; score: string };
+type Service = { id: number; name: string; latency: string };
 
-const matches = ref<Match[]>([
-  { id: 1, name: "Falcons vs. Wolves", score: "0 : 0" },
-  { id: 2, name: "Ravens vs. Tigers", score: "0 : 0" },
-  { id: 3, name: "Sharks vs. Bears", score: "0 : 0" },
+const services = ref<Service[]>([
+  { id: 1, name: "API", latency: "120 ms" },
+  { id: 2, name: "Web app", latency: "85 ms" },
+  { id: 3, name: "Email delivery", latency: "240 ms" },
 ]);
 
-// getKey keeps a match selected when the list is replaced by fresh objects.
-const { selected, select, isSelected } = useSelect(matches, { getKey: (match) => match.id });
+// getKey keeps a service selected when the list is replaced by fresh objects.
+const { selected, select, isSelected } = useSelect(services, { getKey: (service) => service.id });
 
-// Stands in for the reload of the live scores from the server.
+// Stands in for the reload of the live status from the server.
 function refresh() {
-  matches.value = matches.value.map((match) => ({
-    ...match,
-    score: `${Math.floor(Math.random() * 4)} : ${Math.floor(Math.random() * 4)}`,
+  services.value = services.value.map((service) => ({
+    ...service,
+    latency: `${60 + Math.floor(Math.random() * 200)} ms`,
   }));
 }
 </script>
@@ -25,19 +25,19 @@ function refresh() {
 <template>
   <div class="w-full max-w-sm space-y-4">
     <ul class="divide-y divide-border rounded-xl border">
-      <li v-for="match in matches" :key="match.id" class="flex items-center gap-3 px-4 py-3">
+      <li v-for="service in services" :key="service.id" class="flex items-center gap-3 px-4 py-3">
         <UiCheckbox
-          :id="`match-${match.id}`"
-          :model-value="isSelected(match)"
-          @update:model-value="select(match, 'ctrl')"
+          :id="`service-${service.id}`"
+          :model-value="isSelected(service)"
+          @update:model-value="select(service, 'ctrl')"
         />
-        <UiLabel :for="`match-${match.id}`" class="flex-1">{{ match.name }}</UiLabel>
-        <span class="text-sm text-theme">{{ match.score }}</span>
+        <UiLabel :for="`service-${service.id}`" class="flex-1">{{ service.name }}</UiLabel>
+        <span class="text-sm text-theme tabular-nums">{{ service.latency }}</span>
       </li>
     </ul>
     <div class="flex items-center justify-between gap-3">
-      <span class="text-sm text-theme">{{ selected.length }} followed</span>
-      <UiButton variant="outline" size="sm" @click="refresh">Refresh scores</UiButton>
+      <span class="text-sm text-theme">{{ selected.length }} watched</span>
+      <UiButton variant="outline" size="sm" @click="refresh">Refresh status</UiButton>
     </div>
   </div>
 </template>

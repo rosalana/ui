@@ -11,7 +11,7 @@ import {
   UiIcon,
 } from "@rosalana/ui";
 
-const players = [
+const members = [
   "Anna Nováková",
   "Jan Svoboda",
   "Petr Dvořák",
@@ -34,7 +34,7 @@ watch(search, (term) => {
 
   loading.value = true;
   timer = setTimeout(() => {
-    results.value = players.filter((p) => p.toLowerCase().includes(term.toLowerCase()));
+    results.value = members.filter((p) => p.toLowerCase().includes(term.toLowerCase()));
     loading.value = false;
   }, 700);
 });
@@ -42,14 +42,14 @@ watch(search, (term) => {
 
 <template>
   <UiCommand ignore-filter :loading="loading" class="w-full max-w-sm">
-    <UiCommandInput v-model="search" placeholder="Search players..." />
+    <UiCommandInput v-model="search" placeholder="Search members..." />
     <UiCommandList>
       <UiCommandLoading>Searching...</UiCommandLoading>
-      <UiCommandEmpty v-if="search">No players found.</UiCommandEmpty>
-      <UiCommandGroup v-if="results.length" heading="Players">
-        <UiCommandItem v-for="player in results" :key="player" :value="player">
+      <UiCommandEmpty v-if="search">No members found.</UiCommandEmpty>
+      <UiCommandGroup v-if="results.length" heading="Members">
+        <UiCommandItem v-for="member in results" :key="member" :value="member">
           <UiIcon name="lucide:user" />
-          {{ player }}
+          {{ member }}
         </UiCommandItem>
       </UiCommandGroup>
     </UiCommandList>

@@ -4,7 +4,7 @@ import { UiButton, UiIcon, useDock, useSonner } from "@rosalana/ui";
 
 const sonner = useSonner();
 
-const photos = ["final-whistle.jpg", "trophy-lift.jpg", "team-photo.jpg"];
+const photos = ["office-front.jpg", "workshop-day.jpg", "team-lunch.jpg"];
 const progress = ref<number | null>(null);
 let timer: ReturnType<typeof setInterval> | undefined;
 

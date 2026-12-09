@@ -13,12 +13,12 @@ export default {
 
 const date = useDate();
 
-date.format(match.starts_at);                                   // "Dec 12, 2026, 6:00 PM"
-date.format(match.starts_at, { dateStyle: 'full' });            // "Saturday, December 12, 2026"
-date.diffForHumans(match.starts_at);                            // "in 3 hours"
-date.diffForHumans(match.starts_at, match.ends_at, { parts: 2 }); // "1 hour 30 minutes before"
-date.toZoned(match.starts_at);                                  // "2026-12-12T18:00"
-date.toUtc("2026-12-12T18:00");                                 // "2026-12-12T17:00:00.000Z"`,
+date.format(meeting.starts_at);                                         // "Dec 12, 2026, 6:00 PM"
+date.format(meeting.starts_at, { dateStyle: 'full' });                  // "Saturday, December 12, 2026"
+date.diffForHumans(meeting.starts_at);                                  // "in 3 hours"
+date.diffForHumans(meeting.starts_at, meeting.ends_at, { parts: 2 });   // "1 hour 30 minutes before"
+date.toZoned(meeting.starts_at);                                        // "2026-12-12T18:00"
+date.toUtc("2026-12-12T18:00");                                         // "2026-12-12T17:00:00.000Z"`,
     ),
     section(
       "time-zone",
@@ -43,7 +43,7 @@ date.toUtc("2026-12-12T18:00");                                 // "2026-12-12T1
   examples: [
     {
       file: "Schedule",
-      title: "A match schedule",
+      title: "A meeting schedule",
       description: "UTC moments from the server shown in the app's zone, with how far each one is.",
     },
     {

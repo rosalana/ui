@@ -2,36 +2,36 @@
 import { ref } from "vue";
 import { UiCombobox, UiLabel, type ComboboxItems } from "@rosalana/ui";
 
-const games: ComboboxItems = [
+const templates: ComboboxItems = [
   {
-    heading: "Card games",
+    heading: "Billing",
     items: [
-      { value: "poker", label: "Poker", icon: "lucide:spade", shortcut: "P" },
-      { value: "bridge", label: "Bridge", icon: "lucide:heart" },
+      { value: "invoice", label: "Invoice", icon: "lucide:receipt", shortcut: "I" },
+      { value: "quote", label: "Quote", icon: "lucide:file-text" },
     ],
   },
   {
-    heading: "Board games",
+    heading: "Meetings",
     items: [
-      { value: "chess", label: "Chess", icon: "lucide:crown", shortcut: "C" },
-      { value: "go", label: "Go", icon: "lucide:circle-dot" },
-      { value: "backgammon", label: "Backgammon", icon: "lucide:dices" },
+      { value: "agenda", label: "Agenda", icon: "lucide:calendar", shortcut: "A" },
+      { value: "notes", label: "Meeting notes", icon: "lucide:notebook-pen" },
+      { value: "retro", label: "Retrospective", icon: "lucide:refresh-cw" },
     ],
   },
 ];
 
-const game = ref<string>();
+const template = ref<string>();
 </script>
 
 <template>
   <div class="flex w-full max-w-xs flex-col gap-1.5">
-    <UiLabel for="tournament-game">Game</UiLabel>
+    <UiLabel for="document-template">Template</UiLabel>
     <UiCombobox
-      id="tournament-game"
-      v-model="game"
-      :items="games"
+      id="document-template"
+      v-model="template"
+      :items="templates"
       icon="lucide:search"
-      placeholder="Find a game..."
+      placeholder="Find a template..."
     />
   </div>
 </template>

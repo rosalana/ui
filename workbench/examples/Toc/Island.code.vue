@@ -3,10 +3,10 @@ import { UiTocIsland, type TocHeading } from "@rosalana/ui";
 
 const headings: TocHeading[] = [
   { id: "island-intro", text: "Getting started" },
-  { id: "island-roster", text: "Build your roster" },
-  { id: "island-captain", text: "Pick a captain", level: 3 },
-  { id: "island-schedule", text: "Match schedule" },
-  { id: "island-results", text: "Entering results" },
+  { id: "island-members", text: "Invite your colleagues" },
+  { id: "island-roles", text: "Assign roles", level: 3 },
+  { id: "island-integrations", text: "Connect integrations" },
+  { id: "island-billing", text: "Set up billing" },
 ];
 
 </script>
@@ -16,31 +16,31 @@ const headings: TocHeading[] = [
     <article class="space-y-4 text-sm text-theme">
       <h2 id="island-intro" class="text-base font-semibold text-foreground">Getting started</h2>
       <p>
-        A team needs a name, a home ground and at least seven players before it
-        can enter a tournament.
+        A workspace needs a name, a logo and at least one project before you
+        invite anyone into it.
       </p>
 
-      <h2 id="island-roster" class="text-base font-semibold text-foreground">Build your roster</h2>
+      <h2 id="island-members" class="text-base font-semibold text-foreground">Invite your colleagues</h2>
       <p>
-        Invite players by email. They get a link, create a profile and appear
-        on the roster as soon as they accept.
+        Invite colleagues by email. They get a link, create a profile and appear
+        among the members as soon as they accept.
       </p>
-      <h3 id="island-captain" class="font-semibold text-foreground">Pick a captain</h3>
+      <h3 id="island-roles" class="font-semibold text-foreground">Assign roles</h3>
       <p>
-        The captain confirms line-ups before every match and can enter
-        results on the team's behalf.
-      </p>
-
-      <h2 id="island-schedule" class="text-base font-semibold text-foreground">Match schedule</h2>
-      <p>
-        Fixtures appear on the team page once the draw is made. Each player
-        gets a reminder the day before a match.
+        Admins manage members and settings, members work on projects. You can
+        change a role at any time.
       </p>
 
-      <h2 id="island-results" class="text-base font-semibold text-foreground">Entering results</h2>
+      <h2 id="island-integrations" class="text-base font-semibold text-foreground">Connect integrations</h2>
       <p>
-        After the final whistle both captains enter the score. If the two
-        entries differ, an organizer settles it.
+        Connect your calendar and chat so meetings and notifications show up
+        where your colleagues already are.
+      </p>
+
+      <h2 id="island-billing" class="text-base font-semibold text-foreground">Set up billing</h2>
+      <p>
+        Pick a plan, add a payment method and a billing email. Invoices are
+        sent there after every payment.
       </p>
       <div class="h-40" />
     </article>

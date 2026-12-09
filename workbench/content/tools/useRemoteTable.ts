@@ -106,6 +106,6 @@ void load();`,
     ),
   ],
   examples: [
-    { file: "Standings", title: "Headless remote table", preview: "fill", description: "The controller keeps the state, your template renders it and your request fills data and total. The preview simulates the server; the Code tab shows the Inertia request." },
+    { file: "Clients", title: "Headless remote table", preview: "fill", description: "The controller keeps the state, your template renders it and your request fills data and total. The preview simulates the server; the Code tab shows the Inertia request." },
   ],
 } satisfies Article;

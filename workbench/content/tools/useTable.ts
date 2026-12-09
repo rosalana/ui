@@ -203,7 +203,7 @@ const matchingBudget = table.data.filtered.reduce((sum, row) => sum + row.budget
   ],
   examples: [
     { file: "Projects", title: "Search, sort, filter and paginate", preview: "fill", description: "A custom table layout over the controller, with a status filter combined with search." },
-    { file: "PlayerSelection", title: "Selection across pages", preview: "fill", description: "Selected rows stay selected when you change pages; data.selected resolves them from the whole dataset." },
+    { file: "Invoices", title: "Selection across pages", preview: "fill", description: "Selected rows stay selected when you change pages; data.selected resolves them from the whole dataset." },
     { file: "Cards", title: "Cards instead of a table", preview: "fill", description: "The same controller drives a card grid with search, sorting and pagination." },
   ],
 } satisfies Article;

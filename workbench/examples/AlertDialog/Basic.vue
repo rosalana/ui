@@ -21,16 +21,16 @@ const published = ref(false);
   <UiAlertDialog>
     <UiAlertDialogTrigger as-child>
       <UiButton :variant="published ? 'secondary' : 'default'">
-        {{ published ? "Registration is open" : "Publish tournament" }}
+        {{ published ? "Report published" : "Publish report" }}
       </UiButton>
     </UiAlertDialogTrigger>
     <UiAlertDialogContent>
       <UiAlertDialogHeader>
         <UiAlertDialogIcon icon="lucide:megaphone" />
-        <UiAlertDialogTitle>Publish Spring Cup?</UiAlertDialogTitle>
+        <UiAlertDialogTitle>Publish the Q3 report?</UiAlertDialogTitle>
         <UiAlertDialogDescription>
-          Teams will be able to find the tournament and register. You can still edit the
-          rules until the first match starts.
+          Everyone in the workspace will be able to read it. You can still edit the
+          report after it is published.
         </UiAlertDialogDescription>
       </UiAlertDialogHeader>
       <UiAlertDialogFooter>

@@ -13,14 +13,14 @@ const placeholder = new CalendarDate(2026, 11, 1);
       v-model="day"
       locale="cs-CZ"
       :default-placeholder="placeholder"
-      aria-label="Den zápasu"
+      aria-label="Den schůzky"
       class="rounded-2xl border border-border p-3"
     />
     <UiCalendar
       v-model="day"
       locale="en-US"
       :default-placeholder="placeholder"
-      aria-label="Match day"
+      aria-label="Meeting day"
       class="rounded-2xl border border-border p-3"
     />
   </div>

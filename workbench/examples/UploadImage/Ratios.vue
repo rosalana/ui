@@ -20,7 +20,7 @@ const aspectRatios = [
       :radius="8"
       :rotate="false"
       :flip="false"
-      title="Add a team photo"
+      title="Add a blog post image"
     />
   </div>
 </template>

@@ -2,29 +2,29 @@
 import { ref } from "vue";
 import { UiDateInput, UiLabel } from "@rosalana/ui";
 
-const registration = ref<string | null>("2026-11-02");
-const kickoff = ref<string | null>("2026-11-21T14:30");
-const warmUp = ref<string | null>("13:45");
-const stopwatch = ref<string | null>("00:12:30");
+const trialEnds = ref<string | null>("2026-11-02");
+const meeting = ref<string | null>("2026-11-21T14:30");
+const reminder = ref<string | null>("13:45");
+const backup = ref<string | null>("03:12:30");
 </script>
 
 <template>
   <div class="grid w-full max-w-xl gap-4 sm:grid-cols-2">
     <div class="flex flex-col gap-2">
-      <UiLabel for="registration">Registration closes</UiLabel>
-      <UiDateInput id="registration" v-model="registration" />
+      <UiLabel for="trial">Trial ends</UiLabel>
+      <UiDateInput id="trial" v-model="trialEnds" />
     </div>
     <div class="flex flex-col gap-2">
-      <UiLabel for="kickoff">Kick-off</UiLabel>
-      <UiDateInput id="kickoff" v-model="kickoff" time />
+      <UiLabel for="meeting">Meeting starts</UiLabel>
+      <UiDateInput id="meeting" v-model="meeting" time />
     </div>
     <div class="flex flex-col gap-2">
-      <UiLabel for="warmup">Warm-up starts</UiLabel>
-      <UiDateInput id="warmup" v-model="warmUp" :date="false" time />
+      <UiLabel for="reminder">Daily reminder</UiLabel>
+      <UiDateInput id="reminder" v-model="reminder" :date="false" time />
     </div>
     <div class="flex flex-col gap-2">
-      <UiLabel for="stopwatch">First lap time</UiLabel>
-      <UiDateInput id="stopwatch" v-model="stopwatch" :date="false" time seconds />
+      <UiLabel for="backup">Last backup at</UiLabel>
+      <UiDateInput id="backup" v-model="backup" :date="false" time seconds />
     </div>
   </div>
 </template>

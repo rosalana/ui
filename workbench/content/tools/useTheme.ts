@@ -33,7 +33,7 @@ async function toggleTheme() {
       "Synchronize with preferences",
       "By default the appearance is local to the browser. When the user's preferences have syncTheme set to true, the mode is read from preferences.theme (falling back to the local value) and update goes through the theme adapter you pass to createRosalanaApp, so the choice follows the user between devices. The adapter receives the new mode and should persist it.",
       `app.use(createRosalanaApp, {
-  name: 'Tournaments',
+  name: 'Projects',
   adapters: {
     theme: async (mode) => {
       await axios.post('/preferences/theme', { theme: mode });

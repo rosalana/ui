@@ -21,5 +21,5 @@ useContextMenu(bubbles, (bubble) => {
   </div>
 
   <!-- Editable fields keep it too -->
-  <UiInput v-model="draft" placeholder="Message #falcons-team" />
+  <UiInput v-model="draft" placeholder="Message #product-team" />
 </template>

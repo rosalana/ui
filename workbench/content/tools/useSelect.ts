@@ -23,7 +23,7 @@ selection.clear();`,
     ),
   ],
   examples: [
-    { file: "Lineup", title: "Click, Ctrl and Shift selection", description: "The three selection modes mapped to the keyboard, with select all and clear." },
+    { file: "Attendees", title: "Click, Ctrl and Shift selection", description: "The three selection modes mapped to the keyboard, with select all and clear." },
     { file: "StableKeys", title: "Stable keys", description: "getKey keeps items selected when the array is replaced with fresh objects." },
   ],
 } satisfies Article;

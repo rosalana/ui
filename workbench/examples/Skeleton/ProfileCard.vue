@@ -41,12 +41,12 @@ import {
           <UiAvatar size="lg"><UiAvatarFallback>AN</UiAvatarFallback></UiAvatar>
           <div>
             <p class="font-semibold">Anna Nováková</p>
-            <p class="text-xs text-theme">Captain of Night Owls</p>
+            <p class="text-xs text-theme">Product designer at Acme</p>
           </div>
         </div>
-        <p class="text-sm text-theme">Plays midfield, organizes the Thursday training and every season opener.</p>
+        <p class="text-sm text-theme">Leads the design reviews, keeps the component library tidy and runs the Thursday demos.</p>
         <div class="flex gap-2">
-          <UiTag color="emerald">Football</UiTag>
+          <UiTag color="emerald">Design</UiTag>
           <UiTag color="sky">Prague</UiTag>
         </div>
         <UiButton>Send message</UiButton>

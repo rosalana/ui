@@ -13,7 +13,7 @@ const day = shallowRef<DateValue | undefined>();
     :week-starts-on="1"
     :fixed-weeks="false"
     :default-placeholder="new CalendarDate(2026, 11, 1)"
-    aria-label="Tournament day"
+    aria-label="Workshop day"
     class="rounded-2xl border border-border p-3"
   />
 </template>

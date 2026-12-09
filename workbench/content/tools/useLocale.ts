@@ -19,7 +19,7 @@ set('cs_CZ');`,
       "messages",
       "Texts, parameters and plurals",
       "Every text of the components lives under a namespaced key such as table.search. A {name} in a text is replaced by a parameter, t('key', { name }). A text with a count parameter may have plural forms split by |, in the order of the language's Intl.PluralRules categories: one|other in English, one|few|many|other in Czech. Missing texts fall back to the language, then to English. Override texts for your app with createRosalanaApp's messages option or setMessages.",
-      `setMessages('cs', { 'table.search': 'Hledat zápasy…' });`,
+      `setMessages('cs', { 'table.search': 'Hledat projekty…' });`,
     ),
     section(
       "plural",
@@ -27,7 +27,7 @@ set('cs_CZ');`,
       "For words of your own that depend on a number use the plural helper from the package. It picks the form for the app locale by itself and falls back to other when the language has no form for a category. Don't write count === 1 by hand, languages like Czech have more forms. The same goes for Intl and every date or number formatting: pass the locale from useLocale.",
       `import { plural } from '@rosalana/ui';
 
-plural(3, { one: 'player', other: 'players' });`,
+plural(3, { one: 'member', other: 'members' });`,
     ),
     section(
       "override",
@@ -40,7 +40,7 @@ plural(3, { one: 'player', other: 'players' });`,
       file: "Switching",
       title: "Switch the app language",
       description:
-        "set changes the language everywhere: the catalog texts through t, the plural form of the roster and the formatted date. The demo restores the locale when it is reset.",
+        "set changes the language everywhere: the catalog texts through t, the plural form of the member count and the formatted date. The demo restores the locale when it is reset.",
     },
     {
       file: "Override",

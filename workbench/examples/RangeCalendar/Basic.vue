@@ -6,7 +6,7 @@ import { UiRangeCalendar } from "@rosalana/ui";
 type Range = { start: DateValue | undefined; end: DateValue | undefined };
 
 // Fixed dates keep the first render identical on the server and in the browser
-const camp = shallowRef<Range>({
+const offsite = shallowRef<Range>({
   start: new CalendarDate(2026, 11, 9),
   end: new CalendarDate(2026, 11, 13),
 });
@@ -14,9 +14,9 @@ const camp = shallowRef<Range>({
 
 <template>
   <UiRangeCalendar
-    v-model="camp"
+    v-model="offsite"
     :default-placeholder="new CalendarDate(2026, 11, 1)"
-    aria-label="Training camp"
+    aria-label="Company offsite"
     class="rounded-2xl border border-border p-3"
   />
 </template>

@@ -12,29 +12,29 @@ import {
   <div class="flex items-center gap-2">
     <UiTooltip>
       <UiTooltipTrigger as-child>
-        <UiButton variant="outline" size="icon" aria-label="Share bracket">
+        <UiButton variant="outline" size="icon" aria-label="Share report">
           <UiIcon name="lucide:share-2" />
         </UiButton>
       </UiTooltipTrigger>
-      <UiTooltipContent>Share bracket</UiTooltipContent>
+      <UiTooltipContent>Share report</UiTooltipContent>
     </UiTooltip>
 
     <UiTooltip :delay-duration="0">
       <UiTooltipTrigger as-child>
-        <UiButton variant="outline" size="icon" aria-label="Print schedule">
+        <UiButton variant="outline" size="icon" aria-label="Print report">
           <UiIcon name="lucide:printer" />
         </UiButton>
       </UiTooltipTrigger>
-      <UiTooltipContent side="bottom">Print schedule (no delay)</UiTooltipContent>
+      <UiTooltipContent side="bottom">Print report (no delay)</UiTooltipContent>
     </UiTooltip>
 
     <UiTooltip>
       <UiTooltipTrigger as-child>
-        <UiButton variant="outline" size="icon" aria-label="Teams">
+        <UiButton variant="outline" size="icon" aria-label="Members">
           <UiIcon name="lucide:users" />
         </UiButton>
       </UiTooltipTrigger>
-      <UiTooltipContent side="right">12 teams registered</UiTooltipContent>
+      <UiTooltipContent side="right">12 members have access</UiTooltipContent>
     </UiTooltip>
   </div>
 </template>

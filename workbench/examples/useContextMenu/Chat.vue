@@ -16,9 +16,9 @@ const ME = "You";
 let nextId = 4;
 
 const messages = ref<Message[]>([
-  { id: 1, author: "Coach", time: "17:58", text: "Kick-off moved to 18:00, details here:", link: "https://native-menu.example", pinned: true },
-  { id: 2, author: ME, time: "18:01", text: "Great, I'll tell the team." },
-  { id: 3, author: "Mia", time: "18:05", text: "Can someone bring the spare ball?" },
+  { id: 1, author: "Anna", time: "09:58", text: "Standup moved to 10:30, agenda here:", link: "https://native-menu.example", pinned: true },
+  { id: 2, author: ME, time: "10:01", text: "Thanks, I'll update the release notes before then." },
+  { id: 3, author: "Mia", time: "10:05", text: "Can someone share the latest sales report?" },
 ]);
 
 const draft = ref("");
@@ -71,7 +71,7 @@ const pinned = computed(() => messages.value.filter((m) => m.pinned).length);
   <div class="flex w-full max-w-sm flex-col overflow-hidden rounded-2xl border border-border bg-background">
     <div class="flex items-center gap-2 border-b border-border px-4 py-3">
       <UiIcon name="lucide:hash" class="size-4 text-theme" />
-      <span class="flex-1 text-sm font-medium">falcons-team</span>
+      <span class="flex-1 text-sm font-medium">product-team</span>
       <span v-if="pinned" class="flex items-center gap-1 text-xs text-theme">
         <UiIcon name="lucide:pin" class="size-3" /> {{ pinned }}
       </span>
@@ -126,7 +126,7 @@ const pinned = computed(() => messages.value.filter((m) => m.pinned).length);
       </div>
       <form class="flex gap-2" @submit.prevent="send">
         <!-- Editable fields keep the browser's menu too, for copy and paste -->
-        <UiInput id="chat-message" v-model="draft" placeholder="Message #falcons-team" class="flex-1" />
+        <UiInput id="chat-message" v-model="draft" placeholder="Message #product-team" class="flex-1" />
         <UiButton type="submit" size="icon" :disabled="!draft.trim()" aria-label="Send">
           <UiIcon name="lucide:send-horizontal" />
         </UiButton>

@@ -4,42 +4,42 @@ import { router } from "@inertiajs/vue3";
 import { UiSwitch, useDock } from "@rosalana/ui";
 
 const props = defineProps<{
-  tournament: {
+  document: {
     id: number;
-    started: boolean;
-    teams: { id: number; name: string; checkedIn: boolean }[];
+    published: boolean;
+    reviewers: { id: number; name: string; approved: boolean }[];
   };
 }>();
 
 const ready = computed(
   () =>
-    !props.tournament.started &&
-    props.tournament.teams.every((team) => team.checkedIn),
+    !props.document.published &&
+    props.document.reviewers.every((reviewer) => reviewer.approved),
 );
 
-// The flash message of the response confirms the check-in as a toast, above the dock.
-function checkIn(teamId: number, checkedIn: boolean) {
+// The flash message of the response confirms the approval as a toast, above the dock.
+function approve(reviewerId: number, approved: boolean) {
   router.put(
-    `/tournaments/${props.tournament.id}/teams/${teamId}/check-in`,
-    { checked_in: checkedIn },
+    `/documents/${props.document.id}/reviewers/${reviewerId}/approval`,
+    { approved },
     { preserveScroll: true },
   );
 }
 
-// Once started, the page props change and the dock's condition stops holding.
+// Once published, the page props change and the dock's condition stops holding.
 // The flash message of the response replaces the dock as a toast.
-function start() {
+function publish() {
   return new Promise((done) =>
-    router.post(`/tournaments/${props.tournament.id}/start`, {}, { onFinish: done }),
+    router.post(`/documents/${props.document.id}/publish`, {}, { onFinish: done }),
   );
 }
 
 useDock(ready, {
-  title: "All teams checked in",
-  description: "The tournament is waiting for you to start it.",
-  icon: "lucide:trophy",
+  title: "All reviewers approved",
+  description: "The document is waiting for you to publish it.",
+  icon: "lucide:file-check",
   actions: [
-    { label: "Start tournament", icon: "lucide:play", variant: "default", onClick: start },
+    { label: "Publish document", icon: "lucide:send", variant: "default", onClick: publish },
   ],
 });
 </script>
@@ -47,16 +47,16 @@ useDock(ready, {
 <template>
   <ul class="w-full max-w-sm divide-y divide-border rounded-xl border">
     <li
-      v-for="team in props.tournament.teams"
-      :key="team.id"
+      v-for="reviewer in props.document.reviewers"
+      :key="reviewer.id"
       class="flex items-center justify-between px-4 py-3"
     >
-      <span class="text-sm">{{ team.name }}</span>
+      <span class="text-sm">{{ reviewer.name }}</span>
       <UiSwitch
-        :model-value="team.checkedIn"
-        :disabled="props.tournament.started"
-        :aria-label="`${team.name} checked in`"
-        @update:model-value="checkIn(team.id, !!$event)"
+        :model-value="reviewer.approved"
+        :disabled="props.document.published"
+        :aria-label="`${reviewer.name} approved`"
+        @update:model-value="approve(reviewer.id, !!$event)"
       />
     </li>
   </ul>

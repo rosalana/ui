@@ -9,7 +9,7 @@ export default {
     section(
       "items",
       "Items",
-      "items is the single source of the list, of what the filter matches and of the text in the input once something is picked. Each item has a value and a label, and optionally an icon, a shortcut hint, keywords that the filter matches too and disabled. Items and groups ({ heading, items }) can be mixed; groups are split by a separator. Extra keys, such as a team or an email, ride along with the item and come back typed in the item slot.",
+      "items is the single source of the list, of what the filter matches and of the text in the input once something is picked. Each item has a value and a label, and optionally an icon, a shortcut hint, keywords that the filter matches too and disabled. Items and groups ({ heading, items }) can be mixed; groups are split by a separator. Extra keys, such as an email or a role, ride along with the item and come back typed in the item slot.",
     ),
     section(
       "filtering",
@@ -20,9 +20,9 @@ export default {
       "remote",
       "Server-side search",
       "Pass a search function and the combobox stops filtering: it calls search(term, signal) once the list opens and, debounced (debounce, 300 ms by default), after every change of the text. The function fetches the results and puts them into items. The returned promise drives the loading state, and a newer search aborts the older one through the signal, so a slow answer never replaces a newer one. Pass the picked option in the first items so its label shows before any search ran. The preview simulates the request, the Code tab shows the real one.",
-      `async function searchPlayers(search: string, signal: AbortSignal) {
-  const response = await fetch(\`/players?search=\${encodeURIComponent(search)}\`, { signal });
-  players.value = await response.json();
+      `async function searchMembers(search: string, signal: AbortSignal) {
+  const response = await fetch(\`/members?search=\${encodeURIComponent(search)}\`, { signal });
+  members.value = await response.json();
 }`,
       "ts",
     ),

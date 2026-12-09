@@ -4,41 +4,41 @@ import { UiSwitch, useDock, useSonner } from "@rosalana/ui";
 
 const sonner = useSonner();
 
-const teams = ref([
-  { name: "Falcons", checkedIn: true },
-  { name: "Wolves", checkedIn: true },
-  { name: "Ravens", checkedIn: true },
-  { name: "Tigers", checkedIn: false },
+const reviewers = ref([
+  { name: "Anna Novak", approved: true },
+  { name: "Tom Berger", approved: true },
+  { name: "Mia Kral", approved: true },
+  { name: "Jan Horak", approved: false },
 ]);
-const started = ref(false);
+const published = ref(false);
 
-// Every check-in is confirmed by a toast, stacked above the dock once it shows.
-function checkIn(team: { name: string; checkedIn: boolean }, checkedIn: boolean) {
-  team.checkedIn = checkedIn;
-  sonner.default(checkedIn ? `${team.name} checked in` : `${team.name} checked out`);
+// Every approval is confirmed by a toast, stacked above the dock once it shows.
+function approve(reviewer: { name: string; approved: boolean }, approved: boolean) {
+  reviewer.approved = approved;
+  sonner.default(approved ? `${reviewer.name} approved` : `${reviewer.name} withdrew the approval`);
 }
 
 const ready = computed(
-  () => !started.value && teams.value.every((team) => team.checkedIn),
+  () => !published.value && reviewers.value.every((reviewer) => reviewer.approved),
 );
 
 // Stands in for the request; the app shows its flash message as a success toast.
-function start() {
+function publish() {
   return new Promise<void>((done) =>
     setTimeout(() => {
-      started.value = true;
-      sonner.success("Tournament started", { description: "Round 1 is live." });
+      published.value = true;
+      sonner.success("Document published", { description: "Everyone in the workspace can read it." });
       done();
     }, 1200),
   );
 }
 
 useDock(ready, {
-  title: "All teams checked in",
-  description: "The tournament is waiting for you to start it.",
-  icon: "lucide:trophy",
+  title: "All reviewers approved",
+  description: "The document is waiting for you to publish it.",
+  icon: "lucide:file-check",
   actions: [
-    { label: "Start tournament", icon: "lucide:play", variant: "default", onClick: start },
+    { label: "Publish document", icon: "lucide:send", variant: "default", onClick: publish },
   ],
 });
 </script>
@@ -46,16 +46,16 @@ useDock(ready, {
 <template>
   <ul class="w-full max-w-sm divide-y divide-border rounded-xl border">
     <li
-      v-for="team in teams"
-      :key="team.name"
+      v-for="reviewer in reviewers"
+      :key="reviewer.name"
       class="flex items-center justify-between px-4 py-3"
     >
-      <span class="text-sm">{{ team.name }}</span>
+      <span class="text-sm">{{ reviewer.name }}</span>
       <UiSwitch
-        :model-value="team.checkedIn"
-        :disabled="started"
-        :aria-label="`${team.name} checked in`"
-        @update:model-value="checkIn(team, !!$event)"
+        :model-value="reviewer.approved"
+        :disabled="published"
+        :aria-label="`${reviewer.name} approved`"
+        @update:model-value="approve(reviewer, !!$event)"
       />
     </li>
   </ul>

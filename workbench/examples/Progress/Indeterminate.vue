@@ -32,9 +32,9 @@ onBeforeUnmount(stop);
 <template>
   <div class="flex w-full max-w-sm flex-col gap-3">
     <p class="text-sm font-medium">
-      {{ progress === null ? "Preparing the bracket..." : progress < 100 ? "Generating matches..." : "Bracket ready" }}
+      {{ progress === null ? "Collecting the data..." : progress < 100 ? "Generating the report..." : "Report ready" }}
     </p>
-    <UiProgress :model-value="progress" aria-label="Generating the bracket" />
+    <UiProgress :model-value="progress" aria-label="Generating the report" />
     <UiButton size="sm" variant="outline" class="self-start" @click="start">Generate again</UiButton>
   </div>
 </template>

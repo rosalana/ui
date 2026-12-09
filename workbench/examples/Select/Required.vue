@@ -10,22 +10,22 @@ import {
   UiSelectValue,
 } from "@rosalana/ui";
 
-const team = ref<string>();
+const workspace = ref<string>();
 const locked = ref("owner");
 </script>
 
 <template>
   <form class="flex w-full max-w-xs flex-col gap-4" @submit.prevent>
     <div class="flex flex-col gap-1.5">
-      <UiLabel for="join-team">Team</UiLabel>
-      <UiSelect v-model="team" name="team" required>
-        <UiSelectTrigger id="join-team">
-          <UiSelectValue placeholder="Pick your team" />
+      <UiLabel for="join-workspace">Workspace</UiLabel>
+      <UiSelect v-model="workspace" name="workspace" required>
+        <UiSelectTrigger id="join-workspace">
+          <UiSelectValue placeholder="Pick a workspace" />
         </UiSelectTrigger>
         <UiSelectContent>
-          <UiSelectItem value="north-owls">North Owls</UiSelectItem>
-          <UiSelectItem value="river-foxes">River Foxes</UiSelectItem>
-          <UiSelectItem value="iron-bears">Iron Bears</UiSelectItem>
+          <UiSelectItem value="acme">Acme Studio</UiSelectItem>
+          <UiSelectItem value="northwind">Northwind</UiSelectItem>
+          <UiSelectItem value="globex">Globex</UiSelectItem>
         </UiSelectContent>
       </UiSelect>
     </div>
@@ -41,9 +41,9 @@ const locked = ref("owner");
           <UiSelectItem value="member">Member</UiSelectItem>
         </UiSelectContent>
       </UiSelect>
-      <p class="text-xs text-theme">The first member of a team is always its owner.</p>
+      <p class="text-xs text-theme">Whoever creates a workspace is always its owner.</p>
     </div>
 
-    <UiButton type="submit" :disabled="!team" class="self-end">Join team</UiButton>
+    <UiButton type="submit" :disabled="!workspace" class="self-end">Continue</UiButton>
   </form>
 </template>

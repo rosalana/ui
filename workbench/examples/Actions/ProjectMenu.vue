@@ -18,7 +18,7 @@ const items = [
     label: "Move to",
     icon: "lucide:folder",
     children: [
-      { label: "Spring league", onClick: () => sonner.success("Moved to Spring league") },
+      { label: "Client work", onClick: () => sonner.success("Moved to Client work") },
       { label: "Archive", icon: "lucide:archive", onClick: () => sonner.success("Moved to archive") },
     ],
   },
@@ -36,11 +36,11 @@ const items = [
   <div class="flex w-full max-w-sm items-center justify-between rounded-2xl border p-4">
     <div class="flex items-center gap-3">
       <div class="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-        <UiIcon name="lucide:trophy" class="size-5" />
+        <UiIcon name="lucide:folder-kanban" class="size-5" />
       </div>
       <div>
-        <p class="text-sm font-medium">Summer cup 2026</p>
-        <p class="text-xs text-theme">16 teams</p>
+        <p class="text-sm font-medium">Q3 marketing campaign</p>
+        <p class="text-xs text-theme">8 members</p>
       </div>
     </div>
 

@@ -20,7 +20,7 @@ const lastAction = ref("Nothing shared yet");
   <div class="flex flex-col items-center gap-3">
     <UiDropdownMenu>
       <UiDropdownMenuTrigger as-child>
-        <UiButton variant="outline" aria-label="Team actions">
+        <UiButton variant="outline" aria-label="Project actions">
           <UiIcon name="lucide:ellipsis" />
         </UiButton>
       </UiDropdownMenuTrigger>
@@ -32,13 +32,13 @@ const lastAction = ref("Nothing shared yet");
         <UiDropdownMenuSub>
           <UiDropdownMenuSubTrigger>
             <UiIcon name="lucide:share-2" />
-            Share roster
+            Share report
           </UiDropdownMenuSubTrigger>
           <UiDropdownMenuSubContent>
-            <UiDropdownMenuItem @select="lastAction = 'Roster sent by email'">
+            <UiDropdownMenuItem @select="lastAction = 'Report sent by email'">
               By email
             </UiDropdownMenuItem>
-            <UiDropdownMenuItem @select="lastAction = 'Roster exported to PDF'">
+            <UiDropdownMenuItem @select="lastAction = 'Report exported to PDF'">
               Export as PDF
             </UiDropdownMenuItem>
             <UiDropdownMenuSeparator />

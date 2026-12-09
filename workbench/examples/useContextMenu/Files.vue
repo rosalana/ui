@@ -6,9 +6,9 @@ const LIMIT = 6;
 const sonner = useSonner();
 
 const files = ref([
-  { name: "Rules.pdf", icon: "lucide:file-text" },
-  { name: "Schedule.xlsx", icon: "lucide:file-spreadsheet" },
-  { name: "Team photo.jpg", icon: "lucide:file-image" },
+  { name: "Proposal.pdf", icon: "lucide:file-text" },
+  { name: "Budget.xlsx", icon: "lucide:file-spreadsheet" },
+  { name: "Office photo.jpg", icon: "lucide:file-image" },
 ]);
 const copied = ref<string | null>(null);
 const full = computed(() => files.value.length >= LIMIT);
