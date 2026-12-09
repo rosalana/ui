@@ -65,8 +65,13 @@ const en = {
   "dateInput.openCalendar": "Open calendar",
   "dateInput.openTimePicker": "Open time picker",
 
-  "colorPicker.placeholder": "Pick a color",
-  "colorPicker.palettes": "Palettes",
+  "colorPicker.area": "Saturation and brightness",
+  "colorPicker.hue": "Hue",
+  "colorPicker.alpha": "Opacity",
+
+  "colorInput.placeholder": "Pick a color",
+  "colorInput.clear": "Clear",
+  "colorInput.open": "Open color picker",
 
   "confirm.title": "Are you sure?",
   "confirm.description": "This action may have consequences.",
@@ -204,8 +209,13 @@ const cs: UiMessages = {
   "dateInput.openCalendar": "Otevřít kalendář",
   "dateInput.openTimePicker": "Otevřít výběr času",
 
-  "colorPicker.placeholder": "Vyberte barvu",
-  "colorPicker.palettes": "Palety",
+  "colorPicker.area": "Sytost a jas",
+  "colorPicker.hue": "Odstín",
+  "colorPicker.alpha": "Krytí",
+
+  "colorInput.placeholder": "Vyberte barvu",
+  "colorInput.clear": "Vymazat",
+  "colorInput.open": "Otevřít výběr barvy",
 
   "confirm.title": "Opravdu?",
   "confirm.description": "Tato akce může mít následky.",

@@ -67,8 +67,10 @@ export { default as UiDateInput } from "./Ui/DateInput/DateInput.vue";
 export type { DateInputRange } from "./Ui/DateInput/value";
 
 // ColorPicker
-export { default as UiColorPicker } from "./Ui/ColorPicker/index.vue";
-export type { ColorPickerProps, PublicColorFormat } from "./Ui/ColorPicker/types";
+export { default as UiColorPicker } from "./Ui/ColorPicker/ColorPicker.vue";
+
+// ColorInput
+export { default as UiColorInput } from "./Ui/ColorInput/ColorInput.vue";
 
 // Card
 export { default as UiCard } from "./Ui/Card/Card.vue";
