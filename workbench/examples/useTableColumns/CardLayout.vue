@@ -6,6 +6,7 @@ import {
   UiButton,
   UiCard,
   UiCardContent,
+  UiToggle,
   useTableColumns,
   type Column,
 } from "@rosalana/ui";
@@ -31,16 +32,16 @@ const status = columns.getByKey("status")!;
 <template>
   <div class="w-full space-y-4">
     <div class="flex flex-wrap gap-2">
-      <UiButton
+      <UiToggle
         v-for="column in columns.toggleable"
         :key="column.id"
+        :model-value="!column.hidden"
+        variant="outline"
         size="sm"
-        :variant="column.hidden ? 'outline' : 'default'"
-        :aria-pressed="!column.hidden"
-        @click="columns.toggle(column)"
+        @update:model-value="columns.toggle(column)"
       >
         {{ column.header }}
-      </UiButton>
+      </UiToggle>
       <UiButton variant="ghost" size="sm" @click="columns.moveToStart(status)">Status first</UiButton>
       <UiButton variant="ghost" size="sm" @click="columns.moveToEnd(status)">Status last</UiButton>
     </div>

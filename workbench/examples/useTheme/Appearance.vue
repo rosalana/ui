@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted } from "vue";
-import { UiButton, UiIcon, useTheme } from "@rosalana/ui";
+import { UiIcon, UiToggleGroup, UiToggleGroupItem, useTheme } from "@rosalana/ui";
 
 const theme = useTheme();
 
@@ -12,22 +12,26 @@ const modes = [
   { value: "dark", label: "Dark", icon: "lucide:moon" },
   { value: "system", label: "System", icon: "lucide:monitor" },
 ] as const;
+
+function setMode(value: unknown) {
+  if (value) theme.update(value as (typeof modes)[number]["value"]);
+}
 </script>
 
 <template>
   <div class="flex w-full max-w-sm flex-col items-center gap-4">
-    <div class="flex flex-wrap justify-center gap-2" role="group" aria-label="Appearance">
-      <UiButton
-        v-for="mode in modes"
-        :key="mode.value"
-        :variant="theme.get() === mode.value ? 'default' : 'outline'"
-        :aria-pressed="theme.get() === mode.value"
-        @click="theme.update(mode.value)"
-      >
+    <UiToggleGroup
+      :model-value="theme.get()"
+      type="single"
+      variant="outline"
+      aria-label="Appearance"
+      @update:model-value="setMode"
+    >
+      <UiToggleGroupItem v-for="mode in modes" :key="mode.value" :value="mode.value">
         <UiIcon :name="mode.icon" />
         {{ mode.label }}
-      </UiButton>
-    </div>
+      </UiToggleGroupItem>
+    </UiToggleGroup>
     <p class="text-center text-sm text-theme">
       Appearance is <strong>{{ theme.get() }}</strong>, the page is currently
       {{ theme.isDark() ? "dark" : "light" }}.

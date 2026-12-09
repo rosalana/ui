@@ -13,6 +13,8 @@ import {
   UiTableHead,
   UiTableHeader,
   UiTableRow,
+  UiToggleGroup,
+  UiToggleGroupItem,
   useTable,
   type Column,
 } from "@rosalana/ui";
@@ -52,8 +54,9 @@ function setSearch(value: unknown) {
   table.paginator.current = 1;
 }
 
-function setStatus(value: Project["status"] | "all") {
-  status.value = value;
+function setStatus(value: unknown) {
+  if (!value) return;
+  status.value = value as Project["status"] | "all";
   table.filter((row) => value === "all" || row.status === value);
   table.paginator.current = 1;
 }
@@ -74,19 +77,23 @@ function sortIcon(id: string) {
         class="min-w-48 flex-1"
         @update:model-value="setSearch"
       />
-      <div class="flex gap-2" role="group" aria-label="Filter by status">
-        <UiButton
-          v-for="option in ['all', 'active', 'planned', 'done'] as const"
+      <UiToggleGroup
+        :model-value="status"
+        type="single"
+        variant="outline"
+        size="sm"
+        aria-label="Filter by status"
+        @update:model-value="setStatus"
+      >
+        <UiToggleGroupItem
+          v-for="option in ['all', 'active', 'planned', 'done']"
           :key="option"
-          size="sm"
+          :value="option"
           class="capitalize"
-          :variant="status === option ? 'default' : 'outline'"
-          :aria-pressed="status === option"
-          @click="setStatus(option)"
         >
           {{ option }}
-        </UiButton>
-      </div>
+        </UiToggleGroupItem>
+      </UiToggleGroup>
     </div>
 
     <UiTable>
