@@ -68,6 +68,10 @@ interface Props {
   format?: PublicColorFormat;
   /** Opacity slider in the picker. Off, every color is opaque. */
   alpha?: boolean;
+  /** Colors to pick with one click in the picker, see UiColorPicker. */
+  presets?: string[];
+  /** The area and the sliders in the picker. Off, only the presets can be picked. */
+  spectrum?: boolean;
   /** Shown while there is no color. Defaults to the "Pick a color" text of the app locale. */
   placeholder?: string;
   disabled?: boolean;
@@ -90,6 +94,8 @@ const props = withDefaults(defineProps<Props>(), {
   modelValue: null,
   format: "hex",
   alpha: true,
+  presets: () => [],
+  spectrum: true,
   disabled: false,
   readonly: false,
   required: false,
@@ -197,6 +203,12 @@ function onSwatchClick() {
   if (!locked.value) open.value = !openBeforePress;
 }
 
+// With only presets a pick is the whole choice, like a day in UiDateInput's calendar
+function onPick(next: string) {
+  set(next);
+  if (!props.spectrum) open.value = false;
+}
+
 /* ---------------------------------------------------------------- clear */
 
 const canClear = computed(() => props.showClear && value.value !== null && !locked.value);
@@ -289,7 +301,9 @@ const canClear = computed(() => props.showClear && value.value !== null && !lock
         :model-value="value"
         :format="format"
         :alpha="alpha"
-        @update:model-value="set"
+        :presets="presets"
+        :spectrum="spectrum"
+        @update:model-value="onPick"
       />
     </PopoverContent>
   </Popover>
