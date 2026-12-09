@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, inject } from "vue";
-import { injectComboboxRootContext } from "reka-ui";
 import { tv, type ClassValue } from "tailwind-variants";
 import { motion } from "motion-v";
 import { useLocale } from "../../../composables/useLocale";
@@ -18,11 +17,10 @@ interface Props {
 const props = defineProps<Props>();
 
 const context = inject(COMBOBOX_CONTEXT)!;
-const { allItems } = injectComboboxRootContext();
 const { t } = useLocale();
 
-/** Only with nothing to show yet. Older results stay listed while new ones load, the input spins meanwhile. */
-const visible = computed(() => context.loading.value && allItems.value.size === 0);
+/** Takes the whole list while results load; the options hide meanwhile. */
+const visible = computed(() => context.loading.value);
 </script>
 
 <template>

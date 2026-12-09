@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { ComboboxGroupProps } from "reka-ui";
 import { ComboboxGroup, ComboboxLabel, useForwardProps } from "reka-ui";
-import { computed } from "vue";
+import { computed, inject } from "vue";
 import { tv, type ClassValue } from "tailwind-variants";
+import { COMBOBOX_CONTEXT } from "./context";
 
 const comboboxGroup = tv({
   base: "text-foreground not-first:mt-1",
@@ -23,10 +24,13 @@ const delegated = computed(() => {
   return rest;
 });
 const forwarded = useForwardProps(delegated);
+
+const context = inject(COMBOBOX_CONTEXT, null);
 </script>
 
 <template>
   <ComboboxGroup
+    v-if="!context?.loading.value"
     data-slot="combobox-group"
     v-bind="forwarded"
     :class="comboboxGroup({ class: props.class })"

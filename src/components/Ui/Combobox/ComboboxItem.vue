@@ -46,7 +46,9 @@ const isHighlighted = computed(
 </script>
 
 <template>
+  <!-- Results being replaced hide, the loading state takes the list -->
   <ComboboxItemPrimitive
+    v-if="!context?.loading.value"
     ref="itemRef"
     data-slot="combobox-item"
     :value="item.value"

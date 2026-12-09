@@ -123,16 +123,23 @@ watch([root.filterSearch, root.open], ([search, open], [previousSearch, wasOpen]
 });
 
 /**
- * New results replace the old ones without the list ever going empty (they stay while loading),
- * so reka-ui doesn't move the highlight. Once the highlighted item is gone, the first one takes it.
+ * The options hide while results load, so reka-ui loses the highlighted one. Once the new ones
+ * are in and the highlighted item is gone, the picked one takes it before any search (the same
+ * as reka-ui does on open), the first one otherwise.
  */
 watch(
   () => [...root.allItems.value.keys()],
   () => {
-    if (!root.open.value) return;
-    nextTick(() => {
-      if (!root.highlightedElement.value?.isConnected) listbox.highlightFirstItem();
-    });
+    if (!root.open.value || root.highlightedElement.value?.isConnected) return;
+    // A tick later than reka-ui, which highlights the first one once a list fills from empty
+    nextTick(() => nextTick(() => {
+      const list = document.getElementById(root.inputElement.value?.getAttribute("aria-controls") ?? "");
+      const picked = !context.search.value.trim()
+        ? list?.querySelector<HTMLElement>('[role="option"][data-state="checked"]')
+        : null;
+      if (picked) listbox.changeHighlight(picked);
+      else listbox.highlightFirstItem();
+    }));
   },
 );
 
@@ -189,13 +196,14 @@ function clear() {
 
     <ComboboxTrigger
       data-slot="combobox-trigger"
-      class="-mr-1 flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-lg text-theme outline-none hover:text-foreground disabled:cursor-not-allowed"
+      class="-mr-1 grid size-6 shrink-0 cursor-pointer place-items-center rounded-lg text-theme outline-none hover:text-foreground disabled:cursor-not-allowed"
     >
-      <AnimatePresence mode="wait" :initial="false">
+      <!-- Both in one cell, so the spinner and the chevron cross-fade without a gap -->
+      <AnimatePresence :initial="false">
         <motion.span
           v-if="context.loading.value"
           key="loading"
-          class="flex"
+          class="col-start-1 row-start-1 flex"
           :initial="{ opacity: 0, scale: 0.5 }"
           :animate="{ opacity: 1, scale: 1 }"
           :exit="{ opacity: 0, scale: 0.5 }"
@@ -207,7 +215,7 @@ function clear() {
         <motion.span
           v-else
           key="chevron"
-          class="flex"
+          class="col-start-1 row-start-1 flex"
           :initial="{ opacity: 0, scale: 0.5 }"
           :animate="{ opacity: 1, scale: 1, rotate: root.open.value ? 180 : 0 }"
           :exit="{ opacity: 0, scale: 0.5 }"
