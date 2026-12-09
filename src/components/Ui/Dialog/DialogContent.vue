@@ -6,8 +6,10 @@ import {
   DialogContent,
   DialogPortal,
   DialogOverlay,
+  injectDialogRootContext,
   useForwardPropsEmits,
 } from "reka-ui";
+import { reactiveOmit } from "@vueuse/core";
 import { tv, type ClassValue } from "tailwind-variants";
 import { AnimatePresence, motion } from "motion-v";
 import UiIcon from "../Icon/Icon.vue";
@@ -36,7 +38,12 @@ const props = withDefaults(defineProps<Props>(), {
   hideCloseButton: false,
 });
 const emit = defineEmits<DialogContentEmits>();
-const forwarded = useForwardPropsEmits(props, emit);
+const delegated = reactiveOmit(props, "class", "hideCloseButton", "forceMount", "asChild");
+const forwarded = useForwardPropsEmits(delegated, emit);
+
+// The open state decides what's rendered, not reka-ui's presence: AnimatePresence then owns the
+// exit, so a dialog closed while it still opens (or while the page changes) is always removed.
+const { open } = injectDialogRootContext();
 
 const { t } = useLocale();
 </script>
@@ -44,7 +51,7 @@ const { t } = useLocale();
 <template>
   <DialogPortal>
     <AnimatePresence>
-      <DialogOverlay :class="dialogOverlay()" as-child>
+      <DialogOverlay v-if="open" :class="dialogOverlay()" force-mount as-child>
         <motion.div
           :initial="{ opacity: 0 }"
           :animate="{ opacity: 1 }"
@@ -75,7 +82,9 @@ const { t } = useLocale();
 
     <AnimatePresence>
       <DialogContent
+        v-if="open"
         data-slot="dialog-content"
+        force-mount
         v-bind="forwarded"
         :class="dialogContent({ class: props.class })"
         as-child

@@ -4,8 +4,10 @@ import {
   AlertDialogContent,
   AlertDialogPortal,
   AlertDialogOverlay,
+  injectDialogRootContext,
   useForwardPropsEmits,
 } from "reka-ui";
+import { reactiveOmit } from "@vueuse/core";
 import { tv, type ClassValue } from "tailwind-variants";
 import { AnimatePresence, motion } from "motion-v";
 
@@ -29,13 +31,18 @@ interface Props extends AlertDialogContentProps {
 
 const props = defineProps<Props>();
 const emit = defineEmits<AlertDialogContentEmits>();
-const forwarded = useForwardPropsEmits(props, emit);
+const delegated = reactiveOmit(props, "class", "forceMount", "asChild");
+const forwarded = useForwardPropsEmits(delegated, emit);
+
+// The open state decides what's rendered, not reka-ui's presence: AnimatePresence then owns the
+// exit, so a dialog closed while it still opens (or while the page changes) is always removed.
+const { open } = injectDialogRootContext();
 </script>
 
 <template>
   <AlertDialogPortal>
     <AnimatePresence>
-      <AlertDialogOverlay :class="alertDialogOverlay()" as-child>
+      <AlertDialogOverlay v-if="open" :class="alertDialogOverlay()" force-mount as-child>
         <motion.div
           :initial="{ opacity: 0 }"
           :animate="{ opacity: 1 }"
@@ -65,6 +72,8 @@ const forwarded = useForwardPropsEmits(props, emit);
 
     <AnimatePresence>
       <AlertDialogContent
+        v-if="open"
+        force-mount
         data-slot="alert-dialog-content"
         v-bind="forwarded"
         :class="alertDialogContent({ class: props.class })"
