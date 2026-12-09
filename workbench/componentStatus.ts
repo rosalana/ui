@@ -46,6 +46,7 @@ export const DONE: string[] = [
   "PinInput",
   "Progress",
   "RadioGroup",
+  "Resizable",
   "Popover",
   "ScrollArea",
   "Select",
@@ -71,7 +72,6 @@ export const DONE: string[] = [
 
 export const UNTOUCHED: string[] = [
   "Combobox",
-  "Resizable",
 ];
 
 export const DEPRECATED: string[] = [
