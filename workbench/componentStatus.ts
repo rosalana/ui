@@ -60,6 +60,7 @@ export const DONE: string[] = [
   "Slider",
   "SmallAlert",
   "Sonner",
+  "Switch",
   "Table",
   "Tabs",
   "TimePicker",
@@ -74,7 +75,6 @@ export const DONE: string[] = [
 ];
 
 export const WITH_ISSUES: Record<string, string> = {
-  Switch: "On mobile devices a change of state animates twice for some reason.",
 };
 
 export const DEPRECATED: string[] = [
