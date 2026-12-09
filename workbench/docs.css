@@ -148,8 +148,7 @@ body {
   gap: 16px;
 }
 .document h1,
-.library-index h1,
-.not-found h1 {
+.library-index h1 {
   font-size: 38px;
   line-height: 1.2;
   letter-spacing: -1.2px;
@@ -655,13 +654,6 @@ body {
 .index-groups a:hover {
   color: var(--docs-accent);
 }
-.not-found {
-  padding: 70px;
-}
-.not-found p {
-  color: var(--docs-muted);
-  margin-bottom: 25px;
-}
 .skip-link {
   position: fixed;
   z-index: 100;
@@ -867,9 +859,6 @@ body {
   .api-table th,
   .api-table td {
     padding: 12px;
-  }
-  .not-found {
-    padding: 35px 21px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

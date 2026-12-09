@@ -30,6 +30,7 @@ import DocsNav, { type DocsNavSection } from "./components/DocsNav.vue";
 import DocPage from "./components/DocPage.vue";
 import HomePage from "./components/HomePage.vue";
 import LibraryIndex from "./components/LibraryIndex.vue";
+import NotFound from "./components/NotFound.vue";
 import "./docs.css";
 
 const { t } = useDocsLocale();
@@ -310,11 +311,11 @@ watch(
       <HomePage v-if="route === ''" />
       <LibraryIndex v-else-if="isIndex" :key="route" :section="activeSection" />
       <DocPage v-else-if="selected" :key="selected.id" :page="selected" />
-      <article v-else class="not-found">
-        <h1>{{ t("notFound") }}</h1>
-        <p>{{ t("notFoundText") }}</p>
-        <UiButton as="a" href="#/">{{ t("goHome") }}</UiButton>
-      </article>
+      <NotFound
+        v-else
+        :route="[route, anchor].filter(Boolean).join('/')"
+        @search="searchOpen = true"
+      />
     </main>
   </div>
 </template>

@@ -113,7 +113,9 @@ const en = {
   next: "Next page",
   notFound: "Page not found",
   notFoundText:
-    "This documentation page does not exist. Choose a page from the navigation.",
+    "This page doesn't exist or has moved. Search the docs or start from the overview.",
+  notFoundSearch: "Search the docs",
+  notFoundSuggest: "Maybe you were looking for",
   getStarted: "Get started",
   browse: "Explore components",
   catalog: "Browse the library",
@@ -263,7 +265,9 @@ const cs: Record<keyof typeof en, string> = {
   next: "Další stránka",
   notFound: "Stránka nenalezena",
   notFoundText:
-    "Tato stránka dokumentace neexistuje. Vyber jinou stránku v navigaci.",
+    "Tahle stránka neexistuje nebo se přesunula. Zkus vyhledávání, nebo začni na úvodu.",
+  notFoundSearch: "Hledat v dokumentaci",
+  notFoundSuggest: "Možná jsi hledal",
   getStarted: "Začít",
   browse: "Prozkoumat komponenty",
   catalog: "Procházet knihovnu",
