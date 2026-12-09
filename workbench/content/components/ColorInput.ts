@@ -9,7 +9,7 @@ export default {
     section(
       "model",
       "The model",
-      "The v-model is a CSS color string, or null while the field is empty. Any supported format (hex, rgb, hsl, oklch) is read on the way in and shown in format; a color the user picks or types is written in format, hex by default. alpha passes on to the picker: off, every color is opaque.",
+      "The v-model is a CSS color string, or null while the field is empty. Any supported format (hex, rgb, hsl, oklch) is read on the way in and shown in format; a color the user picks or types is written in format, hex by default. alpha, presets and spectrum pass on to the picker (see UiColorPicker); with :spectrum=\"false\" a pick from the presets also closes the popover.",
       `const color = ref<string | null>("#6366f1");
 // <UiColorInput v-model="color" format="oklch" />`,
     ),
@@ -32,6 +32,7 @@ export default {
       title: "Picking and clearing",
       description: ":manual=\"false\" picks only from the popover, :alpha=\"false\" keeps colors opaque and show-clear empties the field.",
     },
+    { file: "Presets", title: "Presets", description: "Label colors picked only from presets, and presets next to the full picker." },
     { file: "States", title: "Invalid and disabled", description: "The destructive variant for a missing required color, and a disabled field." },
   ],
 } satisfies ComponentArticle;

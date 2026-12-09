@@ -17,6 +17,13 @@ export default {
       "Set :alpha=\"false\" to drop the opacity slider when a color has to stay solid, a label or a brand color. Every picked color is then opaque.",
     ),
     section(
+      "presets",
+      "Presets",
+      "presets puts colors to pick with one click under the sliders. Write them as any CSS color or as a Tailwind color: blue means blue-500, blue-300 a given shade. They only make writing them easier: a picked preset goes to the model in format like any other color, so the app never sees the name. The preset of the current color is ringed. Set :spectrum=\"false\" to drop the area and the sliders and pick only from the presets.",
+      `const labels = ["slate", "red", "amber", "green", "blue", "#a855f7"];
+// <UiColorPicker v-model="color" :presets="labels" :spectrum="false" />`,
+    ),
+    section(
       "use",
       "In a field",
       "To edit a color in a form use UiColorInput: a field with a preview of the color and its value, which opens this picker in a popover.",
@@ -24,6 +31,8 @@ export default {
   ],
   examples: [
     { file: "Basic", title: "Basic", description: "A workspace accent picked by eye, with a live preview." },
+    { file: "Presets", title: "Presets", description: "Brand colors under the sliders, written as Tailwind names and hex." },
+    { file: "PresetsOnly", title: "Only presets", description: ":spectrum=\"false\" leaves only the presets, for a fixed set of label colors." },
     { file: "Opaque", title: "Opaque colors", description: ":alpha=\"false\" hides the opacity slider; format writes the color as rgb." },
   ],
 } satisfies ComponentArticle;
