@@ -201,6 +201,16 @@
   --animate-accordion-up: accordion-up 0.2s ease-out;
 }
 
+/*
+  An element on its way out (the exit animation of AnimatePresence, which marks it with
+  v-leave-active) is gone for the user: no clicks or hover may land on it or anything inside.
+  !important beats the inline pointer-events: auto reka-ui puts on menus and popovers.
+*/
+.v-leave-active,
+.v-leave-active * {
+  pointer-events: none !important;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
