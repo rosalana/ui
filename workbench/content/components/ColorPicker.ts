@@ -1,20 +1,29 @@
 import { section, type ComponentArticle } from "../schema";
 
 export default {
-  category: "Forms",
-  description: "Select and edit colors with palettes, sliders and a canvas.",
+  category: "Data display",
+  description: "Pick a color by eye on a saturation and brightness area with hue and opacity sliders.",
   guidance:
-    "Bind a string to v-model and choose its format with format. The popover holds a color canvas, sliders and a text input, so the user can pick by eye or type a value.",
+    "Bind a CSS color string to v-model and choose the emitted format with format. The picker is a panel without a popover; in a form field use UiColorInput, which opens it.",
   sections: [
     section(
-      "output-format",
-      "Output format",
-      "format (hex by default, or rgb, hsl, oklch) is the format of the string the picker emits. A value in any supported format is understood on the way in, but once the user changes the color the model is written in format. The text input accepts every format too, and falls back to the last valid color when it can't read what was typed.",
+      "model",
+      "The model",
+      "The model is a CSS color string in any supported format (hex, rgb, hsl, oklch) on the way in. Once the user picks a color it is written in format, hex by default. The area sets saturation and brightness, the sliders the hue and the opacity; a translucent color goes out with its alpha (#rrggbbaa, rgba(), hsla(), oklch(… / a)). The hue is kept inside the picker, so dragging to black, white or a gray and back doesn't lose it.",
+    ),
+    section(
+      "alpha",
+      "Opacity",
+      "Set :alpha=\"false\" to drop the opacity slider when a color has to stay solid, a label or a brand color. Every picked color is then opaque.",
+    ),
+    section(
+      "use",
+      "In a field",
+      "To edit a color in a form use UiColorInput: a field with a preview of the color and its value, which opens this picker in a popover.",
     ),
   ],
   examples: [
-    { file: "Basic", title: "Basic", description: "A workspace color with a live preview." },
-    { file: "Formats", title: "Formats", description: "hex, rgb, hsl and oklch." },
-    { file: "Options", title: "Palettes and input", description: "palette adds ready-made swatches, input hides the text field." },
+    { file: "Basic", title: "Basic", description: "A workspace accent picked by eye, with a live preview." },
+    { file: "Opaque", title: "Opaque colors", description: ":alpha=\"false\" hides the opacity slider; format writes the color as rgb." },
   ],
 } satisfies ComponentArticle;

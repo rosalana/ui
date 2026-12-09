@@ -1,21 +1,17 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { UiColorPicker, UiLabel } from "@rosalana/ui";
+import { UiColorPicker } from "@rosalana/ui";
 
-const color = ref("#6366f1");
+const accent = ref("#6366f1");
 </script>
 
 <template>
-  <div class="flex w-full max-w-xs flex-col gap-3">
-    <div class="flex flex-col gap-1.5">
-      <UiLabel>Workspace color</UiLabel>
-      <UiColorPicker v-model="color" />
-    </div>
-    <div
-      class="rounded-xl px-4 py-3 text-sm font-medium text-white transition-colors"
-      :style="{ backgroundColor: color }"
-    >
-      Design Studio
+  <div class="flex flex-col items-center gap-3">
+    <UiColorPicker v-model="accent" class="rounded-2xl border border-border bg-background shadow-[0_2px_8px_-3px,0_4px_20px_-4px] shadow-muted/40" />
+    <div class="flex items-center gap-2.5 whitespace-nowrap rounded-xl border border-border bg-background px-3 py-2 shadow-[0_2px_8px_-3px,0_4px_20px_-4px] shadow-muted/40">
+      <span class="size-5 shrink-0 rounded-md transition-colors" :style="{ backgroundColor: accent }" />
+      <span class="text-sm font-medium">Accent</span>
+      <code class="ml-2 font-mono text-xs text-theme">{{ accent }}</code>
     </div>
   </div>
 </template>

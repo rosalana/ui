@@ -28,6 +28,8 @@ export const DONE: string[] = [
   "Chip",
   "Collapsible",
   "CodeBlock",
+  "ColorInput",
+  "ColorPicker",
   "Combobox",
   "ContextMenu",
   "Command",
@@ -72,8 +74,6 @@ export const DONE: string[] = [
 ];
 
 export const WITH_ISSUES: Record<string, string> = {
-  ColorPicker:
-    "It needs a redesign, because it doesn't feel compact enough and doesn't display correctly on smaller screens.",
   Switch: "On mobile devices a change of state animates twice for some reason.",
 };
 
