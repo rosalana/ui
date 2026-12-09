@@ -44,7 +44,7 @@ const colorInput = tv({
 
 const colorInputSwatch = tv({
   base: [
-    "size-4.5 shrink-0 rounded-md outline-none",
+    "size-4.5 shrink-0 rounded-md outline-none border",
     "cursor-pointer transition-transform duration-150 active:scale-[0.85]",
     "disabled:pointer-events-none",
   ],
@@ -52,7 +52,6 @@ const colorInputSwatch = tv({
     // No color yet: the checkerboard of a see-through color, in the theme's colors
     empty: {
       true: [
-        "ring-1 ring-inset ring-border",
         "bg-[repeating-conic-gradient(var(--color-border)_0%_25%,var(--color-background)_0%_50%)] bg-size-[8px_8px]",
       ],
     },
