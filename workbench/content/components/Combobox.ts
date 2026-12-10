@@ -50,7 +50,7 @@ export default {
     {
       file: "RemoteSearch",
       title: "Server-side search",
-      description: "Debounced requests with the loading state, a custom option and an empty text.",
+      description: "Debounced requests with the loading state, a custom option and an empty text; the reviewer is searched only once a name is typed.",
     },
   ],
 } satisfies ComponentArticle;

@@ -22,8 +22,7 @@ const members = ref<Member[]>(everyone.filter((p) => p.id === memberId.value));
 type MemberItem = ComboboxItem & { email: string; initials: string };
 
 // The picked member is in the first results, so the name shows before any search ran.
-const items = computed<MemberItem[]>(() =>
-  members.value.map((member) => ({
+const toItem = (member: Member): MemberItem => ({
     value: member.id,
     label: member.name,
     email: member.email,
@@ -31,12 +30,14 @@ const items = computed<MemberItem[]>(() =>
       .split(" ")
       .map((part) => part[0])
       .join(""),
-  })),
-);
+});
 
-async function searchMembers(search: string, signal: AbortSignal) {
-  // Simulated request: waits a moment and honours the abort signal like fetch does.
-  members.value = await new Promise<Member[]>((resolve, reject) => {
+const items = computed(() => members.value.map(toItem));
+const reviewerItems = computed(() => reviewers.value.map(toItem));
+
+// Simulated request: waits a moment and honours the abort signal like fetch does.
+function request(search: string, signal: AbortSignal) {
+  return new Promise<Member[]>((resolve, reject) => {
     const timer = setTimeout(() => {
       const term = search.toLowerCase();
       resolve(everyone.filter((p) => p.name.toLowerCase().includes(term)).slice(0, 5));
@@ -47,32 +48,73 @@ async function searchMembers(search: string, signal: AbortSignal) {
     });
   });
 }
+
+async function searchMembers(search: string, signal: AbortSignal) {
+  members.value = await request(search, signal);
+}
+
+// The reviewer is only searched for once something is typed: nothing is asked before that,
+// so the list stays closed until there's a word to search for.
+const reviewerId = ref<number | undefined>();
+const reviewers = ref<Member[]>([]);
+
+async function searchReviewers(search: string, signal: AbortSignal) {
+  if (!search) return void (reviewers.value = []);
+  reviewers.value = await request(search, signal);
+}
 </script>
 
 <template>
-  <div class="flex w-full max-w-sm flex-col gap-1.5">
-    <UiLabel for="owner">Project owner</UiLabel>
-    <UiCombobox
-      id="owner"
-      v-model="memberId"
-      :items="items"
-      :search="searchMembers"
-      icon="lucide:user"
-      placeholder="Search members..."
-      clearable
-    >
-      <template #item="{ item }">
-        <span
-          class="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium"
-        >
-          {{ item.initials }}
-        </span>
-        <div class="flex min-w-0 flex-col">
-          <span class="truncate">{{ item.label }}</span>
-          <span class="truncate text-xs text-theme">{{ item.email }}</span>
-        </div>
-      </template>
-      <template #empty>No member goes by that name.</template>
-    </UiCombobox>
+  <div class="grid w-full max-w-2xl gap-4 sm:grid-cols-2">
+    <div class="flex flex-col gap-1.5">
+      <UiLabel for="owner">Project owner</UiLabel>
+      <UiCombobox
+        id="owner"
+        v-model="memberId"
+        :items="items"
+        :search="searchMembers"
+        icon="lucide:user"
+        placeholder="Search members..."
+        clearable
+      >
+        <template #item="{ item }">
+          <span
+            class="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium"
+          >
+            {{ item.initials }}
+          </span>
+          <div class="flex min-w-0 flex-col">
+            <span class="truncate">{{ item.label }}</span>
+            <span class="truncate text-xs text-theme">{{ item.email }}</span>
+          </div>
+        </template>
+        <template #empty>No member goes by that name.</template>
+      </UiCombobox>
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <UiLabel for="reviewer">Reviewer</UiLabel>
+      <UiCombobox
+        id="reviewer"
+        v-model="reviewerId"
+        :items="reviewerItems"
+        :search="searchReviewers"
+        icon="lucide:user"
+        placeholder="Type a name..."
+        clearable
+      >
+        <template #item="{ item }">
+          <span
+            class="flex size-7 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium"
+          >
+            {{ item.initials }}
+          </span>
+          <div class="flex min-w-0 flex-col">
+            <span class="truncate">{{ item.label }}</span>
+            <span class="truncate text-xs text-theme">{{ item.email }}</span>
+          </div>
+        </template>
+        <template #empty>No member goes by that name.</template>
+      </UiCombobox>
+    </div>
   </div>
 </template>
