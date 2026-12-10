@@ -68,6 +68,7 @@ export const DONE: string[] = [
   "ToggleGroup",
   "Tooltip",
   "Tag",
+  "TagInput",
   "Textarea",
   "Toc",
   "UploadFiles",
