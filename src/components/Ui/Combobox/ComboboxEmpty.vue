@@ -24,9 +24,10 @@ const { t } = useLocale();
 </script>
 
 <template>
-  <!-- Not while results load, "nothing found" would flash before them -->
+  <!-- Not while results load, "nothing found" would flash before them, and not before a word is
+       typed: options that only come with a search aren't missing yet -->
   <ComboboxEmpty
-    v-if="!context.loading.value"
+    v-if="!context.loading.value && context.search.value"
     data-slot="combobox-empty"
     v-bind="forwarded"
     :class="comboboxEmpty({ class: props.class })"

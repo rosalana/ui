@@ -7,9 +7,8 @@ import {
   injectComboboxRootContext,
   useForwardProps,
 } from "reka-ui";
-import { reactiveOmit } from "@vueuse/core";
-import { ref } from "vue";
-import { useResizeObserver } from "@vueuse/core";
+import { reactiveOmit, useMutationObserver, useResizeObserver } from "@vueuse/core";
+import { ref, watch } from "vue";
 import { tv, type ClassValue } from "tailwind-variants";
 import { AnimatePresence, motion } from "motion-v";
 
@@ -48,6 +47,16 @@ const height = ref<number | "auto">("auto");
 useResizeObserver(contentRef, ([entry]) => {
   height.value = entry.borderBoxSize[0]?.blockSize ?? entry.contentRect.height;
 });
+
+/*
+ * Nothing to show yet (options that only come with a search, the empty state waiting for a
+ * typed word): the list stays out of sight instead of an empty bubble, and comes in once it has
+ * anything. Parts that show nothing leave only comments, which don't count.
+ */
+const empty = ref(true);
+const checkEmpty = () => (empty.value = !contentRef.value?.children.length);
+watch(contentRef, checkEmpty);
+useMutationObserver(contentRef, checkEmpty, { childList: true });
 </script>
 
 <template>
@@ -61,9 +70,12 @@ useResizeObserver(contentRef, ([entry]) => {
         :class="comboboxContent({ class: props.class })"
         as-child
       >
+        <!-- Out of sight and out of the way while it has nothing to show -->
         <motion.div
+          :class="empty && 'pointer-events-none'"
+          :aria-hidden="empty || undefined"
           :initial="{ opacity: 0, y: 'var(--y-from, 0)', scale: 0.95 }"
-          :animate="{ opacity: 1, y: 0, scale: 1 }"
+          :animate="empty ? { opacity: 0, y: 'var(--y-from, 0)', scale: 0.95 } : { opacity: 1, y: 0, scale: 1 }"
           :exit="{ opacity: 0, y: 'var(--y-from, 0)', scale: 0.95 }"
           :transition="{ type: 'spring', stiffness: 400, damping: 25 }"
         >
