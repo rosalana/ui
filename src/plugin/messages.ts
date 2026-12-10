@@ -70,6 +70,11 @@ const en = {
   "colorPicker.alpha": "Opacity",
   "colorPicker.presets": "Presets",
 
+  "tagInput.placeholder": "Add a tag...",
+  "tagInput.remove": "Remove {value}",
+  "tagInput.empty": "No matches.",
+  "tagInput.loading": "Searching...",
+
   "colorInput.placeholder": "Pick a color",
   "colorInput.clear": "Clear",
   "colorInput.open": "Open color picker",
@@ -214,6 +219,11 @@ const cs: UiMessages = {
   "colorPicker.hue": "Odstín",
   "colorPicker.alpha": "Krytí",
   "colorPicker.presets": "Předvolby",
+
+  "tagInput.placeholder": "Přidat štítek...",
+  "tagInput.remove": "Odebrat {value}",
+  "tagInput.empty": "Nic neodpovídá.",
+  "tagInput.loading": "Hledám...",
 
   "colorInput.placeholder": "Vyberte barvu",
   "colorInput.clear": "Vymazat",

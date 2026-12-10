@@ -72,6 +72,16 @@ export { default as UiColorPicker } from "./Ui/ColorPicker/ColorPicker.vue";
 // ColorInput
 export { default as UiColorInput } from "./Ui/ColorInput/ColorInput.vue";
 
+// TagInput
+export { default as UiTagInput } from "./Ui/TagInput/TagInput.vue";
+export { default as UiTagInputItem } from "./Ui/TagInput/TagInputItem.vue";
+export { default as UiTagInputInput } from "./Ui/TagInput/TagInputInput.vue";
+export { default as UiTagInputContent } from "./Ui/TagInput/TagInputContent.vue";
+export { default as UiTagInputOption } from "./Ui/TagInput/TagInputOption.vue";
+export { default as UiTagInputEmpty } from "./Ui/TagInput/TagInputEmpty.vue";
+export { default as UiTagInputLoading } from "./Ui/TagInput/TagInputLoading.vue";
+export type { TagInputRejection } from "./Ui/TagInput/context";
+
 // Card
 export { default as UiCard } from "./Ui/Card/Card.vue";
 export { default as UiCardHeader } from "./Ui/Card/CardHeader.vue";
