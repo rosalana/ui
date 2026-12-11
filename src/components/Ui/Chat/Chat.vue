@@ -14,12 +14,13 @@ import ChatMessagePresence from "./ChatMessagePresence.vue";
 // newest message in view as messages come and go there, and keeps the view where it is as older
 // ones arrive above.
 const chatStyles = tv({
-  base: "relative flex flex-col-reverse overscroll-contain [overflow-anchor:none]",
+  base: "relative flex flex-col-reverse [overflow-anchor:none]",
   variants: {
     // Scrolls only when the messages don't fit. Messages moving to their place may stick out for a
-    // moment, which would flash a scrollbar.
+    // moment, which would flash a scrollbar. Scrolled to its end, the page stays; with nothing to
+    // scroll, the page scrolls as if the chat wasn't there.
     scrollable: {
-      true: "overflow-y-auto",
+      true: "overflow-y-auto overscroll-contain",
       false: "overflow-y-hidden",
     },
   },
