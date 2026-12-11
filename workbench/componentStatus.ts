@@ -24,6 +24,7 @@ export const DONE: string[] = [
   "Button",
   "Calendar",
   "Card",
+  "Chat",
   "Checkbox",
   "Chip",
   "Collapsible",
