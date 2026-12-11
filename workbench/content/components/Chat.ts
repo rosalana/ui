@@ -24,7 +24,7 @@ export default {
     {
       file: "Status",
       title: "Status",
-      description: "UiChatMessageStatus goes after the bubbles, on every message that has one; it shows only under the newest message of the chat, gone once someone else answers or types, and only once it's delivered, read or failed. While sending or sent it shows nothing. What's in it, like when it was read, follows the status in a normal weight.",
+      description: "UiChatStatus goes last in the chat, with the align of your messages: under the newest one, it shows while that's on its side, gone once someone else answers or types, and only once it's delivered, read or failed. What's in it, like when it was read, follows the status in a normal weight.",
     },
     {
       file: "Live",

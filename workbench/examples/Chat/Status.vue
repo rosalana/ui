@@ -7,7 +7,7 @@ import {
   UiChatMessage,
   UiChatMessageBubble,
   UiChatMessageBubbleContent,
-  UiChatMessageStatus,
+  UiChatStatus,
   UiLabel,
   UiSelect,
   UiSelectContent,
@@ -45,13 +45,11 @@ const readAt = "2026-12-11T09:42:00Z";
       </UiSelect>
     </div>
 
-    <UiChat>
+    <UiChat class="h-80">
       <UiChatMessage align="end">
         <UiChatMessageBubble>
           <UiChatMessageBubbleContent>The March invoice is ready for review.</UiChatMessageBubbleContent>
         </UiChatMessageBubble>
-        <!-- Older, so it doesn't show -->
-        <UiChatMessageStatus status="read" />
       </UiChatMessage>
 
       <UiChatMessage variant="secondary">
@@ -64,9 +62,6 @@ const readAt = "2026-12-11T09:42:00Z";
         <UiChatMessageBubble>
           <UiChatMessageBubbleContent>I've added the two seats from last week too.</UiChatMessageBubbleContent>
         </UiChatMessageBubble>
-        <UiChatMessageStatus :status="status">
-          <template v-if="status === 'read'">{{ date.format(readAt, { timeStyle: "short" }) }}</template>
-        </UiChatMessageStatus>
       </UiChatMessage>
 
       <UiChatMessage v-if="answered" variant="secondary">
@@ -74,6 +69,11 @@ const readAt = "2026-12-11T09:42:00Z";
           <UiChatMessageBubbleContent>Perfect, approving it now.</UiChatMessageBubbleContent>
         </UiChatMessageBubble>
       </UiChatMessage>
+
+      <!-- Where my newest message is; once the answer comes, it's gone -->
+      <UiChatStatus align="end" :status="status">
+        <template v-if="status === 'read'">{{ date.format(readAt, { timeStyle: "short" }) }}</template>
+      </UiChatStatus>
     </UiChat>
   </div>
 </template>

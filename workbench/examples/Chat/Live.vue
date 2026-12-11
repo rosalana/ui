@@ -3,11 +3,11 @@ import { computed, ref, watch } from "vue";
 import {
   UiButton,
   UiChat,
+  UiChatStatus,
   UiChatMessage,
   UiChatMessageAvatar,
   UiChatMessageBubble,
   UiChatMessageBubbleContent,
-  UiChatMessageStatus,
   UiCheckbox,
   UiInput,
   UiLabel,
@@ -44,11 +44,9 @@ const turns = computed(() =>
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** When the newest message of a turn was read, in the app's time zone. */
-function readAt(turn: { messages: Message[] }) {
-  const at = turn.messages.at(-1)?.readAt;
-  return at ? date.format(at, { timeStyle: "short" }) : "";
-}
+/** My newest message, and when it was read in the app's time zone. */
+const mine = computed(() => messages.value.filter((message) => message.mine).at(-1));
+const readAt = computed(() => (mine.value?.readAt ? date.format(mine.value.readAt, { timeStyle: "short" }) : ""));
 
 /** Stands in for the server telling where the message is. */
 function update(messageId: number, changes: Partial<Message>) {
@@ -110,11 +108,9 @@ async function send() {
         <UiChatMessageBubble v-for="message in turn.messages" :key="message.id" :typing="message.typing">
           <UiChatMessageBubbleContent>{{ message.text }}</UiChatMessageBubbleContent>
         </UiChatMessageBubble>
-        <!-- On every turn of mine, it shows under the newest one -->
-        <UiChatMessageStatus v-if="turn.mine" :status="turn.messages.at(-1)?.status ?? 'sent'">
-          {{ readAt(turn) }}
-        </UiChatMessageStatus>
       </UiChatMessage>
+      <!-- Where my newest message is; it shows while that's the newest in the chat -->
+      <UiChatStatus v-if="mine" align="end" :status="mine.status ?? 'sent'">{{ readAt }}</UiChatStatus>
     </UiChat>
     <form class="flex gap-2" @submit.prevent="send">
       <UiInput v-model="draft" placeholder="Write a message..." />
