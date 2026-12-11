@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, provide, ref, useTemplateRef } from "vue";
+import { computed, provide, ref, shallowReactive, useTemplateRef } from "vue";
 import { motion } from "motion-v";
 import { tv, type ClassValue } from "tailwind-variants";
 import { useInfiniteScroll, useMounted, useResizeObserver } from "@vueuse/core";
@@ -47,7 +47,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 defineSlots<{
-  /** The messages, with `UiChatBeginning` and `UiChatLoading` first. */
+  /** The messages, with `UiChatBeginning` and `UiChatLoading` first, and `UiChatSeparator` between them. */
   default?(): unknown;
 }>();
 
@@ -65,11 +65,23 @@ const content = useTemplateRef<HTMLElement>("content");
 // Bubbles that mount from now on are new, the ones the chat mounted with are history
 const ready = useMounted();
 
+// Which message is the newest, for what shows only under it, like its status
+const messages = shallowReactive(new Set<HTMLElement>());
+const lastMessage = computed(() =>
+  [...messages].reduce<HTMLElement | undefined>(
+    (last, message) =>
+      !last || last.compareDocumentPosition(message) & Node.DOCUMENT_POSITION_FOLLOWING ? message : last,
+    undefined,
+  ),
+);
+
 provide(CHAT_CONTEXT, {
   loading: computed(() => props.loading),
   oldestLoaded: computed(() => props.oldestLoaded),
   ready,
   content,
+  messages,
+  lastMessage,
 });
 
 const scrollable = ref(false);

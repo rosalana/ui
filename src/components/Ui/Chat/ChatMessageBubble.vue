@@ -3,7 +3,7 @@ import { computed, inject, onMounted, useTemplateRef } from "vue";
 import { animate, AnimatePresence, motion } from "motion-v";
 import { tv, type ClassValue } from "tailwind-variants";
 import { CHAT_MESSAGE_CONTEXT, CHAT_CONTEXT } from "./context";
-import { CHAT_POP, chatSurface } from "./styles";
+import { CHAT_POP } from "./styles";
 import ChatMessageBubbleTyping from "./ChatMessageBubbleTyping.vue";
 
 const chatMessageBubble = tv({
@@ -51,10 +51,13 @@ function isNewest(el: HTMLElement) {
 onMounted(() => {
   const el = enter.value;
   if (!el || !chat.ready.value) return;
-  // Hidden before the first frame paints, the animation takes it from there
-  el.style.opacity = "0";
-  if (isNewest(el)) animate(el, { opacity: [0, 1], scale: [0.6, 1], y: [8, 0] }, CHAT_POP);
-  else animate(el, { opacity: [0, 1] }, { duration: 0.3, ease: "easeOut" });
+  if (isNewest(el)) {
+    // Hidden before the first frame paints, the spring takes it from there frame by frame
+    el.style.opacity = "0";
+    animate(el, { opacity: [0, 1], scale: [0.6, 1], y: [8, 0] }, CHAT_POP);
+  }
+  // Played by the browser from the first frame on, it leaves nothing behind on the element
+  else el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
 });
 </script>
 

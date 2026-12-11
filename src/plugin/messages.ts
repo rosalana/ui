@@ -78,6 +78,9 @@ const en = {
   "chat.typing": "Typing...",
   "chat.reactions": "Reactions",
   "chat.loading": "Loading older messages",
+  "chat.status.delivered": "Delivered",
+  "chat.status.read": "Read",
+  "chat.status.failed": "Not delivered",
 
   "colorInput.placeholder": "Pick a color",
   "colorInput.clear": "Clear",
@@ -232,6 +235,9 @@ const cs: UiMessages = {
   "chat.typing": "Píše...",
   "chat.reactions": "Reakce",
   "chat.loading": "Načítám starší zprávy",
+  "chat.status.delivered": "Doručeno",
+  "chat.status.read": "Zobrazeno",
+  "chat.status.failed": "Nedoručeno",
 
   "colorInput.placeholder": "Vyberte barvu",
   "colorInput.clear": "Vymazat",

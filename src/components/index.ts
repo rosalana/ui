@@ -76,14 +76,16 @@ export { default as UiColorInput } from "./Ui/ColorInput/ColorInput.vue";
 export { default as UiChat } from "./Ui/Chat/Chat.vue";
 export { default as UiChatLoading } from "./Ui/Chat/ChatLoading.vue";
 export { default as UiChatBeginning } from "./Ui/Chat/ChatBeginning.vue";
+export { default as UiChatSeparator } from "./Ui/Chat/ChatSeparator.vue";
 export { default as UiChatMessage } from "./Ui/Chat/ChatMessage.vue";
 export { default as UiChatMessageAvatar } from "./Ui/Chat/ChatMessageAvatar.vue";
+export { default as UiChatMessageStatus } from "./Ui/Chat/ChatMessageStatus.vue";
 export { default as UiChatMessageBubble } from "./Ui/Chat/ChatMessageBubble.vue";
 export { default as UiChatMessageBubbleContent } from "./Ui/Chat/ChatMessageBubbleContent.vue";
 export { default as UiChatMessageBubbleReactions } from "./Ui/Chat/ChatMessageBubbleReactions.vue";
 export { default as UiChatMessageBubbleReaction } from "./Ui/Chat/ChatMessageBubbleReaction.vue";
 export { default as UiChatMessageBubbleReactionAvatar } from "./Ui/Chat/ChatMessageBubbleReactionAvatar.vue";
-export type { ChatMessageAlign, ChatMessageVariant } from "./Ui/Chat/context";
+export type { ChatMessageAlign, ChatMessageState, ChatMessageVariant } from "./Ui/Chat/context";
 
 // TagInput
 export { default as UiTagInput } from "./Ui/TagInput/TagInput.vue";
