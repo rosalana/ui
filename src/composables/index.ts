@@ -10,6 +10,7 @@ export * from "./useActiveRoute";
 export * from "./useTheme";
 export * from "./useFetch";
 export * from "./useDetectLightness";
+export * from "./useColorBehind";
 export * from "./useAuth";
 export * from "./useShortcuts";
 export * from "./useColorConverter";
