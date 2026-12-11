@@ -7,16 +7,27 @@ import {
   UiChatMessageAvatar,
   UiChatMessageBubble,
   UiChatMessageBubbleContent,
+  UiChatMessageStatus,
   UiCheckbox,
   UiInput,
   UiLabel,
+  useDate,
+  type ChatMessageState,
 } from "@rosalana/ui";
 
-type Message = { id: number; mine: boolean; text: string; typing?: boolean };
+type Message = {
+  id: number;
+  mine: boolean;
+  text: string;
+  typing?: boolean;
+  status?: ChatMessageState;
+  readAt?: string;
+};
 
 let id = 0;
 const messages = ref<Message[]>([{ id: ++id, mine: false, text: "Did the invoice for December go out?" }]);
 const draft = ref("");
+const date = useDate();
 const typing = ref(false);
 
 /** Messages in a row from one sender make one turn. Someone typing stays under the newest message. */
@@ -32,6 +43,17 @@ const turns = computed(() =>
 );
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** When the newest message of a turn was read, in the app's time zone. */
+function readAt(turn: { messages: Message[] }) {
+  const at = turn.messages.at(-1)?.readAt;
+  return at ? date.format(at, { timeStyle: "short" }) : "";
+}
+
+/** Stands in for the server telling where the message is. */
+function update(messageId: number, changes: Partial<Message>) {
+  messages.value = messages.value.map((message) => (message.id === messageId ? { ...message, ...changes } : message));
+}
 
 // Petr starts typing, his message is there as dots until it arrives; he stops without a word, it goes
 watch(typing, (on) => {
@@ -54,10 +76,15 @@ async function send() {
   const text = draft.value.trim();
   if (!text) return;
   draft.value = "";
-  messages.value.push({ id: ++id, mine: true, text });
+  const message = { id: ++id, mine: true, text, status: "sending" as ChatMessageState };
+  messages.value.push(message);
+  await wait(400);
+  update(message.id, { status: "delivered" });
+  await wait(800);
+  update(message.id, { status: "read", readAt: new Date().toISOString() });
 
   if (!typing.value) {
-    await wait(600);
+    await wait(1200);
     typing.value = true;
   }
   await wait(1800);
@@ -83,6 +110,10 @@ async function send() {
         <UiChatMessageBubble v-for="message in turn.messages" :key="message.id" :typing="message.typing">
           <UiChatMessageBubbleContent>{{ message.text }}</UiChatMessageBubbleContent>
         </UiChatMessageBubble>
+        <!-- On every turn of mine, it shows under the newest one -->
+        <UiChatMessageStatus v-if="turn.mine" :status="turn.messages.at(-1)?.status ?? 'sent'">
+          {{ readAt(turn) }}
+        </UiChatMessageStatus>
       </UiChatMessage>
     </UiChat>
     <form class="flex gap-2" @submit.prevent="send">

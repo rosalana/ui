@@ -22,6 +22,11 @@ export default {
       description: "UiChatMessageAvatar is optional: written in, it sits by the last bubble of the turn; left out, the bubbles take its place.",
     },
     {
+      file: "Status",
+      title: "Status",
+      description: "UiChatMessageStatus goes after the bubbles, on every message that has one; it shows only under the newest message of the chat, gone once someone else answers or types, and only once it's delivered, read or failed. While sending or sent it shows nothing. What's in it, like when it was read, follows the status in a normal weight.",
+    },
+    {
       file: "Live",
       title: "Sending and typing",
       description: "New messages pop in and the chat follows them; typing shows the dots until the answer springs in, or they go away when the typing stops.",
@@ -29,7 +34,7 @@ export default {
     {
       file: "History",
       title: "Older messages",
-      description: "Close to the top, the chat asks for older messages with top, again while it's still close, until oldest-loaded says the first message of the conversation is there; then UiChatBeginning shows above it. UiChatLoading shows above the oldest message while loading is on and the view stays in place.",
+      description: "Close to the top, the chat asks for older messages with top, again while it's still close, until oldest-loaded says the first message of the conversation is there; then UiChatBeginning shows above it. UiChatLoading shows above the oldest message while loading is on and the view stays in place. UiChatSeparator before every turn shows the time only after a pause of interval hours or more.",
     },
   ],
 } satisfies ComponentArticle;
