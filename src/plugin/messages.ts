@@ -75,6 +75,10 @@ const en = {
   "tagInput.empty": "No matches.",
   "tagInput.loading": "Searching...",
 
+  "chat.typing": "Typing...",
+  "chat.reactions": "Reactions",
+  "chat.loading": "Loading older messages",
+
   "colorInput.placeholder": "Pick a color",
   "colorInput.clear": "Clear",
   "colorInput.open": "Open color picker",
@@ -224,6 +228,10 @@ const cs: UiMessages = {
   "tagInput.remove": "Odebrat {value}",
   "tagInput.empty": "Nic neodpovídá.",
   "tagInput.loading": "Hledám...",
+
+  "chat.typing": "Píše...",
+  "chat.reactions": "Reakce",
+  "chat.loading": "Načítám starší zprávy",
 
   "colorInput.placeholder": "Vyberte barvu",
   "colorInput.clear": "Vymazat",
