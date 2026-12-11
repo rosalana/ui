@@ -50,7 +50,7 @@ export function useBreadcrumbs(
 }
 
 /** The levels last set under the name, undefined when nothing set them. */
-export function useRegisteredBreadcrumbs(
+export function registeredBreadcrumbs(
   name: MaybeRefOrGetter<string | undefined>,
 ): ComputedRef<Crumb[] | undefined> {
   const entries = registry();

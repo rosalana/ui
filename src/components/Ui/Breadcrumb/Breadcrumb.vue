@@ -6,7 +6,7 @@ import { computed, useSlots } from "vue";
 import { Link } from "@inertiajs/vue3";
 import { useLocale } from "../../../composables/useLocale";
 import type { Crumb } from "./types";
-import { useRegisteredBreadcrumbs } from "./useBreadcrumbs";
+import { registeredBreadcrumbs } from "./context";
 import BreadcrumbList from "./BreadcrumbList.vue";
 import BreadcrumbItem from "./BreadcrumbItem.vue";
 import BreadcrumbLink from "./BreadcrumbLink.vue";
@@ -45,7 +45,7 @@ const { t } = useLocale();
 type Level = { item: Crumb; index: number };
 type Part = { level: Level } | { hidden: Level[] };
 
-const registered = useRegisteredBreadcrumbs(() => props.name);
+const registered = registeredBreadcrumbs(() => props.name);
 
 const items = computed(() => registered.value ?? props.items ?? []);
 const levels = computed<Level[]>(() => items.value.map((item, index) => ({ item, index })));
