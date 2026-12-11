@@ -2,15 +2,13 @@ import { cloneVNode, Comment, Fragment, type ComputedRef, type InjectionKey, typ
 
 export type ChatMessageAlign = "start" | "end";
 export type ChatMessageVariant = "default" | "secondary" | "outline" | "destructive";
-/** Where a message is on its way to the others. `UiChatMessageStatus` shows `delivered`, `read` and `failed`. */
+/** Where a message is on its way to the others. `UiChatStatus` shows `delivered`, `read` and `failed`. */
 export type ChatMessageState = "sending" | "sent" | "delivered" | "read" | "failed";
 
 export interface ChatMessageContext {
   /** The side of the conversation the message sits on. */
   align: ComputedRef<ChatMessageAlign>;
   variant: ComputedRef<ChatMessageVariant>;
-  /** It's the newest message in the chat, nothing came after it, not even someone typing. */
-  last: ComputedRef<boolean>;
 }
 
 export interface ChatContext {
@@ -24,7 +22,7 @@ export interface ChatContext {
   content: Ref<HTMLElement | null>;
   /** Every message in the chat. */
   messages: Set<HTMLElement>;
-  /** The newest message, the last in the chat. */
+  /** The newest message, the last in the chat, `UiChatStatus` follows its side. */
   lastMessage: ComputedRef<HTMLElement | undefined>;
 }
 

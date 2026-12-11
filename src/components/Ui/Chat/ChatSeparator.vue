@@ -38,8 +38,8 @@ const text = computed(() => props.text ?? date.format(props.to, { dateStyle: "me
 </script>
 
 <template>
-  <!-- Put it before a message. Without a long enough pause it takes no room in the chat, not even its gap -->
   <div data-slot="chat-separator-frame" class="empty:hidden">
+    <!-- Put it before a message. Without a long enough pause it takes no room in the chat, not even its gap -->
     <AnimatePresence>
       <motion.div
         v-if="visible"

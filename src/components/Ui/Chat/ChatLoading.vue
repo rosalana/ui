@@ -35,9 +35,9 @@ watch(visible, async (shown) => {
 </script>
 
 <template>
-  <!-- Put it first in the chat, above the oldest message, where the older ones arrive. Empty, it
-       takes no room in the chat, not even its gap -->
   <div data-slot="chat-loading-frame" class="empty:hidden">
+    <!-- Put it first in the chat, above the oldest message, where the older ones arrive. Empty, it
+         takes no room in the chat, not even its gap -->
     <AnimatePresence>
       <motion.div
         v-if="visible"

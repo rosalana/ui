@@ -19,11 +19,11 @@ defineSlots<{
   default?(): unknown;
 }>();
 
+// The reactions are read in its own render, so the pill follows every one added or taken away
 const isReaction = (node: { type: unknown }) => node.type === ChatMessageBubbleReaction;
 </script>
 
 <template>
-  <!-- The reactions are read here, in its own render, so the pill follows every one added or taken away -->
   <ChatMessageBubbleReactionsPill
     :reactions="slotNodes($slots.default?.()).filter(isReaction)"
     :max="props.max"

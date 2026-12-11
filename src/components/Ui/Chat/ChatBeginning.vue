@@ -17,9 +17,9 @@ const chat = inject(CHAT_CONTEXT)!;
 </script>
 
 <template>
-  <!-- Put it first in the chat: the start of the conversation, once there's nothing older to load.
-       Empty, it takes no room in the chat, not even its gap -->
   <div data-slot="chat-beginning" :class="chatBeginning({ class: props.class })">
+    <!-- Put it first in the chat: the start of the conversation, once there's nothing older to load.
+         Empty, it takes no room in the chat, not even its gap -->
     <slot v-if="chat.oldestLoaded.value" />
   </div>
 </template>

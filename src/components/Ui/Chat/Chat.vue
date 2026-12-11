@@ -47,7 +47,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 defineSlots<{
-  /** The messages, with `UiChatBeginning` and `UiChatLoading` first, and `UiChatSeparator` between them. */
+  /** The messages, with `UiChatBeginning` and `UiChatLoading` first, `UiChatSeparator` between them and `UiChatStatus` last. */
   default?(): unknown;
 }>();
 
@@ -65,7 +65,7 @@ const content = useTemplateRef<HTMLElement>("content");
 // Bubbles that mount from now on are new, the ones the chat mounted with are history
 const ready = useMounted();
 
-// Which message is the newest, for what shows only under it, like its status
+// Which message is the newest, for what follows it, like the status
 const messages = shallowReactive(new Set<HTMLElement>());
 const lastMessage = computed(() =>
   [...messages].reduce<HTMLElement | undefined>(

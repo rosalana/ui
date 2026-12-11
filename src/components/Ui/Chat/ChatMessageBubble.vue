@@ -47,7 +47,7 @@ function isNewest(el: HTMLElement) {
   return messages?.[messages.length - 1]?.contains(el) ?? false;
 }
 
-// On a layer of its own, apart from the exit of the bubble
+// On a layer of its own, apart from the exit of the bubble, which plays it the other way round
 onMounted(() => {
   const el = enter.value;
   if (!el || !chat.ready.value) return;
@@ -66,7 +66,7 @@ onMounted(() => {
     layout="position"
     data-slot="chat-message-bubble"
     :class="chatMessageBubble({ align: message.align.value, class: props.class })"
-    :exit="{ opacity: 0, scale: 0.6 }"
+    :exit="{ opacity: 0, scale: 0.6, y: 8 }"
     :transition="CHAT_POP"
   >
     <div ref="enter" :class="['flex max-w-full flex-col', origin, message.align.value === 'end' ? 'items-end' : 'items-start']">

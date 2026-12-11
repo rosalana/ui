@@ -36,7 +36,6 @@ const origin = computed(() => (message.align.value === "end" ? "origin-bottom-ri
 </script>
 
 <template>
-  <!-- In place of the content while the sender writes it -->
   <motion.div
     role="status"
     data-slot="chat-message-bubble-typing"
@@ -46,6 +45,7 @@ const origin = computed(() => (message.align.value === "end" ? "origin-bottom-ri
     :exit="{ opacity: 0, scale: 0.6 }"
     :transition="CHAT_POP"
   >
+    <!-- In place of the content while the sender writes it -->
     <motion.span
       v-for="(y, dot) in dots"
       :key="dot"

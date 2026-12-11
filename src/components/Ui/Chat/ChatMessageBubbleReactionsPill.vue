@@ -85,11 +85,11 @@ const contents = computed(() => [...shown.value, hidden.value, props.reactions.l
 
 const label = computed(() => `${t("chat.reactions")}: ${values.value.join(" ")}`);
 
+// Reactions already there show as they are, new ones pop in
 const POP = { type: "spring", stiffness: 500, damping: 28 } as const;
 </script>
 
 <template>
-  <!-- Reactions already there show as they are, new ones pop in -->
   <AnimatePresence :initial="false">
     <motion.div
       v-if="reactions.length"

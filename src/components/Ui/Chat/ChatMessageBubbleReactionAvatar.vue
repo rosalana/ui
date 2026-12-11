@@ -21,8 +21,8 @@ const props = defineProps<Props>();
 </script>
 
 <template>
-  <!-- Inside a UiChatMessageBubbleReaction, shown in place of the count while it's the only one -->
   <UiAvatar data-slot="chat-message-bubble-reaction-avatar" :class="chatMessageBubbleReactionAvatar({ class: props.class })">
+    <!-- Inside a UiChatMessageBubbleReaction, shown in place of the count while it's the only one -->
     <UiAvatarImage v-if="src" :src="src" :alt="name ?? ''" />
     <UiAvatarLoading v-if="src" />
     <UiAvatarFallback :name="name" />
