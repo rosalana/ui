@@ -40,6 +40,7 @@ export const DONE: string[] = [
   "Draggable",
   "DropdownMenu",
   "DropFile",
+  "DurationInput",
   "FrameSelection",
   "HoverCard",
   "Icon",
