@@ -25,8 +25,8 @@ const guests = ref(2);
     </div>
     <div class="flex flex-col gap-1.5">
       <UiLabel for="guests">Custom controls</UiLabel>
-      <!-- animated off keeps the digits plain, the icons of the buttons are props -->
-      <UiNumberField v-model="guests" :min="0" :max="10" :animated="false">
+      <!-- The icons of the buttons are props -->
+      <UiNumberField v-model="guests" :min="0" :max="10">
         <UiNumberFieldDecrement icon="lucide:user-minus" />
         <UiNumberFieldInput id="guests" />
         <UiNumberFieldIncrement icon="lucide:user-plus" />

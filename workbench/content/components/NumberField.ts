@@ -15,11 +15,16 @@ export default {
     section(
       "parts",
       "Custom controls",
-      "The default layout is a decrement button, the input and an increment button. Put UiNumberFieldDecrement, UiNumberFieldInput and UiNumberFieldIncrement inside the field to change their order or icons. The digits roll on every change; animated=false turns that off.",
+      "The default layout is a decrement button, the input and an increment button. Put UiNumberFieldDecrement, UiNumberFieldInput and UiNumberFieldIncrement inside the field to change their order or icons.",
     ),
   ],
   examples: [
     { file: "Basic", title: "Basic", description: "min and max keep the value in range." },
+    {
+      file: "Steps",
+      title: "Steps",
+      description: "step as a function doubles and halves the number, editable=false leaves out typing.",
+    },
     { file: "Formatting", title: "Currency, percent and units" },
     {
       file: "Variants",
