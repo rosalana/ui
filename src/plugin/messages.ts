@@ -93,6 +93,15 @@ const en = {
   "confirm.cancel": "Cancel",
   "confirm.confirm": "Confirm",
 
+  "draggable.handle": "Drag to reorder",
+  "draggable.item": "Draggable item",
+  /** Read by screen readers while an item is moved with the keyboard. */
+  "draggable.lifted":
+    "Picked up, position {position} of {total}. Move with the arrow keys, drop with Space, cancel with Escape.",
+  "draggable.moved": "Position {position} of {total}.",
+  "draggable.dropped": "Dropped at position {position} of {total}.",
+  "draggable.canceled": "Canceled, back at position {position} of {total}.",
+
   "dropFile.title": "Click to upload or drag & drop files.",
   "dropFile.subtext": "All file types accepted",
 
@@ -249,6 +258,14 @@ const cs: UiMessages = {
   "confirm.verifyPlaceholder": "Pro potvrzení napište...",
   "confirm.cancel": "Zrušit",
   "confirm.confirm": "Potvrdit",
+
+  "draggable.handle": "Přetažením změníte pořadí",
+  "draggable.item": "Přetahovatelná položka",
+  "draggable.lifted":
+    "Zvednuto, pozice {position} z {total}. Přesouvejte šipkami, položte mezerníkem, zrušte klávesou Escape.",
+  "draggable.moved": "Pozice {position} z {total}.",
+  "draggable.dropped": "Položeno na pozici {position} z {total}.",
+  "draggable.canceled": "Zrušeno, zpět na pozici {position} z {total}.",
 
   "dropFile.title": "Klikněte pro nahrání nebo přetáhněte soubory.",
   "dropFile.subtext": "Jsou povoleny všechny typy souborů",

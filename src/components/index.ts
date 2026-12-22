@@ -172,6 +172,12 @@ export { default as UiDialogTitle } from "./Ui/Dialog/DialogTitle.vue";
 export { default as UiDialogDescription } from "./Ui/Dialog/DialogDescription.vue";
 export { default as UiDialogClose } from "./Ui/Dialog/DialogClose.vue";
 
+// Draggable
+export { default as UiDraggable } from "./Ui/Draggable/Draggable.vue";
+export { default as UiDraggableItem } from "./Ui/Draggable/DraggableItem.vue";
+export { default as UiDraggableHandle } from "./Ui/Draggable/DraggableHandle.vue";
+export type { DraggableChange, DraggableProps } from "./Ui/Draggable/types";
+
 // DropdownMenu
 export { default as UiDropdownMenu } from "./Ui/DropdownMenu/DropdownMenu.vue";
 export { default as UiDropdownMenuTrigger } from "./Ui/DropdownMenu/DropdownMenuTrigger.vue";
