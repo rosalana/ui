@@ -167,7 +167,7 @@ reka-ui (headless, accessible)
 | **Feedback** | Alert, Badge, Chip, Progress, Skeleton |
 | **Overlay** | Dialog, Popover, Tooltip, Sheet, DropdownMenu, HoverCard, AlertDialog, ContextMenu |
 | **Navigation** | Tabs, Accordion, Breadcrumb, Pagination, NavigationMenu, Menubar, Toc (list or floating island) |
-| **Layout** | Card, AspectRatio, Collapsible, ScrollArea, Separator, Resizable |
+| **Layout** | Card, AspectRatio, Collapsible, ScrollArea, Separator, Resizable, Draggable (sortable lists, boards and grids) |
 | **Data** | Avatar, Table, Command (combobox/command palette), Calendar, RangeCalendar, CodeBlock (highlighted code, groups with a preview) |
 | **Utility** | Button, Icon, Toggle, ToggleGroup |
 

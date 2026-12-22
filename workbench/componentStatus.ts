@@ -37,6 +37,7 @@ export const DONE: string[] = [
   "DateInput",
   "Dialog",
   "Dock",
+  "Draggable",
   "DropdownMenu",
   "DropFile",
   "FrameSelection",
