@@ -66,3 +66,20 @@ function svgToIcon(svg: string): IconifyIcon {
 
   return { body: drawing ? `<g ${drawing}>${inner}</g>` : inner, left, top, width, height };
 }
+
+/**
+ * Defines the `iconify-icon` element UiIcon renders, with the app's collections already in it.
+ *
+ * The order matters. The element upgrades the icons of a server rendered page the moment it is
+ * defined and asks the Iconify API for every one it doesn't know. Defined on import, it did so
+ * before the app registered its own icons, and those stayed empty. So it is only loaded here, and
+ * takes the collections from `IconifyPreload` before it is defined.
+ */
+export function loadIcons(collections: IconifyJSON[] = []): void {
+  if (typeof window === "undefined") return;
+
+  (window as { IconifyPreload?: IconifyJSON[] }).IconifyPreload = collections;
+
+  // Already defined for another app on the page or after a hot reload, it reads the preload only once.
+  void import("iconify-icon").then(({ addCollection }) => collections.forEach((collection) => addCollection(collection)));
+}

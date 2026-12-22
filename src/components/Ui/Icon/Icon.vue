@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import "iconify-icon"
 import type { HTMLAttributes } from "vue"
 import { computed } from "vue"
 
@@ -16,7 +15,8 @@ const icon = computed(() => (props.name.includes(":") ? props.name : props.name.
 
 <template>
   <!--
-    The iconify-icon web component draws the SVG into its shadow root on the client. The server
+    The iconify-icon web component, defined by the plugin once the app's own icons are registered
+    (see loadIcons), draws the SVG into its shadow root on the client. The server
     renders only the element, which hydrates the same whether the icon data is known or not.
     The SVG fills the element, which is 1em by default (see tailwind.css), so any size class or
     a component styling its icons through [data-slot=icon] sizes it.
