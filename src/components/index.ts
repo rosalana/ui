@@ -62,6 +62,9 @@ export { default as UiRangeCalendar } from "./Ui/Calendar/RangeCalendar.vue";
 // TimePicker
 export { default as UiTimePicker } from "./Ui/TimePicker/TimePicker.vue";
 
+// DurationInput
+export { default as UiDurationInput } from "./Ui/DurationInput/DurationInput.vue";
+
 // DateInput
 export { default as UiDateInput } from "./Ui/DateInput/DateInput.vue";
 export type { DateInputRange } from "./Ui/DateInput/value";

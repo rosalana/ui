@@ -65,6 +65,10 @@ const en = {
   "dateInput.openCalendar": "Open calendar",
   "dateInput.openTimePicker": "Open time picker",
 
+  "durationInput.days": "Days",
+  "durationInput.increase": "Increase",
+  "durationInput.decrease": "Decrease",
+
   "colorPicker.area": "Saturation and brightness",
   "colorPicker.hue": "Hue",
   "colorPicker.alpha": "Opacity",
@@ -230,6 +234,10 @@ const cs: UiMessages = {
   "dateInput.clear": "Vymazat",
   "dateInput.openCalendar": "Otevřít kalendář",
   "dateInput.openTimePicker": "Otevřít výběr času",
+
+  "durationInput.days": "Dny",
+  "durationInput.increase": "Zvýšit",
+  "durationInput.decrease": "Snížit",
 
   "colorPicker.area": "Sytost a jas",
   "colorPicker.hue": "Odstín",
