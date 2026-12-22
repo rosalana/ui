@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import type { ToggleEmits, ToggleProps } from "reka-ui";
-import { Toggle, useForwardPropsEmits } from "reka-ui";
+import { reactiveOmit } from "@vueuse/core";
+import { Primitive, Toggle, useForwardPropsEmits } from "reka-ui";
 import { tv, type VariantProps, type ClassValue } from "tailwind-variants";
+
+import Tooltip from "../Tooltip/Tooltip.vue";
+import TooltipContent, { type TooltipContentVariants } from "../Tooltip/TooltipContent.vue";
+import TooltipTrigger from "../Tooltip/TooltipTrigger.vue";
+
+// The root is the tooltip, attributes like aria-label go to the toggle itself
+defineOptions({ inheritAttrs: false });
 
 const toggle = tv({
   base: [
@@ -74,6 +82,9 @@ interface Props extends ToggleProps {
   variant?: ToggleVariants["variant"];
   size?: ToggleVariants["size"];
   class?: ClassValue;
+  /** A short hint shown on hover and focus. */
+  tooltip?: string | null;
+  tooltipVariant?: TooltipContentVariants["variant"];
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -82,15 +93,30 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const emit = defineEmits<ToggleEmits>();
-const forwarded = useForwardPropsEmits(props, emit);
+const forwarded = useForwardPropsEmits(
+  reactiveOmit(props, "asChild", "tooltip", "tooltipVariant"),
+  emit,
+);
 </script>
 
 <template>
-  <Toggle
-    data-slot="toggle"
-    v-bind="forwarded"
-    :class="[toggle({ variant, size, class: props.class })]"
-  >
-    <slot />
-  </Toggle>
+  <Tooltip :disabled="!tooltip">
+    <!-- The trigger sets a data-state of its own, the button keeps the one of the toggle -->
+    <Toggle
+      v-slot="{ state }"
+      data-slot="toggle"
+      v-bind="{ ...forwarded, ...$attrs }"
+      as-child
+      :class="[toggle({ variant, size, class: props.class })]"
+    >
+      <TooltipTrigger as-child>
+        <Primitive :as="as ?? 'button'" :as-child="asChild" :data-state="state">
+          <slot />
+        </Primitive>
+      </TooltipTrigger>
+    </Toggle>
+    <TooltipContent v-if="tooltip" :variant="tooltipVariant ?? 'default'" class="max-w-72">
+      {{ tooltip }}
+    </TooltipContent>
+  </Tooltip>
 </template>

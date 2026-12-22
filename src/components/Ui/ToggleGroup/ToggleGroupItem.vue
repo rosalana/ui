@@ -1,8 +1,16 @@
 <script setup lang="ts">
 import type { ToggleGroupItemProps } from "reka-ui";
-import { ToggleGroupItem, useForwardProps } from "reka-ui";
+import { reactiveOmit } from "@vueuse/core";
+import { Primitive, ToggleGroupItem, useForwardProps } from "reka-ui";
 import { tv, type VariantProps , type ClassValue } from "tailwind-variants";
 import { inject, ref, type Ref } from "vue";
+
+import Tooltip from "../Tooltip/Tooltip.vue";
+import TooltipContent, { type TooltipContentVariants } from "../Tooltip/TooltipContent.vue";
+import TooltipTrigger from "../Tooltip/TooltipTrigger.vue";
+
+// The root is the tooltip, attributes like aria-label go to the toggle itself
+defineOptions({ inheritAttrs: false });
 
 const toggleGroupItem = tv({
   base: [
@@ -143,10 +151,13 @@ interface Props extends ToggleGroupItemProps {
   variant?: ToggleGroupItemVariants["variant"];
   size?: ToggleGroupItemVariants["size"];
   class?: ClassValue;
+  /** A short hint shown on hover and focus. */
+  tooltip?: string | null;
+  tooltipVariant?: TooltipContentVariants["variant"];
 }
 
 const props = defineProps<Props>();
-const forwarded = useForwardProps(props);
+const forwarded = useForwardProps(reactiveOmit(props, "asChild", "tooltip", "tooltipVariant"));
 
 const variant = inject<ToggleGroupItemVariants["variant"]>(
   "toggleGroupVariant",
@@ -164,19 +175,31 @@ const orientation = inject<Ref<"horizontal" | "vertical" | undefined>>(
 </script>
 
 <template>
-  <ToggleGroupItem
-    data-slot="toggle-group-item"
-    v-bind="forwarded"
-    :class="[
-      toggleGroupItem({
-        variant,
-        size,
-        joined,
-        orientation: orientation ?? 'horizontal',
-        class: props.class,
-      }),
-    ]"
-  >
-    <slot />
-  </ToggleGroupItem>
+  <Tooltip :disabled="!tooltip">
+    <!-- The trigger sets a data-state of its own, the button keeps the one of the toggle -->
+    <ToggleGroupItem
+      v-slot="{ state }"
+      data-slot="toggle-group-item"
+      v-bind="{ ...forwarded, ...$attrs }"
+      as-child
+      :class="[
+        toggleGroupItem({
+          variant,
+          size,
+          joined,
+          orientation: orientation ?? 'horizontal',
+          class: props.class,
+        }),
+      ]"
+    >
+      <TooltipTrigger as-child>
+        <Primitive :as="as ?? 'button'" :as-child="asChild" :data-state="state">
+          <slot />
+        </Primitive>
+      </TooltipTrigger>
+    </ToggleGroupItem>
+    <TooltipContent v-if="tooltip" :variant="tooltipVariant ?? 'default'" class="max-w-72">
+      {{ tooltip }}
+    </TooltipContent>
+  </Tooltip>
 </template>
