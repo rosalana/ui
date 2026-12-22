@@ -44,7 +44,7 @@ const toggleGroupItem = tv({
         "bg-background text-foreground border-border",
         "shadow-[0_2px_8px_-3px,0_4px_20px_-4px] shadow-muted/40",
         "hover:bg-muted hover:shadow-muted",
-        "data-[state=on]:bg-muted data-[state=on]:border-theme/40 data-[state=on]:shadow-muted",
+        "data-[state=on]:bg-muted data-[state=on]:border-theme/20 data-[state=on]:shadow-muted",
       ],
       // Off like the ghost UiButton, pressed keeps its hover look
       ghost: [
