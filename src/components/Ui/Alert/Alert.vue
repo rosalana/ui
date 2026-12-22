@@ -18,11 +18,11 @@ const alert = tv({
         "[&>[data-slot=icon]]:text-white shadow-[0_2px_8px_-3px,0_4px_20px_-4px] bg-theme hover:brightness-105 border-theme text-white [&_[data-slot=alert-description]]:text-white shadow-primary/40 bg-primary border-primary",
       destructive:
         "[&>[data-slot=icon]]:text-white bg-destructive shadow-[0_2px_8px_-3px,0_4px_20px_-4px] hover:brightness-105 text-white [&_[data-slot=alert-description]]:text-white [&_[data-slot=alert-title]]:font-semibold border-destructive shadow-destructive/40",
-      success: "[&>[data-slot=icon]]:text-success hover:bg-muted",
-      warning: "[&>[data-slot=icon]]:text-warning hover:bg-muted",
-      info: "[&>[data-slot=icon]]:text-info hover:bg-muted",
-      outline: "border-border bg-background text-foreground hover:bg-muted",
-      danger: "[&>[data-slot=icon]]:text-destructive hover:bg-muted",
+      success: "[&>[data-slot=icon]]:text-success hover:bg-muted/20",
+      warning: "[&>[data-slot=icon]]:text-warning hover:bg-muted/20",
+      info: "[&>[data-slot=icon]]:text-info hover:bg-muted/20",
+      outline: "border-border bg-background text-foreground hover:bg-muted/20",
+      danger: "[&>[data-slot=icon]]:text-destructive hover:bg-muted/20",
     },
   },
   defaultVariants: {
