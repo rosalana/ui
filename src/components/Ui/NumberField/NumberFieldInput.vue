@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { NumberFieldInputProps } from "reka-ui";
 import { NumberFieldInput, injectNumberFieldRootContext, useForwardProps } from "reka-ui";
-import { computed, ref, watch } from "vue";
+import { computed, inject, ref, watch, type Ref } from "vue";
 import { tv, type ClassValue } from "tailwind-variants";
 import NumberFieldRoller from "./NumberFieldRoller.vue";
 
@@ -19,30 +19,35 @@ const numberFieldInput = tv({
     rolling: {
       true: { input: "text-transparent caret-transparent selection:bg-transparent" },
     },
+    locked: {
+      true: { input: "cursor-default select-none" },
+    },
   },
 });
 
 interface Props extends NumberFieldInputProps {
-  /** Rolls the digits on every change. Typing shows the plain input until it loses focus. */
-  animated?: boolean;
   class?: ClassValue;
 }
 
-const props = withDefaults(defineProps<Props>(), {
-  animated: true,
-});
+const props = defineProps<Props>();
 
 // placeholder, name, aria-* … belong on the input, not on the wrapper
 defineOptions({ inheritAttrs: false });
 
 const delegated = computed(() => {
-  const { class: _, animated, ...rest } = props;
+  const { class: _, ...rest } = props;
   return rest;
 });
 
 const forwarded = useForwardProps(delegated);
 
 const root = injectNumberFieldRootContext();
+
+/** Set on the field, so it works for a layout of your own too. */
+const editable = inject<Ref<boolean>>("numberFieldEditable", ref(true));
+
+/** Read-only for the browser alone, the arrow keys and the wheel still change the value. */
+const locked = computed(() => (editable.value ? {} : { readonly: true, inputmode: "none" as const }));
 
 /** Typing since the input got focus: the digits would roll under the caret, so they step aside. */
 const typing = ref(false);
@@ -57,21 +62,21 @@ watch(
   },
 );
 
-const rolling = computed(() => props.animated && !typing.value && root.textValue.value !== "");
+const rolling = computed(() => !typing.value && root.textValue.value !== "");
 
-const styles = computed(() => numberFieldInput({ rolling: rolling.value }));
+const styles = computed(() => numberFieldInput({ rolling: rolling.value, locked: !editable.value }));
 </script>
 
 <template>
   <div data-slot="number-field-input-wrapper" :class="styles.wrapper({ class: props.class })">
     <NumberFieldInput
       data-slot="number-field-input"
-      v-bind="{ ...$attrs, ...forwarded }"
+      v-bind="{ ...$attrs, ...forwarded, ...locked }"
       :class="styles.input()"
       @input="typing = true"
       @blur="typing = false"
     />
-    <span v-if="animated" v-show="rolling" data-slot="number-field-roller" :class="styles.roller()">
+    <span v-show="rolling" data-slot="number-field-roller" :class="styles.roller()">
       <NumberFieldRoller :text="root.textValue.value" :direction="direction" />
     </span>
   </div>

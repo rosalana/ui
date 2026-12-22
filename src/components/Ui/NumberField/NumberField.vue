@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import type { NumberFieldRootEmits, NumberFieldRootProps } from "reka-ui";
 import { NumberFieldRoot, useForwardPropsEmits } from "reka-ui";
-import { computed } from "vue";
+import { computed, provide, toRef } from "vue";
 import { tv, type ClassValue, type VariantProps } from "tailwind-variants";
 import NumberFieldDecrement from "./NumberFieldDecrement.vue";
 import NumberFieldIncrement from "./NumberFieldIncrement.vue";
 import NumberFieldInput from "./NumberFieldInput.vue";
+import NumberFieldStepper from "./NumberFieldStepper.vue";
+import type { NumberFieldStep } from "./types";
 import { useLocale } from "../../../composables/useLocale";
 
 // Same frame as UiInput
@@ -31,27 +33,50 @@ const numberField = tv({
 
 type NumberFieldVariants = VariantProps<typeof numberField>;
 
-interface Props extends NumberFieldRootProps {
+interface Props extends Omit<NumberFieldRootProps, "step"> {
   variant?: NumberFieldVariants["variant"];
-  /** Rolls the digits of the default input on every change. */
-  animated?: boolean;
+  /**
+   * How much the buttons, the arrow keys and the wheel change the value. A function gets the value
+   * and the direction (1 or -1) and returns the size of that step, min and max still apply.
+   */
+  step?: NumberFieldStep;
+  /** Whether a number can be typed. When not, only the buttons, the arrow keys and the wheel change it. */
+  editable?: boolean;
   placeholder?: string;
   class?: ClassValue;
 }
 
 const props = withDefaults(defineProps<Props>(), {
   variant: "default",
-  animated: true,
+  editable: true,
+  focusOnChange: true,
 });
 
 const emit = defineEmits<NumberFieldRootEmits>();
 
 const delegated = computed(() => {
-  const { class: _, variant, animated, placeholder, ...rest } = props;
-  return rest;
+  const { class: _, variant, editable, placeholder, step, ...rest } = props;
+  // The stepper takes care of a function, typed numbers don't snap to it
+  const stepping = typeof step === "function" ? { step: 1, stepSnapping: false } : step === undefined ? {} : { step };
+  return { ...rest, ...stepping, focusOnChange: false };
 });
 
 const forwarded = useForwardPropsEmits(delegated, emit);
+
+provide("numberFieldEditable", toRef(props, "editable"));
+
+/**
+ * After a click on a button the arrow keys go on from there. Not after a touch, focusing the input
+ * would open the keyboard of the phone.
+ */
+function focusInput(event: PointerEvent) {
+  if (!props.focusOnChange || event.pointerType !== "mouse" || event.button !== 0) return;
+
+  const button = (event.target as Element).closest("[data-slot=number-field-increment], [data-slot=number-field-decrement]");
+  if (!button) return;
+
+  (event.currentTarget as Element).querySelector<HTMLInputElement>("[data-slot=number-field-input]")?.focus();
+}
 
 // The app locale unless the `locale` prop overrides it
 const { locale } = useLocale(() => props.locale);
@@ -64,17 +89,20 @@ const { locale } = useLocale(() => props.locale);
     v-bind="forwarded"
     :locale="locale"
     :class="numberField({ variant, class: props.class })"
+    @pointerdown="focusInput"
   >
-    <slot v-bind="slotProps">
-      <slot name="decrement">
-        <NumberFieldDecrement />
+    <NumberFieldStepper :step="step">
+      <slot v-bind="slotProps">
+        <slot name="decrement">
+          <NumberFieldDecrement />
+        </slot>
+        <slot name="input">
+          <NumberFieldInput :placeholder="placeholder" />
+        </slot>
+        <slot name="increment">
+          <NumberFieldIncrement />
+        </slot>
       </slot>
-      <slot name="input">
-        <NumberFieldInput :animated="animated" :placeholder="placeholder" />
-      </slot>
-      <slot name="increment">
-        <NumberFieldIncrement />
-      </slot>
-    </slot>
+    </NumberFieldStepper>
   </NumberFieldRoot>
 </template>
