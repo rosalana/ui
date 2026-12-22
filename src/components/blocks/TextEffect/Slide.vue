@@ -14,9 +14,6 @@ const words = computed(() =>
     ? [props.text].map((word, i) => ({ word, i }))
     : props.text.split(" ").map((word, i) => ({ word, i })),
 );
-
-console.log(props.delay);
-console.log(props.whole);
 </script>
 
 <template>
