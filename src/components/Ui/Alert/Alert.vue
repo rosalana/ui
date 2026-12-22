@@ -9,20 +9,20 @@ const alert = tv({
   base: [
     "relative w-full flex items-start gap-3 rounded-xl border p-4.5 text-sm",
     "bg-background text-foreground border border-border",
-    "[&>svg]:size-4.5 [&>svg]:shrink-0",
+    "[&>[data-slot=icon]]:size-4.5 [&>[data-slot=icon]]:shrink-0",
     "transition-all duration-150",
   ],
   variants: {
     variant: {
       default:
-        "[&>svg]:text-white shadow-[0_2px_8px_-3px,0_4px_20px_-4px] bg-theme hover:brightness-105 border-theme text-white [&_[data-slot=alert-description]]:text-white shadow-primary/40 bg-primary border-primary",
+        "[&>[data-slot=icon]]:text-white shadow-[0_2px_8px_-3px,0_4px_20px_-4px] bg-theme hover:brightness-105 border-theme text-white [&_[data-slot=alert-description]]:text-white shadow-primary/40 bg-primary border-primary",
       destructive:
-        "[&>svg]:text-white bg-destructive shadow-[0_2px_8px_-3px,0_4px_20px_-4px] hover:brightness-105 text-white [&_[data-slot=alert-description]]:text-white [&_[data-slot=alert-title]]:font-semibold border-destructive shadow-destructive/40",
-      success: "[&>svg]:text-success hover:bg-muted",
-      warning: "[&>svg]:text-warning hover:bg-muted",
-      info: "[&>svg]:text-info hover:bg-muted",
+        "[&>[data-slot=icon]]:text-white bg-destructive shadow-[0_2px_8px_-3px,0_4px_20px_-4px] hover:brightness-105 text-white [&_[data-slot=alert-description]]:text-white [&_[data-slot=alert-title]]:font-semibold border-destructive shadow-destructive/40",
+      success: "[&>[data-slot=icon]]:text-success hover:bg-muted",
+      warning: "[&>[data-slot=icon]]:text-warning hover:bg-muted",
+      info: "[&>[data-slot=icon]]:text-info hover:bg-muted",
       outline: "border-border bg-background text-foreground hover:bg-muted",
-      danger: "[&>svg]:text-destructive hover:bg-muted",
+      danger: "[&>[data-slot=icon]]:text-destructive hover:bg-muted",
     },
   },
   defaultVariants: {

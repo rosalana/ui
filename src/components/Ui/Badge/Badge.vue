@@ -8,7 +8,7 @@ const badge = tv({
   base: [
     "inline-flex cursor-default items-center gap-1 rounded-full border font-semibold focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
     "transition-all duration-200 ease-out",
-    "[&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0",
+    "[&_[data-slot=icon]]:pointer-events-none shrink-0 [&_[data-slot=icon]]:shrink-0",
   ],
   variants: {
     variant: {

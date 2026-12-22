@@ -10,7 +10,7 @@ const toggleGroupItem = tv({
     "rounded-lg border border-transparent",
     "transition-all duration-200 ease-out",
     "disabled:pointer-events-none disabled:opacity-50",
-    "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
+    "[&_[data-slot=icon]]:pointer-events-none [&_[data-slot=icon]:not([class*='size-'])]:size-4 [&_[data-slot=icon]]:shrink-0",
     "outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     "active:scale-[0.97]",
   ],
@@ -55,10 +55,10 @@ const toggleGroupItem = tv({
     },
     // Same sizes as UiButton
     size: {
-      default: "h-9 px-5 py-2 has-[>svg]:px-4",
-      sm: "h-8 rounded-lg gap-1.5 px-3.5 has-[>svg]:px-2.5 text-xs",
-      xs: "h-7 rounded-md gap-1 px-2 has-[>svg]:px-1.5 text-xs",
-      lg: "h-12 rounded-xl px-7 has-[>svg]:px-5 text-base",
+      default: "h-9 px-5 py-2 has-[>[data-slot=icon]]:px-4",
+      sm: "h-8 rounded-lg gap-1.5 px-3.5 has-[>[data-slot=icon]]:px-2.5 text-xs",
+      xs: "h-7 rounded-md gap-1 px-2 has-[>[data-slot=icon]]:px-1.5 text-xs",
+      lg: "h-12 rounded-xl px-7 has-[>[data-slot=icon]]:px-5 text-base",
       icon: "size-9",
       "icon-sm": "size-8 rounded-lg",
     },

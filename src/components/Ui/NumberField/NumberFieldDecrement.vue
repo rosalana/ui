@@ -13,7 +13,7 @@ const numberFieldDecrement = tv({
     "hover:bg-muted hover:border-border/40 active:scale-[0.92]",
     "outline-none focus-visible:ring-2 focus-visible:ring-ring/30",
     "disabled:pointer-events-none disabled:opacity-40",
-    "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+    "[&_[data-slot=icon]]:pointer-events-none [&_[data-slot=icon]:not([class*='size-'])]:size-4",
   ],
 });
 

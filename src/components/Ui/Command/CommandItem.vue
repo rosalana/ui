@@ -16,7 +16,7 @@ const commandItem = tv({
     "transition-colors duration-150",
     "data-[highlighted]:text-accent-foreground",
     "data-[disabled]:pointer-events-none data-[disabled]:text-theme-500",
-    "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+    "[&_[data-slot=icon]]:pointer-events-none [&_[data-slot=icon]]:size-4 [&_[data-slot=icon]]:shrink-0",
   ],
 });
 

@@ -13,7 +13,7 @@ const dropdownMenuSubTrigger = tv({
     "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
     // The content of a closing menu keeps an inline pointer-events: auto, the items opt out
     "group-data-[state=closed]:pointer-events-none",
-    "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+    "[&_[data-slot=icon]]:pointer-events-none [&_[data-slot=icon]]:size-4 [&_[data-slot=icon]]:shrink-0",
   ],
   variants: {
     inset: {

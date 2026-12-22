@@ -185,7 +185,7 @@ reka-ui (headless, accessible)
 - **Structure:** `components/Ui/{Name}/{Name}.vue` or `components/Blocks/{Name}/{Name}.vue`
 - **Base:** Use `reka-ui` primitives for headless/accessible foundation
 - **Styling:** `tailwind-variants` (tv) for variant management
-- **Icons:** Iconify via `@iconify/vue` - supports `mdi:home` or `mdi-home` format
+- **Icons:** `UiIcon` draws the `iconify-icon` web component - supports `mdi:home` or `mdi-home` format. There is no `<svg>` to select in the page, so a component styles its icons through `[&_[data-slot=icon]]`
 
 ### Ui Component Pattern
 

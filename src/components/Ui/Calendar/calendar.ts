@@ -22,7 +22,7 @@ export const calendarNavButton = tv({
     "hover:bg-muted hover:border-border/40 active:scale-[0.94]",
     "outline-none focus-visible:ring-2 focus-visible:ring-ring/30",
     "disabled:pointer-events-none disabled:opacity-40",
-    "[&_svg]:size-4",
+    "[&_[data-slot=icon]]:size-4",
   ],
 });
 

@@ -18,7 +18,7 @@ const comboboxItem = tv({
     "transition-colors duration-150",
     "data-[highlighted]:text-accent-foreground",
     "data-[disabled]:pointer-events-none data-[disabled]:text-theme-500",
-    "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+    "[&_[data-slot=icon]]:pointer-events-none [&_[data-slot=icon]]:size-4 [&_[data-slot=icon]]:shrink-0",
     // An inline pointer-events on the content can't let an item of a closing list be picked
     "group-data-[state=closed]:pointer-events-none",
   ],

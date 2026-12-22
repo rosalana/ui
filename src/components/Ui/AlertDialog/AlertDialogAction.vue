@@ -9,7 +9,7 @@ const alertDialogAction = tv({
     "rounded-lg",
     "transition-all duration-200 ease-out",
     "disabled:pointer-events-none disabled:opacity-50",
-    "[&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0",
+    "[&_[data-slot=icon]]:pointer-events-none [&_[data-slot=icon]:not([class*='size-'])]:size-4 shrink-0 [&_[data-slot=icon]]:shrink-0",
     "outline-none focus-visible:ring-2 focus-visible:ring-ring/30 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
     "active:scale-[0.97]",
@@ -19,7 +19,7 @@ const alertDialogAction = tv({
     "hover:shadow-primary",
     "hover:brightness-105",
     
-    "h-10 px-5 py-2 has-[>svg]:px-4",
+    "h-10 px-5 py-2 has-[>[data-slot=icon]]:px-4",
   ],
 });
 

@@ -17,7 +17,7 @@ const selectItem = tv({
     "transition-colors duration-150",
     "focus:bg-accent focus:border-border/40 focus:text-accent-foreground",
     "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-    "[&>svg]:size-4 [&>svg]:shrink-0",
+    "[&>[data-slot=icon]]:size-4 [&>[data-slot=icon]]:shrink-0",
     "group-data-[state=closed]:pointer-events-none",
   ],
 });

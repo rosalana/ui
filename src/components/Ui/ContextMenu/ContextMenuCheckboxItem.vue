@@ -20,7 +20,7 @@ const contextMenuCheckboxItem = tv({
     "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
     // The content of a closing menu keeps an inline pointer-events: auto, the items opt out
     "group-data-[state=closed]:pointer-events-none",
-    "[&>svg]:size-4 [&>svg]:shrink-0",
+    "[&>[data-slot=icon]]:size-4 [&>[data-slot=icon]]:shrink-0",
   ],
 });
 

@@ -37,7 +37,7 @@ const emit = defineEmits<{
 }>();
 
 const icon = tv({
-  base: "flex size-8 shrink-0 items-center justify-center rounded-xl [&_svg]:size-4",
+  base: "flex size-8 shrink-0 items-center justify-center rounded-xl [&_[data-slot=icon]]:size-4",
   variants: {
     type: {
       default: "bg-muted text-foreground",
