@@ -2,7 +2,7 @@
 import type { ToggleGroupItemProps } from "reka-ui";
 import { ToggleGroupItem, useForwardProps } from "reka-ui";
 import { tv, type VariantProps , type ClassValue } from "tailwind-variants";
-import { inject } from "vue";
+import { inject, ref, type Ref } from "vue";
 
 const toggleGroupItem = tv({
   base: [
@@ -44,7 +44,7 @@ const toggleGroupItem = tv({
         "bg-background text-foreground border-border",
         "shadow-[0_2px_8px_-3px,0_4px_20px_-4px] shadow-muted/40",
         "hover:bg-muted hover:shadow-muted",
-        "data-[state=on]:bg-muted data-[state=on]:shadow-muted",
+        "data-[state=on]:bg-muted data-[state=on]:border-theme/40 data-[state=on]:shadow-muted",
       ],
       // Off like the ghost UiButton, pressed keeps its hover look
       ghost: [
@@ -62,7 +62,75 @@ const toggleGroupItem = tv({
       icon: "size-9",
       "icon-sm": "size-8 rounded-lg",
     },
+    // One block: neighbours share a border, only the outer corners stay rounded
+    joined: {
+      true: [
+        "relative rounded-none border-border shadow-none active:scale-100",
+        "hover:border-border data-[state=off]:hover:border-border",
+        "data-[state=on]:z-1 focus-visible:z-10",
+      ],
+    },
+    orientation: { horizontal: "", vertical: "" },
   },
+  compoundVariants: [
+    {
+      joined: true,
+      orientation: "horizontal",
+      class: "not-first:-ms-px first:rounded-s-lg last:rounded-e-lg",
+    },
+    {
+      joined: true,
+      orientation: "vertical",
+      class: "not-first:-mt-px first:rounded-t-lg last:rounded-b-lg",
+    },
+    {
+      joined: true,
+      orientation: "horizontal",
+      size: "xs",
+      class: "first:rounded-s-md last:rounded-e-md",
+    },
+    {
+      joined: true,
+      orientation: "vertical",
+      size: "xs",
+      class: "first:rounded-t-md last:rounded-b-md",
+    },
+    {
+      joined: true,
+      orientation: "horizontal",
+      size: "lg",
+      class: "first:rounded-s-xl last:rounded-e-xl",
+    },
+    {
+      joined: true,
+      orientation: "vertical",
+      size: "lg",
+      class: "first:rounded-t-xl last:rounded-b-xl",
+    },
+    {
+      joined: true,
+      variant: ["default", "destructive", "secondary"],
+      class: "data-[state=on]:border-transparent data-[state=on]:hover:border-transparent",
+    },
+    // Pressed neighbours of a solid color still need a line between them
+    {
+      joined: true,
+      orientation: "horizontal",
+      variant: ["default", "destructive", "secondary"],
+      class: "[[data-state=on]+&[data-state=on]]:border-s-current/25",
+    },
+    {
+      joined: true,
+      orientation: "vertical",
+      variant: ["default", "destructive", "secondary"],
+      class: "[[data-state=on]+&[data-state=on]]:border-t-current/25",
+    },
+    {
+      joined: true,
+      variant: "ghost",
+      class: "data-[state=on]:border-border",
+    },
+  ],
   defaultVariants: {
     variant: "default",
     size: "default",
@@ -88,13 +156,26 @@ const size = inject<ToggleGroupItemVariants["size"]>(
   "toggleGroupSize",
   props.size ?? "default",
 );
+const joined = inject<Ref<boolean>>("toggleGroupJoined", ref(false));
+const orientation = inject<Ref<"horizontal" | "vertical" | undefined>>(
+  "toggleGroupOrientation",
+  ref(undefined),
+);
 </script>
 
 <template>
   <ToggleGroupItem
     data-slot="toggle-group-item"
     v-bind="forwarded"
-    :class="[toggleGroupItem({ variant, size, class: props.class })]"
+    :class="[
+      toggleGroupItem({
+        variant,
+        size,
+        joined,
+        orientation: orientation ?? 'horizontal',
+        class: props.class,
+      }),
+    ]"
   >
     <slot />
   </ToggleGroupItem>

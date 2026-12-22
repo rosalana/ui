@@ -16,10 +16,20 @@ export default {
       "Variant and size",
       "UiToggleGroup passes variant and size to its items when it is created, so set them on the group rather than on items. The values are the same as UiToggle's.",
     ),
+    section(
+      "joined",
+      "Joined items",
+      "Set joined to connect the items into one block: the gaps disappear, neighbours share a border and only the outer corners stay rounded. The press animation moves the whole block, while the colored glow stays on the active item. It works with every variant and size, and with orientation=\"vertical\" the block stacks into a column. It is off by default.",
+    ),
   ],
   examples: [
     { file: "Variants", title: "Variants" },
     { file: "Sizes", title: "Sizes" },
+    {
+      file: "Joined",
+      title: "Joined",
+      description: "joined connects the items into one block, in a row or a column.",
+    },
     {
       file: "Single",
       title: "Single choice",
