@@ -13,6 +13,11 @@ export default {
       `<UiToggle v-model="watching">Watch</UiToggle>`,
       "vue-html",
     ),
+    section(
+      "tooltip",
+      "Tooltip",
+      "tooltip shows a short hint on hover and keyboard focus, tooltip-variant sets its color. It is an extra for people who see it, an icon-only toggle still needs aria-label. A disabled toggle shows none.",
+    ),
   ],
   examples: [
     {
@@ -30,6 +35,11 @@ export default {
       file: "Formatting",
       title: "Text formatting",
       description: "Independent toggles that each switch one style.",
+    },
+    {
+      file: "Tooltip",
+      title: "Tooltip",
+      description: "The hint follows the state of the toggle.",
     },
     { file: "Disabled", title: "Disabled" },
   ],
