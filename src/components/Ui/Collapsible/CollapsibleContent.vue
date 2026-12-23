@@ -3,7 +3,7 @@ import { injectCollapsibleRootContext, useId } from "reka-ui";
 import { tv, type ClassValue } from "tailwind-variants";
 import { computed, onMounted, ref, watch } from "vue";
 import { motion, useReducedMotion } from "motion-v";
-import { useEventListener } from "@vueuse/core";
+import { unrefElement, useEventListener } from "@vueuse/core";
 
 /**
  * Room around the content inside the clipped box, so focus rings and the soft shadows of
@@ -50,9 +50,16 @@ const present = ref(open.value);
 watch(open, (value) => {
   if (value) present.value = true;
 });
+// motion-v also reports a finished animation when the content only re-renders while the real one
+// still runs, so the height says whether it's really closed. The real end is reported later.
 function onAnimationComplete() {
-  if (!open.value) present.value = false;
+  const height = unrefElement(element)?.offsetHeight ?? 0;
+  if (!open.value && height <= BLEED) present.value = false;
 }
+
+// On its way out the content is only a picture: no clicks, no focus. Not once it's closed,
+// the browser couldn't find text in content kept in the DOM for that.
+const leaving = computed(() => present.value && !open.value);
 
 // What renders with the component is just there (open or closed); later mounts animate in.
 const animateOnMount = ref(false);
@@ -94,6 +101,7 @@ const transition = computed(() =>
     data-slot="collapsible-content"
     :data-state="open ? 'open' : 'closed'"
     :data-disabled="root.disabled?.value ? '' : undefined"
+    :inert="leaving || undefined"
     :hidden="present ? undefined : root.unmountOnHide.value ? '' : 'until-found'"
     :initial="animateOnMount ? closed : false"
     :animate="open ? shown : closed"
