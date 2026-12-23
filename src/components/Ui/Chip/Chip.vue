@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { PrimitiveProps } from "reka-ui";
-import { computed } from "vue";
+import { computed, ref, toRef } from "vue";
 import { Primitive } from "reka-ui";
 import { AnimatePresence, motion } from "motion-v";
 import { tv, type VariantProps, type ClassValue } from "tailwind-variants";
 import tailwindColors from "tailwindcss/colors";
 import type { TailwindColorName } from "../../../plugin";
+import { useColorBehind } from "../../../composables/useColorBehind";
 
 const chip = tv({
   slots: {
@@ -14,61 +15,50 @@ const chip = tv({
     anchor: "pointer-events-none absolute z-10 flex",
     indicator: [
       "flex items-center justify-center rounded-full font-semibold leading-none whitespace-nowrap tabular-nums",
-      "ring-2 ring-background",
+      "bg-(--chip-bg) text-white dark:bg-(--chip-bg-dark)",
+      // Cuts the chip out of the element, in the color of the surface around it
+      "ring-3 ring-(--chip-ring,var(--color-background))",
     ],
-    ping: "absolute inset-0 rounded-full opacity-60 animate-ping",
+    ping: "absolute inset-0 rounded-full bg-(--chip-bg) opacity-60 animate-ping dark:bg-(--chip-bg-dark)",
   },
   variants: {
-    variant: {
-      default: { indicator: "bg-primary text-primary-foreground", ping: "bg-primary" },
-      secondary: { indicator: "bg-secondary text-secondary-foreground", ping: "bg-secondary" },
-      destructive: { indicator: "bg-destructive text-white", ping: "bg-destructive" },
-      success: { indicator: "bg-success text-white", ping: "bg-success" },
-      warning: { indicator: "bg-warning text-white", ping: "bg-warning" },
-      info: { indicator: "bg-info text-white", ping: "bg-info" },
-      neutral: { indicator: "bg-foreground text-background", ping: "bg-foreground" },
-      // Any Tailwind palette color, set through `color` (same as UiTag)
-      custom: {
-        indicator: "bg-(--chip-bg) text-white dark:bg-(--chip-bg-dark)",
-        ping: "bg-(--chip-bg) dark:bg-(--chip-bg-dark)",
-      },
-    },
     size: {
-      sm: { indicator: "min-w-2 h-2 text-[9px]" },
-      default: { indicator: "min-w-2.5 h-2.5 text-[10px]" },
-      lg: { indicator: "min-w-3 h-3 text-[11px]" },
+      sm: { indicator: "min-w-2.5 h-2.5 text-[10px]" },
+      default: { indicator: "min-w-3.5 h-3.5 text-[11px]" },
+      lg: { indicator: "min-w-4.5 h-4.5 text-xs" },
     },
     // A chip with text grows into a small pill
     hasText: {
       true: {},
     },
+    // The chip is centered on a point, given by `inset` below
     position: {
-      "top-right": { anchor: "top-0 right-0" },
-      "bottom-right": { anchor: "bottom-0 right-0" },
-      "top-left": { anchor: "top-0 left-0" },
-      "bottom-left": { anchor: "bottom-0 left-0" },
+      "top-right": { anchor: "translate-x-1/2 -translate-y-1/2" },
+      "bottom-right": { anchor: "translate-x-1/2 translate-y-1/2" },
+      "top-left": { anchor: "-translate-x-1/2 -translate-y-1/2" },
+      "bottom-left": { anchor: "-translate-x-1/2 translate-y-1/2" },
     },
-    // Inset keeps the chip inside the element, useful on round avatars
     inset: {
       true: {},
       false: {},
     },
   },
   compoundVariants: [
-    { hasText: true, size: "sm", class: { indicator: "min-w-3.5 h-3.5 px-1" } },
-    { hasText: true, size: "default", class: { indicator: "min-w-4 h-4 px-1" } },
-    { hasText: true, size: "lg", class: { indicator: "min-w-5 h-5 px-1.5" } },
-    { inset: false, position: "top-right", class: { anchor: "translate-x-1/2 -translate-y-1/2" } },
-    { inset: false, position: "bottom-right", class: { anchor: "translate-x-1/2 translate-y-1/2" } },
-    { inset: false, position: "top-left", class: { anchor: "-translate-x-1/2 -translate-y-1/2" } },
-    { inset: false, position: "bottom-left", class: { anchor: "-translate-x-1/2 translate-y-1/2" } },
-    { inset: true, position: "top-right", class: { anchor: "translate-x-[15%] -translate-y-[15%]" } },
-    { inset: true, position: "bottom-right", class: { anchor: "translate-x-[15%] translate-y-[15%]" } },
-    { inset: true, position: "top-left", class: { anchor: "-translate-x-[15%] -translate-y-[15%]" } },
-    { inset: true, position: "bottom-left", class: { anchor: "-translate-x-[15%] translate-y-[15%]" } },
+    { hasText: true, size: "sm", class: { indicator: "min-w-4 h-4 px-1" } },
+    { hasText: true, size: "default", class: { indicator: "min-w-5 h-5 px-1.5" } },
+    { hasText: true, size: "lg", class: { indicator: "min-w-6 h-6 px-1.5" } },
+    // The corner of a box, a little inside for its rounding
+    { inset: false, position: "top-right", class: { anchor: "top-0.5 right-0.5" } },
+    { inset: false, position: "bottom-right", class: { anchor: "bottom-0.5 right-0.5" } },
+    { inset: false, position: "top-left", class: { anchor: "top-0.5 left-0.5" } },
+    { inset: false, position: "bottom-left", class: { anchor: "bottom-0.5 left-0.5" } },
+    // The edge of a circle at 45°, (1 - 1 / √2) / 2 of its size from the corner of the box
+    { inset: true, position: "top-right", class: { anchor: "top-[14.65%] right-[14.65%]" } },
+    { inset: true, position: "bottom-right", class: { anchor: "bottom-[14.65%] right-[14.65%]" } },
+    { inset: true, position: "top-left", class: { anchor: "top-[14.65%] left-[14.65%]" } },
+    { inset: true, position: "bottom-left", class: { anchor: "bottom-[14.65%] left-[14.65%]" } },
   ],
   defaultVariants: {
-    variant: "default",
     size: "default",
     position: "top-right",
     inset: false,
@@ -78,8 +68,7 @@ const chip = tv({
 type ChipVariants = VariantProps<typeof chip>;
 
 interface Props extends PrimitiveProps {
-  variant?: Exclude<ChipVariants["variant"], "custom">;
-  /** Any Tailwind palette color. Overrides `variant`. */
+  /** Any Tailwind palette color, like UiTag's. */
   color?: TailwindColorName;
   size?: ChipVariants["size"];
   position?: ChipVariants["position"];
@@ -89,7 +78,7 @@ interface Props extends PrimitiveProps {
   max?: number;
   /** Shows or hides the chip with a spring animation. */
   show?: boolean;
-  /** Places the chip inside the element's corner instead of on its edge. Use on round elements. */
+  /** Places the chip on the edge of a round element, such as an avatar. Without it the chip sits on the corner of a box, such as a button. */
   inset?: boolean;
   /** Adds a soft pulsing ring to draw attention. */
   pulse?: boolean;
@@ -99,7 +88,7 @@ interface Props extends PrimitiveProps {
 
 const props = withDefaults(defineProps<Props>(), {
   as: "div",
-  variant: "default",
+  color: "blue",
   size: "default",
   position: "top-right",
   show: true,
@@ -122,15 +111,17 @@ const label = computed(() => {
   return String(props.text);
 });
 
+const anchor = ref<HTMLElement | null>(null);
+// Read again each time the chip shows, the surface may have changed since
+const { color: behind } = useColorBehind(anchor, toRef(props, "show"));
+
 const colorStyle = computed(() => {
-  if (!props.color) return undefined;
   const color = tailwindColors[props.color];
-  return { "--chip-bg": color[500], "--chip-bg-dark": color[600] };
+  return { "--chip-bg": color[500], "--chip-bg-dark": color[600], "--chip-ring": behind.value };
 });
 
 const styles = computed(() =>
   chip({
-    variant: props.color ? "custom" : props.variant,
     size: props.size,
     position: props.position,
     inset: props.inset,
@@ -147,7 +138,7 @@ const styles = computed(() =>
     :class="styles.root()"
   >
     <slot />
-    <span :class="styles.anchor()">
+    <span ref="anchor" :class="styles.anchor()">
       <AnimatePresence>
         <motion.span
           v-if="show"
