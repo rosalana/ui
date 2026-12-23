@@ -12,12 +12,12 @@ import { tv, type ClassValue } from "tailwind-variants";
 import { AnimatePresence, motion } from "motion-v";
 
 const alertDialogOverlay = tv({
-  base: "fixed inset-0 z-50 bg-white/20 dark:bg-black/20",
+  base: "fixed inset-0 z-60 bg-white/20 dark:bg-black/20",
 });
 
 const alertDialogContent = tv({
   base: [
-    "fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2",
+    "fixed left-1/2 top-1/2 z-60 -translate-x-1/2 -translate-y-1/2",
     "w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto",
     "grid grid-cols-1 gap-4 p-6",
     "rounded-xl border bg-background",
