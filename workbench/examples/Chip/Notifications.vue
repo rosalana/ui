@@ -8,12 +8,12 @@ const unread = ref(128);
 <template>
   <div class="flex items-center justify-center gap-8">
     <!-- Hidden with a spring animation once the count reaches zero -->
-    <UiChip :text="unread" :max="99" :show="unread > 0" variant="destructive">
+    <UiChip :text="unread" :max="99" :show="unread > 0" color="rose">
       <UiButton variant="outline" size="icon" aria-label="Mark notifications as read" @click="unread = 0">
         <UiIcon name="lucide:bell" />
       </UiButton>
     </UiChip>
-    <UiChip pulse variant="success">
+    <UiChip pulse color="emerald">
       <UiButton variant="outline" size="icon" aria-label="Live updates">
         <UiIcon name="lucide:radio" />
       </UiButton>
