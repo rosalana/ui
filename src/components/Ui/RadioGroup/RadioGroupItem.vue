@@ -42,7 +42,7 @@ const forwarded = useForwardProps(props);
     <motion.span
       data-slot="radio-group-indicator"
       aria-hidden="true"
-      class="relative block size-2 rounded-full bg-primary-foreground"
+      class="relative block size-2 rounded-full bg-background"
       :initial="false"
       :animate="checked ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }"
       :transition="{ type: 'spring', stiffness: 600, damping: 28, delay: checked ? 0.1 : 0 }"
