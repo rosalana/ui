@@ -16,6 +16,8 @@ import SonnerToast from "./SonnerToast.vue";
 const GAP = 12;
 /** How much of each toast peeks out behind the front one when collapsed. */
 const PEEK = 10;
+/** How much smaller each toast gets behind the front one when collapsed. */
+const SHRINK = 0.05;
 
 const toaster = tv({
   base: [
@@ -84,6 +86,7 @@ interface Item {
   index: number;
   expanded: boolean;
   offset: number;
+  scale: number;
   collapsedHeight: number;
 }
 
@@ -103,7 +106,14 @@ const items = computed<Item[]>(() => {
         toast,
         index,
         expanded: expanded.value,
-        offset: start + (expanded.value ? offsets[index] : index * PEEK),
+        // Toasts shrink towards the edge, the higher they are the more. The
+        // offset gives that back, so each peeks out the same.
+        offset:
+          start +
+          (expanded.value
+            ? offsets[index]
+            : index * PEEK + front * index * SHRINK),
+        scale: expanded.value ? 1 : 1 - index * SHRINK,
         collapsedHeight: front,
       }))
       .reverse();
@@ -171,6 +181,7 @@ const { t } = useLocale();
           :expanded="item.expanded"
           :paused="paused"
           :offset="item.offset"
+          :scale="item.scale"
           :collapsed-height="item.collapsedHeight"
           @height="heights[item.toast.id] = $event"
         />

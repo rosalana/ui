@@ -29,6 +29,7 @@ const props = defineProps<{
   expanded: boolean;
   paused: boolean;
   offset: number;
+  scale: number;
   collapsedHeight: number;
 }>();
 
@@ -90,7 +91,7 @@ const animate = computed(() => {
   return {
     opacity: 1,
     y: direction * props.offset,
-    scale: props.expanded ? 1 : 1 - props.index * 0.05,
+    scale: props.scale,
     height: contentVisible.value
       ? ownHeight
       : props.collapsedHeight || ownHeight,
