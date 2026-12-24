@@ -418,6 +418,11 @@ export type {
   UploadFilesEmits,
   UploadFilesRejection,
   UploadFilesRejectReason,
+  UploadFilesStatus,
+  UploadFilesContext,
+  UploadFilesHandler,
+  UploadFilesVisit,
+  UploadFilesProgress,
 } from "./blocks/UploadFiles/types";
 
 // UploadImage

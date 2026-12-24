@@ -122,6 +122,11 @@ const en = {
   "uploadFiles.count": "{count} file|{count} files",
   "uploadFiles.clear": "Clear all",
   "uploadFiles.remove": "Remove {name}",
+  "uploadFiles.queued": "Waiting",
+  "uploadFiles.uploading": "Uploading {name}",
+  "uploadFiles.uploaded": "Uploaded",
+  "uploadFiles.failed": "Upload failed",
+  "uploadFiles.retry": "Upload {name} again",
   "uploadFiles.maxSize": "up to {size}",
   "uploadFiles.maxFiles": "max {count} files",
 
@@ -301,6 +306,11 @@ const cs: UiMessages = {
   "uploadFiles.count": "{count} soubor|{count} soubory|{count} souboru|{count} souborů",
   "uploadFiles.clear": "Odstranit vše",
   "uploadFiles.remove": "Odstranit {name}",
+  "uploadFiles.queued": "Čeká",
+  "uploadFiles.uploading": "Nahrávání {name}",
+  "uploadFiles.uploaded": "Nahráno",
+  "uploadFiles.failed": "Nahrání se nezdařilo",
+  "uploadFiles.retry": "Nahrát {name} znovu",
   "uploadFiles.maxSize": "až {size}",
   "uploadFiles.maxFiles": "nejvýše {count} souborů",
 

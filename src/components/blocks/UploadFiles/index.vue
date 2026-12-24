@@ -1,20 +1,24 @@
 <script setup lang="ts">
 import { useLocale } from "../../../composables/useLocale";
-import { computed, onBeforeUnmount, shallowReactive } from "vue";
+import { computed, nextTick, onBeforeUnmount, shallowReactive, watch } from "vue";
 import { AnimatePresence, motion } from "motion-v";
-import { UiButton, UiIcon } from "../../index";
+import { UiButton, UiIcon, UiProgress } from "../../index";
 import UiDropFile from "../../Ui/DropFile/DropFile.vue";
 import type {
   UploadFilesEmits,
   UploadFilesProps,
   UploadFilesRejection,
+  UploadFilesStatus,
 } from "./types";
+import { useUploads } from "./uploads";
 
 const props = withDefaults(defineProps<UploadFilesProps>(), {
   multiple: true,
   accept: "*",
   disabled: false,
   preview: true,
+  autoUpload: false,
+  progress: undefined,
 });
 
 const emit = defineEmits<UploadFilesEmits>();
@@ -22,6 +26,57 @@ const emit = defineEmits<UploadFilesEmits>();
 const { locale, t } = useLocale();
 
 const files = defineModel<File[]>({ default: () => [] });
+
+/**
+ * Whether the files are on their way. The app passes `form.processing` when it sends them by itself,
+ * or reads it with `v-model:processing` when the block sends them through `upload`.
+ */
+const processing = defineModel<boolean>("processing", { default: false });
+
+const { uploads, processing: isUploading, start, keep } = useUploads({
+  handler: () => props.upload,
+  onUploaded: (file, response) => emit("uploaded", file, response),
+  onFailed: (file, error) => emit("failed", file, error),
+});
+
+watch(isUploading, (value) => (processing.value = value), { flush: "sync" });
+
+// Files also leave the list from outside, like a form reset after it's sent
+watch(
+  () => [...files.value],
+  (current) => {
+    keep(current);
+    [...previews.keys()].filter((file) => !current.includes(file)).forEach(release);
+  },
+);
+
+/** Sends every file that waits or failed. Resolves with whether all the files are uploaded. */
+async function startAll(): Promise<boolean> {
+  const results = await Promise.all(files.value.map(start));
+  return results.every(Boolean);
+}
+
+defineExpose({ start: startAll });
+
+const statusOf = (file: File): UploadFilesStatus => uploads.get(file)?.status ?? "waiting";
+
+/** Progress of the bar in the row, `undefined` for no bar. */
+function progressOf(file: File): number | null | undefined {
+  const upload = uploads.get(file);
+  if (upload) return upload.bar ? upload.progress : undefined;
+
+  const progress = typeof props.progress === "function" ? props.progress(file) : props.progress;
+  const percent = typeof progress === "object" ? progress?.percentage : progress;
+  return percent ?? (processing.value && !props.upload ? null : undefined);
+}
+
+const percentFormat = computed(
+  () => new Intl.NumberFormat(locale.value, { style: "percent", maximumFractionDigits: 0 }),
+);
+
+function formatPercent(progress: number): string {
+  return percentFormat.value.format(Math.min(100, Math.max(0, progress)) / 100);
+}
 
 const spring = { type: "spring", stiffness: 400, damping: 25 } as const;
 
@@ -44,7 +99,7 @@ const subtext = computed(() => {
   return parts.length ? parts.join(" · ") : t("dropFile.subtext");
 });
 
-function add(incoming: File[]) {
+async function add(incoming: File[]) {
   const rejections: UploadFilesRejection[] = [];
   const known = new Set(files.value.map(fileKey));
   const accepted: File[] = [];
@@ -68,8 +123,6 @@ function add(incoming: File[]) {
     next = next.slice(0, props.maxFiles);
   }
 
-  if (!props.multiple && next.length) files.value.forEach(release);
-
   const added = next.filter((file) => !files.value.includes(file));
 
   if (rejections.length) emit("rejected", rejections);
@@ -77,6 +130,12 @@ function add(incoming: File[]) {
 
   files.value = next;
   emit("added", added);
+
+  if (!props.autoUpload) return;
+
+  // The app may have refused some of them, only those that made it to the list are sent
+  await nextTick();
+  added.filter((file) => files.value.includes(file)).forEach(start);
 }
 
 function reject(rejected: File[]) {
@@ -87,18 +146,15 @@ function reject(rejected: File[]) {
 }
 
 function remove(file: File) {
-  release(file);
+  const response = uploads.get(file)?.response;
   files.value = files.value.filter((f) => f !== file);
-  emit("removed", file);
+  emit("removed", file, response);
 }
 
 function clear() {
-  const removed = files.value;
+  const removed = files.value.map((file) => ({ file, response: uploads.get(file)?.response }));
   files.value = [];
-  removed.forEach((file) => {
-    release(file);
-    emit("removed", file);
-  });
+  removed.forEach(({ file, response }) => emit("removed", file, response));
 }
 
 // Object URLs for image thumbnails, released as soon as the file leaves the list.
@@ -191,6 +247,7 @@ const totalSize = computed(() => files.value.reduce((sum, file) => sum + file.si
           v-if="files.length > 1 && !disabled"
           variant="ghost"
           size="xs"
+          type="button"
           class="text-theme hover:text-destructive"
           @click="clear"
         >
@@ -233,12 +290,84 @@ const totalSize = computed(() => files.value.reduce((sum, file) => sum + file.si
             >
               {{ file.name }}
             </p>
-            <p data-slot="upload-files-item-size" class="text-theme text-xs">
-              {{ formatSize(file.size) }}
-            </p>
+            <!-- The bar takes the place of the size, so the row keeps its height -->
+            <div class="h-4 text-xs" aria-live="polite">
+              <AnimatePresence mode="wait" :initial="false">
+                <motion.div
+                  v-if="progressOf(file) !== undefined"
+                  key="progress"
+                  data-slot="upload-files-item-progress"
+                  class="flex h-full items-center gap-2"
+                  :initial="{ opacity: 0 }"
+                  :animate="{ opacity: 1 }"
+                  :exit="{ opacity: 0 }"
+                  :transition="{ duration: 0.15 }"
+                >
+                  <UiProgress
+                    :model-value="progressOf(file)"
+                    :active="(progressOf(file) ?? 0) < 100"
+                    :variant="(progressOf(file) ?? 0) >= 100 ? 'success' : 'default'"
+                    class="h-1.5 flex-1"
+                    :aria-label="t('uploadFiles.uploading', { name: file.name })"
+                  />
+                  <span
+                    v-if="typeof progressOf(file) === 'number'"
+                    aria-hidden="true"
+                    class="text-theme min-w-9 text-right tabular-nums"
+                  >
+                    {{ formatPercent(progressOf(file)!) }}
+                  </span>
+                </motion.div>
+                <motion.p
+                  v-else
+                  :key="statusOf(file)"
+                  data-slot="upload-files-item-size"
+                  class="text-theme truncate"
+                  :initial="{ opacity: 0 }"
+                  :animate="{ opacity: 1 }"
+                  :exit="{ opacity: 0 }"
+                  :transition="{ duration: 0.15 }"
+                >
+                  <span
+                    v-if="statusOf(file) === 'failed'"
+                    class="text-destructive"
+                    :title="uploads.get(file)?.message"
+                  >
+                    {{ uploads.get(file)?.message ?? t("uploadFiles.failed") }}
+                  </span>
+                  <template v-else>
+                    {{ formatSize(file.size) }}
+                    <template v-if="statusOf(file) === 'queued'">
+                      · {{ t("uploadFiles.queued") }}
+                    </template>
+                    <template v-else-if="statusOf(file) === 'uploaded'">
+                      · <span class="text-success">{{ t("uploadFiles.uploaded") }}</span>
+                    </template>
+                  </template>
+                </motion.p>
+              </AnimatePresence>
+            </div>
           </div>
 
-          <slot name="item-actions" :file="file" :remove="() => remove(file)" />
+          <slot
+            name="item-actions"
+            :file="file"
+            :remove="() => remove(file)"
+            :status="statusOf(file)"
+            :start="() => start(file)"
+          />
+
+          <UiButton
+            v-if="statusOf(file) === 'failed' && !disabled"
+            variant="ghost"
+            size="icon-sm"
+            type="button"
+            class="text-theme"
+            :aria-label="t('uploadFiles.retry', { name: file.name })"
+            @click="start(file)"
+          >
+            <UiIcon name="lucide:rotate-cw" />
+          </UiButton>
 
           <UiButton
             v-if="!disabled"
