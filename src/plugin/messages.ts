@@ -56,6 +56,16 @@ const en = {
   "calendar.previousYear": "Previous year",
   "calendar.nextYear": "Next year",
 
+  "carousel.role": "carousel",
+  "carousel.slideRole": "slide",
+  "carousel.slide": "{index} of {total}",
+  "carousel.previous": "Previous slide",
+  "carousel.next": "Next slide",
+  "carousel.indicators": "Choose a slide",
+  "carousel.indicator": "Slide {index}",
+  "carousel.play": "Start the slideshow",
+  "carousel.pause": "Pause the slideshow",
+
   "timePicker.hours": "Hours",
   "timePicker.minutes": "Minutes",
   "timePicker.seconds": "Seconds",
@@ -225,6 +235,16 @@ const cs: UiMessages = {
 
   "calendar.previousYear": "Předchozí rok",
   "calendar.nextYear": "Další rok",
+
+  "carousel.role": "karusel",
+  "carousel.slideRole": "snímek",
+  "carousel.slide": "{index} z {total}",
+  "carousel.previous": "Předchozí snímek",
+  "carousel.next": "Další snímek",
+  "carousel.indicators": "Vyberte snímek",
+  "carousel.indicator": "Snímek {index}",
+  "carousel.play": "Spustit prezentaci",
+  "carousel.pause": "Pozastavit prezentaci",
 
   "timePicker.hours": "Hodiny",
   "timePicker.minutes": "Minuty",

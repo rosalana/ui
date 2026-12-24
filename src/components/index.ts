@@ -108,6 +108,16 @@ export { default as UiCardDescription } from "./Ui/Card/CardDescription.vue";
 export { default as UiCardContent } from "./Ui/Card/CardContent.vue";
 export { default as UiCardFooter } from "./Ui/Card/CardFooter.vue";
 
+// Carousel
+export { default as UiCarousel } from "./Ui/Carousel/Carousel.vue";
+export { default as UiCarouselContent } from "./Ui/Carousel/CarouselContent.vue";
+export { default as UiCarouselItem } from "./Ui/Carousel/CarouselItem.vue";
+export { default as UiCarouselPrevious } from "./Ui/Carousel/CarouselPrevious.vue";
+export { default as UiCarouselNext } from "./Ui/Carousel/CarouselNext.vue";
+export { default as UiCarouselIndicators } from "./Ui/Carousel/CarouselIndicators.vue";
+export { default as UiCarouselToggle } from "./Ui/Carousel/CarouselToggle.vue";
+export { default as UiCarouselDialog } from "./Ui/Carousel/CarouselDialog.vue";
+
 // Checkbox
 export { default as UiCheckbox } from "./Ui/Checkbox/Checkbox.vue";
 
