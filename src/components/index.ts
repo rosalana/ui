@@ -208,6 +208,10 @@ export { default as UiHoverCardContent } from "./Ui/HoverCard/HoverCardContent.v
 // Icon
 export { default as UiIcon } from "./Ui/Icon/Icon.vue";
 
+// Image
+export { default as UiImage } from "./Ui/Image/Image.vue";
+export { default as UiImageFallback } from "./Ui/Image/ImageFallback.vue";
+
 // Input
 export { default as UiInput } from "./Ui/Input/Input.vue";
 
