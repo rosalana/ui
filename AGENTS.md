@@ -168,7 +168,7 @@ reka-ui (headless, accessible)
 | **Overlay** | Dialog, Popover, Tooltip, Sheet, DropdownMenu, HoverCard, AlertDialog, ContextMenu |
 | **Navigation** | Tabs, Accordion, Breadcrumb, Pagination, NavigationMenu, Menubar, Toc (list or floating island) |
 | **Layout** | Card, AspectRatio, Collapsible, ScrollArea, Separator, Resizable, Draggable (sortable lists, boards and grids) |
-| **Data** | Avatar, Image (never shows the browser's broken image), Table, Command (combobox/command palette), Calendar, RangeCalendar, CodeBlock (highlighted code, groups with a preview) |
+| **Data** | Avatar, Image (never shows the browser's broken image), Table, Carousel (slides moved by a motion-v spring, a gallery with UiImage in the indicators), Command (combobox/command palette), Calendar, RangeCalendar, CodeBlock (highlighted code, groups with a preview) |
 | **Utility** | Button, Icon, Toggle, ToggleGroup |
 
 ## Key Files
