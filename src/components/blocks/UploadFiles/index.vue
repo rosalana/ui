@@ -93,7 +93,12 @@ function remove(file: File) {
 }
 
 function clear() {
-  [...files.value].forEach(remove);
+  const removed = files.value;
+  files.value = [];
+  removed.forEach((file) => {
+    release(file);
+    emit("removed", file);
+  });
 }
 
 // Object URLs for image thumbnails, released as soon as the file leaves the list.
