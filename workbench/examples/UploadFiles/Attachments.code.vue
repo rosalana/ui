@@ -37,6 +37,8 @@ function submit() {
       accept="application/pdf,image/*"
       :max-size="5 * 1024 * 1024"
       :max-files="4"
+      :processing="form.processing"
+      :progress="form.progress"
       title="Drop the contract and the signed NDAs"
       @rejected="rejected"
     />

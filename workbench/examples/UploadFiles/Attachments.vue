@@ -7,6 +7,7 @@ const sonner = useSonner();
 
 const files = ref<File[]>([]);
 const processing = ref(false);
+const progress = ref<number>();
 
 const reasons = {
   type: "is not a PDF or an image",
@@ -23,11 +24,20 @@ function rejected(rejections: UploadFilesRejection[]) {
 // Stands in for the request the real form sends.
 function submit() {
   processing.value = true;
-  setTimeout(() => {
-    processing.value = false;
-    files.value = [];
-    sonner.success("Documents shared with the project");
-  }, 1500);
+  progress.value = 0;
+
+  const timer = setInterval(() => {
+    progress.value = Math.min(100, progress.value! + 8);
+    if (progress.value < 100) return;
+
+    clearInterval(timer);
+    setTimeout(() => {
+      processing.value = false;
+      progress.value = undefined;
+      files.value = [];
+      sonner.success("Documents shared with the project");
+    }, 600);
+  }, 150);
 }
 </script>
 
@@ -39,6 +49,8 @@ function submit() {
       accept="application/pdf,image/*"
       :max-size="5 * 1024 * 1024"
       :max-files="4"
+      :processing="processing"
+      :progress="progress"
       title="Drop the contract and the signed NDAs"
       @rejected="rejected"
     />
