@@ -55,8 +55,8 @@ const forwarded = useForwardPropsEmits(delegated, emit);
 const { locale } = useLocale(() => props.locale);
 
 
-const firstDay = (value: DateValue | DateValue[] | undefined) =>
-  Array.isArray(value) ? value[0] : value;
+const firstDay = (value: DateValue | DateValue[] | null | undefined) =>
+  (Array.isArray(value) ? value[0] : value) ?? undefined;
 
 const { today } = useDate();
 

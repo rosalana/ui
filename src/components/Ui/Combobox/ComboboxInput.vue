@@ -92,7 +92,7 @@ watch(
  * What the input shows for the picked value, all from data, never from rendered items: the
  * app's `displayValue`, else the label from `items`, else the value itself when it's plain.
  */
-function display(value: AcceptableValue) {
+function display(value: AcceptableValue | AcceptableValue[] | undefined) {
   if (props.displayValue) return props.displayValue(value);
   if (value === undefined || value === null || Array.isArray(value)) return "";
   return (
