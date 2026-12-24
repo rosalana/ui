@@ -44,6 +44,7 @@ export const DONE: string[] = [
   "FrameSelection",
   "HoverCard",
   "Icon",
+  "Image",
   "Input",
   "Label",
   "Menubar",
