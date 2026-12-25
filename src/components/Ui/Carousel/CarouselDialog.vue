@@ -11,11 +11,12 @@ import {
   DialogTrigger,
   useForwardPropsEmits,
 } from "reka-ui";
-import { computed } from "vue";
+import { computed, provide } from "vue";
 import { reactivePick } from "@vueuse/core";
 import { AnimatePresence, motion } from "motion-v";
 import { tv, type ClassValue, type VariantProps } from "tailwind-variants";
 import { useLocale } from "../../../composables/useLocale";
+import { CAROUSEL_FIT } from "./context";
 import UiButton from "../Button/Button.vue";
 import UiIcon from "../Icon/Icon.vue";
 
@@ -26,8 +27,8 @@ const carouselDialog = tv({
     // The same as under the other dialogs
     overlay: "fixed inset-0 z-50 bg-white/20 dark:bg-black/20",
     screen: "fixed inset-0 z-50 grid place-items-center overflow-y-auto p-4 outline-none sm:p-8",
-    // The slides are most often limited by the height of the screen. With their ratio known the
-    // whole carousel narrows down to it, so the arrows and thumbnails stay with the picture.
+    // The slides are most often limited by the height of the screen. With one ratio for all of
+    // them the whole carousel narrows down to it, together with the thumbnails.
     content:
       "w-full min-w-0 max-w-[min(var(--carousel-width),calc(var(--carousel-height)*var(--carousel-ratio,100)))]",
     close: "fixed top-4 right-4 z-10 rounded-full",
@@ -54,8 +55,8 @@ interface Props extends DialogRootProps {
   /** How much of the screen the carousel takes. */
   size?: CarouselDialogVariants["size"];
   /**
-   * Width to height of the slides, like `3 / 2`. The size then counts with their height too, so
-   * they fit any screen. Without it only the width is limited.
+   * One shape for all the pictures, as width to height like `3 / 2`. Without it every UiImage in
+   * a slide keeps its own shape and is seen whole. Either way it fits the size of the dialog.
    */
   ratio?: number;
   /** Classes of the box around the carousel, for example a `max-w-*` of your own. */
@@ -79,16 +80,25 @@ const forwarded = useForwardPropsEmits(reactivePick(props, "open", "defaultOpen"
 
 const styles = computed(() => carouselDialog({ size: props.size }));
 
+provide(CAROUSEL_FIT, computed(() => ({ ratio: props.ratio })));
+
 const { t } = useLocale();
 
-// The dialog covers the whole screen, so a click next to the carousel lands in it. Only a whole
-// click counts, not a drag of a slide that was let go there.
-let pressedOutside = false;
+// The dialog covers the whole screen, so a click next to the carousel lands in it, and one next to
+// a smaller picture in its slide. Only a whole click counts, not a drag that was let go there.
+const EMPTY = ["content", "viewport", "track", "item"].map((part) => `[data-slot=carousel-${part}]`).join();
+const CLICK_DISTANCE = 4;
+
+const isOutside = (event: Event) =>
+  event.target === event.currentTarget || (event.target as Element).matches(EMPTY);
+
+let pressed: { x: number; y: number } | undefined;
 function onPointerdown(event: PointerEvent) {
-  pressedOutside = event.target === event.currentTarget;
+  pressed = isOutside(event) ? { x: event.clientX, y: event.clientY } : undefined;
 }
 function onClick(event: MouseEvent, close: () => void) {
-  if (pressedOutside && event.target === event.currentTarget) close();
+  if (!pressed || !isOutside(event)) return;
+  if (Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y) <= CLICK_DISTANCE) close();
 }
 </script>
 

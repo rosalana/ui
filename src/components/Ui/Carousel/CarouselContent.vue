@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { CarouselContent, CarouselViewport, injectCarouselRootContext } from "reka-ui";
-import { computed, inject } from "vue";
+import { computed, inject, useTemplateRef } from "vue";
 import { tv, type ClassValue } from "tailwind-variants";
-import { CAROUSEL_GESTURES } from "./context";
+import { CAROUSEL_FIT, CAROUSEL_GESTURES } from "./context";
+import { useFittedOverlay } from "./fit";
 import { useCarouselGlide } from "./glide";
 
 const carouselContent = tv({
@@ -66,6 +67,13 @@ const root = injectCarouselRootContext();
 const gestures = inject(CAROUSEL_GESTURES)!;
 useCarouselGlide(gestures);
 
+const fit = inject(CAROUSEL_FIT, null);
+const { release } = useFittedOverlay(
+  useTemplateRef<HTMLElement>("overlay"),
+  useTemplateRef<HTMLElement>("view"),
+  () => !!fit,
+);
+
 const styles = computed(() =>
   carouselContent({
     orientation: root.orientation.value,
@@ -77,14 +85,20 @@ const styles = computed(() =>
 </script>
 
 <template>
-  <div data-slot="carousel-content" :class="styles.root({ class: props.class })">
+  <div ref="view" data-slot="carousel-content" :class="styles.root({ class: props.class })">
     <CarouselViewport data-slot="carousel-viewport" :class="styles.viewport()">
       <CarouselContent data-slot="carousel-track" :class="styles.track()">
         <slot />
       </CarouselContent>
     </CarouselViewport>
     <!-- Stays in place over the slides. Lets the pointer through to them, except on the controls. -->
-    <div v-if="$slots.overlay" data-slot="carousel-overlay" :class="styles.overlay()">
+    <div
+      v-if="$slots.overlay"
+      ref="overlay"
+      data-slot="carousel-overlay"
+      :class="styles.overlay()"
+      @pointerleave="release"
+    >
       <slot name="overlay" />
     </div>
   </div>
