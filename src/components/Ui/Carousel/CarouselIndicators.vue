@@ -22,9 +22,9 @@ const carouselIndicators = tv({
       "in-data-[slot=carousel-overlay]:rounded-full in-data-[slot=carousel-overlay]:bg-background",
       "in-data-[slot=carousel-overlay]:shadow-[0_2px_8px_-3px,0_4px_20px_-4px] in-data-[slot=carousel-overlay]:shadow-muted/40",
     ],
-    // Scrolls when the indicators don't fit, its ends fade where there are more of them
+    // Scrolls when the indicators don't fit, only along the carousel. Its ends fade where there are more of them
     strip: [
-      "relative flex items-center justify-center-safe overflow-auto overscroll-contain",
+      "relative flex items-center justify-center-safe",
       "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
     ],
     indicator: [
@@ -42,14 +42,14 @@ const carouselIndicators = tv({
       horizontal: {
         root: "in-data-[slot=carousel-overlay]:bottom-3 in-data-[slot=carousel-overlay]:left-1/2 in-data-[slot=carousel-overlay]:-translate-x-1/2 in-data-[slot=carousel-overlay]:max-w-[calc(100%-1.5rem)] in-data-[slot=carousel-overlay]:px-1.5",
         strip:
-          "min-w-0 [mask-image:linear-gradient(to_right,transparent,#000_var(--fade-from,0px),#000_calc(100%-var(--fade-to,0px)),transparent)]",
+          "min-w-0 overflow-x-auto overflow-y-hidden overscroll-x-contain [mask-image:linear-gradient(to_right,transparent,#000_var(--fade-from,0px),#000_calc(100%-var(--fade-to,0px)),transparent)]",
         fill: "h-full",
       },
       vertical: {
         root: "flex-col self-stretch in-data-[slot=carousel-overlay]:end-3 in-data-[slot=carousel-overlay]:top-1/2 in-data-[slot=carousel-overlay]:-translate-y-1/2 in-data-[slot=carousel-overlay]:max-h-[calc(100%-1.5rem)] in-data-[slot=carousel-overlay]:py-1.5",
         // As high as the slides next to it, a long strip must not stretch the carousel
         strip:
-          "min-h-0 flex-1 basis-0 flex-col in-data-[slot=carousel-overlay]:basis-auto [mask-image:linear-gradient(to_bottom,transparent,#000_var(--fade-from,0px),#000_calc(100%-var(--fade-to,0px)),transparent)]",
+          "min-h-0 flex-1 basis-0 flex-col overflow-x-hidden overflow-y-auto overscroll-y-contain in-data-[slot=carousel-overlay]:basis-auto [mask-image:linear-gradient(to_bottom,transparent,#000_var(--fade-from,0px),#000_calc(100%-var(--fade-to,0px)),transparent)]",
         fill: "w-full",
       },
     },
