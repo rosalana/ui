@@ -5,7 +5,9 @@ import { computed, inject, ref, watch } from "vue";
 import { unrefElement } from "@vueuse/core";
 import { animate } from "motion-v";
 import { tv, type ClassValue } from "tailwind-variants";
-import { CAROUSEL_FIT } from "./context";
+import { useLocale } from "../../../composables/useLocale";
+import { CAROUSEL_COPIES, CAROUSEL_COPY, CAROUSEL_FIT } from "./context";
+import { COPY, SHORT_LOOP } from "./copies";
 import { pictureOf } from "./fit";
 
 /** One slide giving way to another with `fade`. */
@@ -65,6 +67,20 @@ const style = computed(() =>
     : undefined,
 );
 
+const { t } = useLocale();
+const copies = inject(CAROUSEL_COPIES)!;
+const copy = inject(CAROUSEL_COPY, false);
+
+/** With the slides rendered twice reka-ui would name them "3 of 4". */
+const label = computed(() => {
+  const el = unrefElement(item) as HTMLElement | undefined;
+  const index = el && root.itemIndex.value.get(el);
+  if (!copies.value || index === undefined || root.tabGroups.value.length) return {};
+  return {
+    "aria-label": t("carousel.slide", { index: (index % SHORT_LOOP) + 1, total: SHORT_LOOP }),
+  };
+});
+
 const active = computed(() => {
   const el = unrefElement(item) as HTMLElement | undefined;
   const index = el && root.itemIndex.value.get(el);
@@ -85,7 +101,7 @@ watch(active, (value, previous) => {
     ref="item"
     v-slot="slotProps"
     data-slot="carousel-item"
-    v-bind="forwarded"
+    v-bind="{ ...forwarded, ...label, ...(copy ? { [COPY]: '' } : {}) }"
     :class="carouselItem({ fit: !!fit, class: props.class })"
     :style="style"
     @load.capture="onPicture"

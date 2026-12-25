@@ -49,9 +49,11 @@ export function useIndicatorStrip(
 
   function center(instant = false) {
     const el = strip.value;
-    const index = root.modelValue.value;
-    const indicator = el?.querySelectorAll<HTMLElement>("[role=tab]")[index];
-    if (!el || !indicator) return;
+    const tabs = el?.querySelectorAll<HTMLElement>("[role=tab]");
+    if (!el || !tabs?.length) return;
+    // Fewer indicators than slides when these are rendered twice, see `useLoopCopies`
+    const index = root.modelValue.value % tabs.length;
+    const indicator = tabs[index];
     stop();
 
     const { max, rtl, position } = measure(el);

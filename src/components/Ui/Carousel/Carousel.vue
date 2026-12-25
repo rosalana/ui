@@ -6,10 +6,11 @@ import {
   injectConfigProviderContext,
   useForwardPropsEmits,
 } from "reka-ui";
-import { computed, provide } from "vue";
+import { computed, nextTick, provide, ref, watch } from "vue";
 import { tv, type ClassValue } from "tailwind-variants";
 import { useLocale } from "../../../composables/useLocale";
-import { CAROUSEL_GESTURES } from "./context";
+import { CAROUSEL_COPIES, CAROUSEL_GESTURES } from "./context";
+import { SHORT_LOOP } from "./copies";
 
 defineOptions({ inheritAttrs: false });
 
@@ -53,10 +54,55 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<CarouselRootEmits>();
 
 const delegated = computed(() => {
-  const { class: _, gap, skipSnaps, draggable, scrollable, ...rest } = props;
+  const { class: _, gap, skipSnaps, draggable, scrollable, modelValue, defaultValue, ...rest } = props;
   return rest;
 });
 const forwarded = useForwardPropsEmits(delegated, emit);
+
+const uncontrolled = ref(props.defaultValue ?? 0);
+/** The slide the app knows about. */
+const index = computed(() => props.modelValue ?? uncontrolled.value);
+
+// Two slides of a loop are rendered twice, see `useLoopCopies`. Only the parts know about it.
+const copies = ref(false);
+provide(CAROUSEL_COPIES, copies);
+/** The one of the four slides that is current then. */
+const copyIndex = ref(0);
+
+function followIndex() {
+  if (copyIndex.value % SHORT_LOOP === index.value) return;
+  copyIndex.value = (copyIndex.value + 1) % (2 * SHORT_LOOP);
+}
+watch(index, followIndex, { flush: "sync" });
+watch(copies, () => (copyIndex.value = index.value), { flush: "sync" });
+
+const original = (value: number) => (copies.value ? value % SHORT_LOOP : value);
+
+const model = computed(() => ({
+  modelValue: copies.value ? copyIndex.value : index.value,
+  "onUpdate:modelValue": (value: number) => {
+    copyIndex.value = value;
+    const next = original(value);
+    if (next === index.value) return;
+    uncontrolled.value = next;
+    emit("update:modelValue", next);
+    // An app that keeps its own value keeps the slide too
+    if (copies.value) nextTick(followIndex);
+  },
+  onSettle: (value: number) => emit("settle", original(value)),
+}));
+
+/** What the slot gets, counted without the copies. */
+const forApp = <T extends { snapCount: number; scrollTo: (index: number) => boolean }>(slotProps: T) => ({
+  ...slotProps,
+  modelValue: index.value,
+  snapCount: copies.value ? SHORT_LOOP : slotProps.snapCount,
+  scrollTo: (to: number) => {
+    if (!copies.value) return slotProps.scrollTo(to);
+    if (to === index.value || to < 0 || to >= SHORT_LOOP) return false;
+    return slotProps.scrollTo((copyIndex.value + 1) % (2 * SHORT_LOOP));
+  },
+});
 
 // Faded slides don't move, so there is nothing to grab or scroll unless the app says so
 const draggable = computed(() => props.draggable ?? !props.fade);
@@ -99,7 +145,7 @@ const translations = computed(() => ({
     <CarouselRoot
       v-slot="slotProps"
       data-slot="carousel"
-      v-bind="{ ...$attrs, ...forwarded }"
+      v-bind="{ ...$attrs, ...forwarded, ...model }"
       skip-snaps
       :draggable="draggable"
       :class="carousel({ class: props.class })"
@@ -108,7 +154,7 @@ const translations = computed(() => ({
         '--carousel-stop': skipSnaps ? 'normal' : 'always',
       }"
     >
-      <slot v-bind="slotProps" />
+      <slot v-bind="forApp(slotProps)" />
     </CarouselRoot>
   </ConfigProvider>
 </template>

@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { CarouselIndicator, CarouselIndicatorGroup, injectCarouselRootContext } from "reka-ui";
-import { computed, useTemplateRef } from "vue";
+import { computed, inject, useTemplateRef } from "vue";
 import { motion } from "motion-v";
 import { tv, type ClassValue } from "tailwind-variants";
+import { useLocale } from "../../../composables/useLocale";
+import { CAROUSEL_COPIES } from "./context";
+import { SHORT_LOOP } from "./copies";
 import { useIndicatorStrip } from "./strip";
 
 const SPRING = { type: "spring", stiffness: 400, damping: 30 } as const;
@@ -95,7 +98,21 @@ const { updateFade, stop } = useIndicatorStrip(strip, (index) =>
   custom.value ? undefined : (index + 1) * DOT_STEP,
 );
 
-const itemOf = (index: number) => root.snaps.value[index]?.items[0] ?? index;
+// Two slides rendered twice still have two indicators, each for the nearer one of its slides
+const { t } = useLocale();
+const copies = inject(CAROUSEL_COPIES)!;
+const count = computed(() => (copies.value ? SHORT_LOOP : root.snapCount.value));
+
+function snapOf(index: number) {
+  const current = root.modelValue.value;
+  if (!copies.value) return index;
+  return current % SHORT_LOOP === index ? current : (current + 1) % root.snapCount.value;
+}
+
+const labelOf = (index: number) =>
+  copies.value ? { "aria-label": t("carousel.indicator", { index: index + 1 }) } : {};
+
+const itemOf = (index: number) => (copies.value ? index : (root.snaps.value[index]?.items[0] ?? index));
 
 /** With autoplay the current dot fills up until the next slide comes. */
 const delay = computed(() => (root.playing.value ? root.autoplay.value?.delay : undefined));
@@ -119,10 +136,11 @@ const along = (value: string) => (vertical.value ? { height: value } : { width: 
       @pointerdown="stop"
     >
       <CarouselIndicator
-        v-for="number in root.snapCount.value"
+        v-for="number in count"
         :key="number"
         v-slot="{ active }"
-        :index="number - 1"
+        :index="snapOf(number - 1)"
+        v-bind="labelOf(number - 1)"
         data-slot="carousel-indicator"
         :class="styles.indicator()"
       >

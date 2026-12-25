@@ -2,7 +2,9 @@
 import { CarouselContent, CarouselViewport, injectCarouselRootContext } from "reka-ui";
 import { computed, inject, useTemplateRef } from "vue";
 import { tv, type ClassValue } from "tailwind-variants";
-import { CAROUSEL_FIT, CAROUSEL_GESTURES } from "./context";
+import CarouselCopies from "./CarouselCopies.vue";
+import { CAROUSEL_COPIES, CAROUSEL_FIT, CAROUSEL_GESTURES } from "./context";
+import { useLoopCopies } from "./copies";
 import { useFittedOverlay } from "./fit";
 import { useCarouselGlide } from "./glide";
 
@@ -67,6 +69,9 @@ const root = injectCarouselRootContext();
 const gestures = inject(CAROUSEL_GESTURES)!;
 useCarouselGlide(gestures);
 
+const copies = inject(CAROUSEL_COPIES)!;
+useLoopCopies(copies);
+
 const fit = inject(CAROUSEL_FIT, null);
 const { release } = useFittedOverlay(
   useTemplateRef<HTMLElement>("overlay"),
@@ -89,6 +94,9 @@ const styles = computed(() =>
     <CarouselViewport data-slot="carousel-viewport" :class="styles.viewport()">
       <CarouselContent data-slot="carousel-track" :class="styles.track()">
         <slot />
+        <CarouselCopies v-if="copies">
+          <slot />
+        </CarouselCopies>
       </CarouselContent>
     </CarouselViewport>
     <!-- Stays in place over the slides. Lets the pointer through to them, except on the controls. -->
