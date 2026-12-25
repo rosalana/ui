@@ -49,9 +49,15 @@ export default {
     section(
       "dialog",
       "Over the whole screen",
-      "Wrap the carousel in UiCarouselDialog to open it over the page, with nothing around the slides. The page stays visible behind, so give your own texts there a background; the arrows, and the dots in the overlay slot, have one. Open it with v-model:open or put a button in the trigger slot. The carousel is created on every opening, so set its v-model first and it opens on that slide. The arrow keys work right away; Escape, the cross and a click next to the slides close it. size sets how much of the screen it takes. Give it the ratio of the slides too, so it counts with their height and they fit a low screen with the arrows and thumbnails still next to them. title names it for screen readers.",
-      `<UiCarouselDialog v-model:open="open" size="lg" :ratio="3 / 2" title="Company offsite">
-  <UiCarousel v-model="current">…</UiCarousel>
+      "Wrap the carousel in UiCarouselDialog to open it over the page, with nothing around the slides. The page stays visible behind, so give your own texts there a background; the arrows, and the dots in the overlay slot, have one. Open it with v-model:open or put a button in the trigger slot. The carousel is created on every opening, so set its v-model first and it opens on that slide. The arrow keys work right away; Escape, the cross and a click next to the slides close it. size sets how much of the screen it takes. A UiImage put right in a slide needs only its rounding: the dialog fits it into that size whole and in its own shape, whatever the users uploaded, and the overlay with the arrows stays at its edges. Set ratio to give all the pictures one shape instead, cropped to it. title names it for screen readers.",
+      `<UiCarouselDialog v-model:open="open" size="lg" title="Company offsite">
+  <UiCarousel v-model="current">
+    <UiCarouselContent>
+      <UiCarouselItem v-for="photo in photos" :key="photo.id">
+        <UiImage :src="photo.url" :alt="photo.name" class="rounded-xl" />
+      </UiCarouselItem>
+    </UiCarouselContent>
+  </UiCarousel>
 </UiCarouselDialog>`,
       "vue-html",
     ),
@@ -63,7 +69,7 @@ export default {
     section(
       "motion",
       "Movement",
-      "The slides are moved by a spring that takes over the speed of a drag. A drag can go over any number of slides and ends at the one where it was let go, a swipe of a finger moves by one unless skip-snaps is on. loop goes around without an end once there are enough slides to fill the view, fade makes the slides give way to each other in place, and turns off dragging and scrolling at the same time. With reduced motion set in the system the slides change at once.",
+      "The slides are moved by a spring that takes over the speed of a drag. A drag can go over any number of slides and ends at the one where it was let go, a swipe of a finger moves by one unless skip-snaps is on. loop goes around without an end, in both directions and by any gesture, already with two slides that take the whole view. Those two are rendered twice to have what to show on both sides, so keep their state outside of them. With more slides at once there has to be one step hidden on each side, otherwise the end runs back to the start and auto-scroll stops there, fade makes the slides give way to each other in place, and turns off dragging and scrolling at the same time. With reduced motion set in the system the slides change at once.",
     ),
     section(
       "gestures",
@@ -119,7 +125,7 @@ export default {
     {
       file: "Gallery",
       title: "Gallery",
-      description: "A grid of photos. A click opens it in UiCarouselDialog, in the size picked above the photos.",
+      description: "A grid of photos. A click opens it in UiCarouselDialog, in the size picked above the photos. Every photo is seen whole, a portrait too. Fixed ratio gives them all one shape instead.",
       preview: "fill",
     },
     {
