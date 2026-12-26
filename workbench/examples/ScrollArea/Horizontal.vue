@@ -5,7 +5,7 @@ const stages = ["Backlog", "To do", "In progress", "Review", "Testing", "Done"];
 </script>
 
 <template>
-  <UiScrollArea class="w-full max-w-sm rounded-xl border">
+  <UiScrollArea type="none" class="w-full max-w-sm rounded-xl border">
     <div class="flex w-max gap-3 p-4">
       <div
         v-for="stage in stages"
