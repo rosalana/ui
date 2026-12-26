@@ -74,12 +74,15 @@ export default {
     section(
       "gestures",
       "Dragging and scrolling",
-      "The slides can be dragged with a mouse or swiped with a finger (draggable) and scrolled with a trackpad (scrollable). Turn off either of them, or both to leave the slides only to the controls, the keyboard and the app. With fade both are off from the start, because the slides don't move; set draggable or scrollable there to go between them with a gesture again. wheel is a separate option for an ordinary mouse wheel.",
+      "The slides can be dragged with a mouse or swiped with a finger (draggable) and scrolled with a trackpad (scrollable). Turn off either of them, or both to leave the slides only to the controls, the keyboard and the app. With fade both are off from the start, because the slides don't move; set draggable or scrollable there to go between them with a gesture again. wheel is a separate option for an ordinary mouse wheel. disabled turns off everything at once, also the controls, links in the slides and the pause under the mouse; the carousel looks the same and only moves on its own or by v-model. Screen readers skip it then, so keep it for decoration.",
       `<!-- Only the controls -->
 <UiCarousel :draggable="false" :scrollable="false">
 
 <!-- Faded slides that can be swiped -->
-<UiCarousel fade draggable>`,
+<UiCarousel fade draggable>
+
+<!-- Only runs, nothing can touch it -->
+<UiCarousel disabled loop auto-scroll>`,
       "vue-html",
     ),
     section(
@@ -141,7 +144,7 @@ export default {
     {
       file: "AutoScroll",
       title: "Continuous",
-      description: "auto-scroll with loop for a row of integrations.",
+      description: "auto-scroll with loop for a row of integrations. With disabled it just runs, the mouse neither stops nor drags it.",
     },
   ],
 } satisfies ComponentArticle;
