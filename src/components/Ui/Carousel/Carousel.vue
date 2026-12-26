@@ -33,6 +33,12 @@ interface Props extends CarouselRootProps {
   /** Scrolling with a trackpad or a horizontal wheel. On by default, off with `fade`. */
   scrollable?: boolean;
   /**
+   * Nothing in the carousel reacts to the mouse, a finger or the keyboard, the mouse over it doesn't
+   * pause it either. It looks the same and goes on moving on its own or by the app. Screen readers
+   * skip it.
+   */
+  disabled?: boolean;
+  /**
    * Lets one swipe of a finger pass several slides. Dragging with a mouse always ends where it
    * was let go.
    */
@@ -54,7 +60,8 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<CarouselRootEmits>();
 
 const delegated = computed(() => {
-  const { class: _, gap, skipSnaps, draggable, scrollable, modelValue, defaultValue, ...rest } = props;
+  const { class: _, gap, skipSnaps, draggable, scrollable, disabled, modelValue, defaultValue, ...rest } =
+    props;
   return rest;
 });
 const forwarded = useForwardPropsEmits(delegated, emit);
@@ -148,6 +155,7 @@ const translations = computed(() => ({
       v-bind="{ ...$attrs, ...forwarded, ...model }"
       skip-snaps
       :draggable="draggable"
+      :inert="disabled || $attrs.inert || undefined"
       :class="carousel({ class: props.class })"
       :style="{
         '--carousel-gap': `${gap}px`,
