@@ -4,7 +4,8 @@ import { useMutationObserver } from "@vueuse/core";
 /**
  * The color seen behind an element: the backgrounds of the element and the ones around it, painted
  * on top of each other, as `rgb(r g b)`. It's read after mount, whenever the element or the watch
- * source changes, and when the theme changes on `<html>` (its class, style or `data-theme`).
+ * source changes, and when the theme changes on `<html>` (its class, style or `data-theme`), once
+ * more after the backgrounds that fade into the new theme are done.
  */
 export function useColorBehind(el: MaybeRefOrGetter<HTMLElement | null | undefined>, watchSource?: Ref<unknown>) {
   const color = ref<string>();
@@ -14,11 +15,29 @@ export function useColorBehind(el: MaybeRefOrGetter<HTMLElement | null | undefin
     if (element) color.value = colorBehind(element);
   }
 
+  function processTheme() {
+    process();
+
+    const element = toValue(el);
+    if (!element) return;
+
+    // A surface that fades into its new color has it only at the end
+    const fades = element.ownerDocument
+      .getAnimations()
+      .filter(
+        (animation) =>
+          animation instanceof CSSTransition &&
+          animation.transitionProperty === "background-color" &&
+          (animation.effect as KeyframeEffect).target?.contains(element),
+      );
+    if (fades.length) Promise.allSettled(fades.map((fade) => fade.finished)).then(process);
+  }
+
   onMounted(process);
   watch(() => toValue(el), process);
   if (watchSource) watch(watchSource, process, { flush: "post" });
 
-  useMutationObserver(() => toValue(el)?.ownerDocument.documentElement, () => requestAnimationFrame(process), {
+  useMutationObserver(() => toValue(el)?.ownerDocument.documentElement, () => requestAnimationFrame(processTheme), {
     attributes: true,
     attributeFilter: ["class", "style", "data-theme"],
   });
