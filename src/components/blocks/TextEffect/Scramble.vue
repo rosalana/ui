@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useForwardProps } from "reka-ui";
-import { onUnmounted, ref, watch } from "vue";
+import { onMounted, onUnmounted, ref, watch } from "vue";
 import { TextEffectProps } from "./types";
 
 export interface ScrambleProps extends TextEffectProps {}
@@ -45,18 +45,14 @@ const scramble = (target: string) => {
   tick();
 };
 
-watch(
-  () => props.text,
-  (newText) => {
-    if (animFrame) cancelAnimationFrame(animFrame);
-    displayed.value = newText
-      .split("")
-      .map((c) => (c === " " ? " " : randomChar()))
-      .join("");
-    scramble(newText);
-  },
-  { immediate: true },
-);
+const play = () => {
+  if (animFrame) cancelAnimationFrame(animFrame);
+  scramble(props.text);
+};
+
+// The server renders the plain text, the animation needs a browser.
+onMounted(play);
+watch(() => props.text, play);
 
 onUnmounted(() => {
   if (animFrame) cancelAnimationFrame(animFrame);
